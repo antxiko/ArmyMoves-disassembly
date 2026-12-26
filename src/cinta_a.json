@@ -1,0 +1,78 @@
+{
+ "version": [
+  1,
+  21
+ ],
+ "blocks": [
+  {
+   "id": 53,
+   "head": "5453582e5249505045522020202020200d0000006d616b655453582076302e3662",
+   "info": "META TSX.RIPPER = makeTSX v0.6b"
+  },
+  {
+   "id": 53,
+   "head": "5453582e4c4f414420202020202020200900000052554e224341533a22",
+   "info": "META TSX.LOAD = RUN\"CAS:\""
+  },
+  {
+   "id": 53,
+   "head": "544f5345432e4e414d452020202020204700000041726d79204d6f766573202831393837292844696e616d696329284553292853696465204129284a6577656c2063617365295b215d5b52554e274341532d275d5b76302e36625d",
+   "info": "META TOSEC.NAME = Army Moves (1987)(Dinamic)(ES)(Side A)(Jewel case)[!][RUN'CAS-'][v0.6b]"
+  },
+  {
+   "id": 50,
+   "head": "410009001341726d79204d6f766573202873696465204129010744696e616d6963020744696e616d696303043139383704026573050467616d6506012d07012d08012d",
+   "info": "ARCHIVE 0x00=Army Moves (side A) | 0x01=Dinamic | 0x02=Dinamic | 0x03=1987 | 0x04=es | 0x05=game | 0x06=- | 0x07=- | 0x08=-"
+  },
+  {
+   "id": 75,
+   "head": "9804d902f777b205d9022454",
+   "info": "KCS  pause=1176ms pilot=30711x729T bit0=1458T bit1=729T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb"
+  },
+  {
+   "id": 75,
+   "head": "2c05d902f31db205d9022454",
+   "info": "KCS  pause=1324ms pilot=7667x729T bit0=1458T bit1=729T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb"
+  },
+  {
+   "id": 75,
+   "head": "6c04d902007fb205d9022454",
+   "info": "KCS  pause=1132ms pilot=32512x729T bit0=1458T bit1=729T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb"
+  },
+  {
+   "id": 75,
+   "head": "2105d902f31db205d9022454",
+   "info": "KCS  pause=1313ms pilot=7667x729T bit0=1458T bit1=729T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb"
+  },
+  {
+   "id": 75,
+   "head": "7204d902f177b205d9022454",
+   "info": "KCS  pause=1138ms pilot=30705x729T bit0=1458T bit1=729T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb"
+  },
+  {
+   "id": 75,
+   "head": "2705d902f41db205d9022454",
+   "info": "KCS  pause=1319ms pilot=7668x729T bit0=1458T bit1=729T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb"
+  },
+  {
+   "id": 75,
+   "head": "7304d902f077b205d9022454",
+   "info": "KCS  pause=1139ms pilot=30704x729T bit0=1458T bit1=729T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb"
+  },
+  {
+   "id": 75,
+   "head": "1e05d902f31db205d9022454",
+   "info": "KCS  pause=1310ms pilot=7667x729T bit0=1458T bit1=729T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb"
+  },
+  {
+   "id": 75,
+   "head": "6e04d902f477b205d9022454",
+   "info": "KCS  pause=1134ms pilot=30708x729T bit0=1458T bit1=729T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb"
+  },
+  {
+   "id": 75,
+   "head": "0000d902f41db205d9022454",
+   "info": "KCS  pause=0ms pilot=7668x729T bit0=1458T bit1=729T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb"
+  }
+ ]
+}

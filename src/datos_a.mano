@@ -1,0 +1,176 @@
+# Datos de la primera parte, en la direccion donde el juego los lee. 0x9024 los trae aqui desde 0x9088.
+B 0x4150 ===== LOS DIBUJOS DE LA PRIMERA PARTE =====
+B 0x4150 Cada dibujo: alto en lineas, ancho en medios caracteres y sus lineas; en los que se mueven, cada linea son ancho/2 bytes de
+B 0x4150 dibujo y ancho/2 de mascara, con un 1 donde se ve el fondo. Los numeros de dibujo son pares.
+D 0x4150 0x4242 heli_1 Dibujo 0: el helicoptero en su sitio, primer giro del rotor. 24 lineas x 10
+F 0x4150 2,10
+D 0x4242 0x4334 heli_2 Dibujo 2: segundo giro. 24 lineas x 10
+F 0x4242 2,10
+D 0x4334 0x4426 heli_3 Dibujo 4: tercer giro. 24 lineas x 10
+F 0x4334 2,10
+D 0x4426 0x4518 heli_inclinado_1 Dibujo 6: el helicoptero que avanza hacia la izquierda, primer giro; es tambien el del marcador de las fases 2 a 4. 24 lineas x 10
+F 0x4426 2,10
+D 0x4518 0x460a heli_inclinado_2 Dibujo 8: segundo giro. 24 lineas x 10
+F 0x4518 2,10
+D 0x460a 0x46fc heli_inclinado_3 Dibujo 10: tercer giro. 24 lineas x 10
+F 0x460a 2,10
+D 0x46fc 0x47ee jeep_1 Dibujo 12: el jeep; es tambien el del marcador de la fase 1. 24 lineas x 10
+F 0x46fc 2,10
+D 0x47ee 0x48e0 jeep_2 Dibujo 14: el jeep, con las ruedas giradas. 24 lineas x 10
+F 0x47ee 2,10
+D 0x48e0 0x49d2 camion_1 Dibujo 16: el camion enemigo. 24 lineas x 10
+F 0x48e0 2,10
+D 0x49d2 0x4ac4 camion_2 Dibujo 18: el camion, con las ruedas giradas. 24 lineas x 10
+F 0x49d2 2,10
+D 0x4ac4 0x4bb6 avion_1 Dibujo 20: el avion hacia la izquierda. 24 lineas x 10
+F 0x4ac4 2,10
+D 0x4bb6 0x4ca8 avion_2 Dibujo 22: el avion en el tonel, paso 1. 24 lineas x 10
+F 0x4bb6 2,10
+D 0x4ca8 0x4d9a avion_3 Dibujo 24: paso 2. 24 lineas x 10
+F 0x4ca8 2,10
+D 0x4d9a 0x4e8c avion_4 Dibujo 26: paso 3. 24 lineas x 10
+F 0x4d9a 2,10
+D 0x4e8c 0x4f7e avion_5 Dibujo 28: paso 4. 24 lineas x 10
+F 0x4e8c 2,10
+D 0x4f7e 0x5070 avion_6 Dibujo 30: paso 5. 24 lineas x 10
+F 0x4f7e 2,10
+D 0x5070 0x5162 avion_7 Dibujo 32: paso 6. 24 lineas x 10
+F 0x5070 2,10
+D 0x5162 0x5254 avion_8 Dibujo 34: el avion hacia la derecha. 24 lineas x 10
+F 0x5162 2,10
+D 0x5254 0x5276 misil_abajo Dibujo 36: el disparo que baja hacia atras. 8 lineas x 4
+F 0x5254 2,4
+D 0x5276 0x5288 bala Dibujo 38: la bala de los enemigos. 8 lineas x 2
+F 0x5276 2,2
+D 0x5288 0x529a bala_2 Dibujo 40: otra copia de la bala, que no pide nadie. 8 lineas x 2
+F 0x5288 2,2
+D 0x529a 0x52bc misil_arriba Dibujo 42: el misil del jeep que sube. 8 lineas x 4
+F 0x529a 2,4
+D 0x52bc 0x52de misil_izquierda Dibujo 44: el disparo hacia la izquierda. 8 lineas x 4
+F 0x52bc 2,4
+D 0x52de 0x5300 misil_derecha Dibujo 46: el misil hacia la derecha. 8 lineas x 4
+F 0x52de 2,4
+D 0x5300 0x53f2 explosion_1 Dibujo 48: la explosion, primer y ultimo paso. 24 lineas x 10
+F 0x5300 2,10
+D 0x53f2 0x54e4 explosion_2 Dibujo 50: la explosion, segundo y cuarto paso. 24 lineas x 10
+F 0x53f2 2,10
+D 0x54e4 0x55d6 explosion_3 Dibujo 52: la explosion, el mayor. 24 lineas x 10
+F 0x54e4 2,10
+D 0x55d6 0x5678 plataforma_base Dibujo 54: la pista con la H: la salida y la llegada de la fase 2. 8 lineas x 20
+F 0x55d6 2,20
+D 0x5678 0x573a torre Dibujo 56: la torre del desierto. 32 lineas x 6
+F 0x5678 2,6
+D 0x573a 0x57bc silo_1 Dibujo 58: el lanzador de la fase 2, cerrado. 8 lineas x 16
+F 0x573a 2,16
+D 0x57bc 0x583e silo_2 Dibujo 60: a medio abrir. 8 lineas x 16
+F 0x57bc 2,16
+D 0x583e 0x58c0 silo_3 Dibujo 62: abierto. 8 lineas x 16
+F 0x583e 2,16
+D 0x58c0 0x5962 nube_grande Dibujo 64: la nube grande. 16 lineas x 10
+F 0x58c0 2,10
+D 0x5962 0x5ac4 nube Dibujo 66: la nube baja. 16 lineas x 22
+F 0x5962 2,22
+D 0x5ac4 0x5b26 matorral Dibujo 68: los matorrales. 8 lineas x 12
+F 0x5ac4 2,12
+D 0x5b26 0x5c48 montes Dibujo 70: los montes. 16 lineas x 18
+F 0x5b26 2,18
+D 0x5c48 0x5d4a puente_pilar Dibujo 72: medio pilar del puente; la otra mitad es la misma en el espejo. 32 lineas x 8
+F 0x5c48 2,8
+D 0x5d4a 0x5e2c puente_arco Dibujo 74: el arco del puente. 16 lineas x 14
+F 0x5d4a 2,14
+D 0x5e2c 0x5f0e puente_roto Dibujo 76: el arco con el hueco. 16 lineas x 14
+F 0x5e2c 2,14
+D 0x5f0e 0x5f90 poste Dibujo 78: la baliza roja del puente. 32 lineas x 4
+F 0x5f0e 2,4
+D 0x5f90 0x60d2 arena Dibujo 80: el suelo de la fase 2. 16 lineas x 20
+F 0x5f90 2,20
+D 0x60d2 0x6294 edificio Dibujo 82: el edificio donde acaba el puente. 32 lineas x 14
+F 0x60d2 2,14
+D 0x6294 0x63d6 mar Dibujo 84: el mar. 32 lineas x 10
+F 0x6294 2,10
+D 0x63d6 0x6428 isla_baja Dibujo 86: el islote. 8 lineas x 10
+F 0x63d6 2,10
+D 0x6428 0x651a isla_palmera Dibujo 88: el islote con palmera. 24 lineas x 10
+F 0x6428 2,10
+D 0x651a 0x669c plataforma_mar Dibujo 90: la plataforma de salida y de llegada de las fases 3 y 4. 24 lineas x 16
+F 0x651a 2,16
+D 0x669c 0x679e submarino Dibujo 92: el lanzador de la fase 3. 16 lineas x 16
+F 0x669c 2,16
+D 0x679e 0x6840 selva Dibujo 94: la selva vista desde arriba. 16 lineas x 10
+F 0x679e 2,10
+D 0x6840 0x68e2 planta Dibujo 96: la planta de la fase 2. 16 lineas x 10
+F 0x6840 2,10
+D 0x68e2 0x6944 soldado_1 Dibujo 98: el soldado que corre al final de la fase. 16 lineas x 6
+F 0x68e2 2,6
+D 0x6944 0x69a6 soldado_2 Dibujo 100: su otro paso. 16 lineas x 6
+F 0x6944 2,6
+D 0x69a6 0x6a28 torre_vigia Dibujo 102: el lanzador de la fase 4. 32 lineas x 4
+F 0x69a6 2,4
+D 0x6a28 0x6a90 tablaDibujos Desplazamiento de cada dibujo desde 0x4150
+F 0x6a28 w8
+D 0x6a90 0x6b0a coloresFondo_1 Los colores del suelo de la fase 1: 4 filas x 30 caracteres
+F 0x6a90 2,30
+D 0x6b0a 0x6b84 coloresFondo_2 Los colores del suelo de la fase 2: 4 filas x 30 caracteres
+F 0x6b0a 2,30
+D 0x6b84 0x6bfe coloresFondo_3 Los colores del suelo de la fase 3: 4 filas x 30 caracteres
+F 0x6b84 2,30
+D 0x6bfe 0x6c78 coloresFondo_4 Los colores del suelo de la fase 4: 4 filas x 30 caracteres
+F 0x6bfe 2,30
+D 0x6c78 0x757a rotuloMenu El rotulo ARMY MOVES del menu: 48 lineas x 48, con mascara
+F 0x6c78 2,48
+D 0x757a 0x757e resto_757a Cuatro bytes a cero
+D 0x757e 0x7592 lanzadores Cinco bytes por fase: dibujo del lanzador, donde sale el fuego (X, Y) y donde sale su disparo (X, Y). El programa los vuelve a escribir en 0x83F7
+F 0x757e 5
+D 0x7592 0x75be enemigos Dos fichas de diez bytes: estado, Y, X, alto, ancho, maniobra, dibujo, tipo y dos sin uso; 0xFF acaba. En la cinta van con lo de una partida
+F 0x7592 10
+D 0x75be 0x75c4 animFuego Los cinco dibujos de la explosion (48, 50, 52, 50, 48), detras de un cero
+D 0x75c4 0x75ec fuegos Seis fichas de cuatro bytes: paso, X, Y y velocidad
+F 0x75c4 4
+D 0x75ec 0x760d objetos Cuatro fichas de ocho bytes: clase, Y, X, alto, ancho, activo, dibujo y velocidad; 0xFF acaba
+F 0x75ec 8
+D 0x760d 0x761e resto_760d Diecisiete bytes a cero
+D 0x761e 0x7632 curvaPicado La curva del salto: cuanto cambia la Y en cada paso. El camion la usa desde 0x761E con 16 pasos y el jeep desde 0x7620 con 15, del final al principio
+D 0x7632 0x779f mapa_1 El mapa de la fase 1: 73 objetos de cinco bytes (sitio 0-4, X, Y, dibujo y velocidad)
+F 0x7632 5
+D 0x779f 0x77a4 fase_1 Fase 1: sitio de su fondo en 0x7CAE, X maxima, X minima, X e Y de salida
+D 0x77a4 0x7911 mapa_2 El mapa de la fase 2: 73 objetos de cinco bytes (sitio 0-4, X, Y, dibujo y velocidad)
+F 0x77a4 5
+D 0x7911 0x7916 fase_2 Fase 2: sitio de su fondo en 0x7CAE, X maxima, X minima, X e Y de salida
+D 0x7916 0x7a83 mapa_3 El mapa de la fase 3: 73 objetos de cinco bytes (sitio 0-4, X, Y, dibujo y velocidad)
+F 0x7916 5
+D 0x7a83 0x7a88 fase_3 Fase 3: sitio de su fondo en 0x7CAE, X maxima, X minima, X e Y de salida
+D 0x7a88 0x7bf5 mapa_4 El mapa de la fase 4: 73 objetos de cinco bytes (sitio 0-4, X, Y, dibujo y velocidad)
+F 0x7a88 5
+D 0x7bf5 0x7bfa fase_4 Fase 4: sitio de su fondo en 0x7CAE, X maxima, X minima, X e Y de salida
+D 0x7bfa 0x7c2a tiros Ocho fichas de seis bytes: paso, X, Y, misil, trayectoria y dibujo. Las cuatro primeras, del jugador; las otras, de los enemigos
+F 0x7bfa 6
+D 0x7c2a 0x7c68 resto_7c2a Sin uso: aqui quedaron otras copias de los datos de salida y de fichas de disparos
+L 0x7c68 corre_puente
+B 0x7c68 ===== EL FONDO QUE CORRE ===== Codigo entre los datos: llena los parametros de 0xB076 y llama al motor
+C 0x7c68 fase del jeep: 32 lineas desde la 72 (0x48)
+C 0x7c6d alto
+C 0x7c72 medio caracter por vuelta
+C 0x7c77 hacia la izquierda
+L 0x7c7a corre_suelo
+C 0x7c7a fases del helicoptero, tres franjas: 16 lineas desde la 72
+C 0x7c7f alto
+C 0x7c84 medio caracter
+C 0x7c89 hacia la derecha
+C 0x7c8c 8 lineas desde la 88
+C 0x7c91 alto
+C 0x7c96 un caracter
+C 0x7c9e y otras 8 desde la 96
+C 0x7ca3 caracter y medio: lo de abajo corre mas
+C 0x7c9b hacia la derecha
+C 0x7ca8 hacia la derecha
+D 0x7cab 0x7cae resto_7cab Tres bytes sueltos
+D 0x7cae 0x7cc7 fondo_1 El fondo de la fase 1: el largo mas uno y ordenes de cuatro bytes: pieza (dibujo / 2; de la 52 en adelante, en el espejo), columna, linea y dato
+F 0x7cae 1,16
+D 0x7cc7 0x7ce2 fondo_2 El fondo de la fase 2: el largo mas uno y ordenes de cuatro bytes: pieza (dibujo / 2; de la 52 en adelante, en el espejo), columna, linea y dato
+F 0x7cc7 1,16
+D 0x7ce2 0x7cf1 fondo_3 El fondo de la fase 3: el largo mas uno y ordenes de cuatro bytes: pieza (dibujo / 2; de la 52 en adelante, en el espejo), columna, linea y dato
+F 0x7ce2 1,16
+D 0x7cf1 0x7d18 fondo_4 El fondo de la fase 4: el largo mas uno y ordenes de cuatro bytes: pieza (dibujo / 2; de la 52 en adelante, en el espejo), columna, linea y dato
+F 0x7cf1 1,16
+D 0x7d18 0x8003 resto_7d18 Sin uso. Primero, una copia de los efectos de sonido de 0xDD36; despues, trozos de otro programa que llama al sistema en 0x0005 y lleva las letras de opcion BAVPW. Los cuatro ultimos bytes no los mueve nadie de la cinta
+F 0x7d18 16

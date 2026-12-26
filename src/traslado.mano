@@ -1,0 +1,16 @@
+# El programa que va delante de los datos, en 0x9024-0x9087. Igual en las dos caras.
+B 0x9024 ===== DE LA CINTA A LA RAM DE LA PAGINA 1 =====
+B 0x9024 Otro programa del mismo compilador, de una sola linea: copia lo que lleva detras (0x9088-0xCF36) a 0x4150-0x7FFE. La biblioteca
+B 0x9024 que llama (0xD358, 0xD178) es la que trajo la pantalla de carga. La pagina 1 vuelve luego a ser el BASIC, pero la RAM guarda lo copiado.
+L 0x9024 inicio
+C 0x9024 BLOAD"cas:",R entra por aqui
+D 0x9027 0x902d entrada_basic Seis bytes que deja el compilador: call 0x9088 / jp 0xD178. No los ejecuta nadie
+L 0x902d copia_datos
+C 0x902d busca la RAM, la pone en la pagina 1 y arranca la interrupcion. Antes, el cargador ha puesto un ret en 0xD4CA para que no borre la pantalla
+C 0x9030 el destino
+C 0x9034 los datos, detras de este programa
+C 0x9037 16.047 bytes: hasta 0x7FFE
+C 0x903a los copia
+C 0x903c devuelve la ROM del BASIC y vuelve al cargador
+D 0x903f 0x9042 salida_basic Otro jp 0xD178, el del final del programa
+D 0x9042 0x9088 relleno Setenta ceros

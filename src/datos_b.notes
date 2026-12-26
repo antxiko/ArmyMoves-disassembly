@@ -1,0 +1,403 @@
+# Generado por tools/anota.py a partir de src/*.mano. No se edita.
+B 0x4150 ===== LAS PIEZAS DE LAS SALAS =====
+B 0x4150 Alto en lineas, ancho en caracteres y sus lineas, sin mascara
+D 0x4150 0x41c2 pieza_2 Pieza 0, 1 y 2: la bandera del despacho. 56 lineas x 2 caracteres
+F 0x4150 2,2
+D 0x41c2 0x41f4 pieza_3 Pieza 3: la mesa. 16 lineas x 3 caracteres
+F 0x41c2 2,3
+D 0x41f4 0x4226 pieza_4 Pieza 4: la mesa, con el borde de la derecha. 16 lineas x 3 caracteres
+F 0x41f4 2,3
+D 0x4226 0x4270 pieza_5 Pieza 5: la caja fuerte. 24 lineas x 3 caracteres
+F 0x4226 2,3
+D 0x4270 0x4332 pieza_6 Pieza 6: el estandarte. 48 lineas x 4 caracteres
+F 0x4270 2,4
+D 0x4332 0x4474 pieza_7 Pieza 7: el mapamundi. 40 lineas x 8 caracteres
+F 0x4332 2,8
+D 0x4474 0x447e pieza_8 Pieza 8: el suelo de baldosas. 8 lineas x 1 caracteres
+F 0x4474 2,1
+D 0x447e 0x44f8 pieza_9 Pieza 9: el aguila. 24 lineas x 5 caracteres
+F 0x447e 2,5
+D 0x44f8 0x4502 pieza_10 Pieza 10: el cordon de la lampara. 8 lineas x 1 caracteres
+F 0x44f8 2,1
+D 0x4502 0x451c pieza_11 Pieza 11: la lampara. 8 lineas x 3 caracteres
+F 0x4502 2,3
+D 0x451c 0x4526 pieza_12 Pieza 12: el suelo de tarima. 8 lineas x 1 caracteres
+F 0x451c 2,1
+D 0x4526 0x4530 pieza_13 Pieza 13: el suelo de alfombra. 8 lineas x 1 caracteres
+F 0x4526 2,1
+D 0x4530 0x4542 pieza_14 Pieza 14: el archivador. 8 lineas x 2 caracteres
+F 0x4530 2,2
+D 0x4542 0x4624 pieza_15 Pieza 15: la torre de vigilancia. 56 lineas x 4 caracteres
+F 0x4542 2,4
+D 0x4624 0x4656 pieza_16 Pieza 16: el candelabro. 24 lineas x 2 caracteres
+F 0x4624 2,2
+D 0x4656 0x46a0 pieza_17 Pieza 17: el sillon. 24 lineas x 3 caracteres
+F 0x4656 2,3
+D 0x46a0 0x4702 pieza_18 Pieza 18: la cabeza de ciervo. 32 lineas x 3 caracteres
+F 0x46a0 2,3
+D 0x4702 0x4764 pieza_19 Pieza 19: el mapa pequeno. 24 lineas x 4 caracteres
+F 0x4702 2,4
+D 0x4764 0x4886 pieza_20 Pieza 20: el retrato del oficial. 48 lineas x 6 caracteres
+F 0x4764 2,6
+D 0x4886 0x48e8 pieza_21 Pieza 21: la piedra del edificio de la entrada. 32 lineas x 3 caracteres
+F 0x4886 2,3
+D 0x48e8 0x491a pieza_22 Pieza 22: la valla. 48 lineas x 1 caracteres
+F 0x48e8 2,1
+D 0x491a 0x494c pieza_23 Pieza 23: el poste de la valla. 48 lineas x 1 caracteres
+F 0x491a 2,1
+D 0x494c 0x4956 pieza_24 Pieza 24: el ladrillo claro. 8 lineas x 1 caracteres
+F 0x494c 2,1
+D 0x4956 0x4960 pieza_25 Pieza 25: las tejas. 8 lineas x 1 caracteres
+F 0x4956 2,1
+D 0x4960 0x496a pieza_26 Pieza 26: la pared. 8 lineas x 1 caracteres
+F 0x4960 2,1
+D 0x496a 0x499c pieza_27 Pieza 27: la ventana. 16 lineas x 3 caracteres
+F 0x496a 2,3
+D 0x499c 0x49ce pieza_28 Pieza 28: la otra ventana. 16 lineas x 3 caracteres
+F 0x499c 2,3
+D 0x49ce 0x4a00 pieza_29 Pieza 29: la reja. 16 lineas x 3 caracteres
+F 0x49ce 2,3
+D 0x4a00 0x4a22 pieza_30 Pieza 30: el bidon. 16 lineas x 2 caracteres
+F 0x4a00 2,2
+D 0x4a22 0x4a54 pieza_31 Pieza 31: la caja. 16 lineas x 3 caracteres
+F 0x4a22 2,3
+D 0x4a54 0x4af6 pieza_32 Pieza 32: la palmera de arriba. 32 lineas x 5 caracteres
+F 0x4a54 2,5
+D 0x4af6 0x4b38 pieza_33 Pieza 33: la hoja grande, que es suelo firme. 16 lineas x 4 caracteres
+F 0x4af6 2,4
+D 0x4b38 0x4b4a pieza_34 Pieza 34: la liana. 16 lineas x 1 caracteres
+F 0x4b38 2,1
+D 0x4b4a 0x4bc4 pieza_35 Pieza 35: la orilla con plantas. 24 lineas x 5 caracteres
+F 0x4b4a 2,5
+D 0x4bc4 0x4bce pieza_36 Pieza 36: los cocos. 8 lineas x 1 caracteres
+F 0x4bc4 2,1
+D 0x4bce 0x4c20 pieza_37 Pieza 37: el tronco con hojas. 16 lineas x 5 caracteres
+F 0x4bce 2,5
+D 0x4c20 0x4c32 pieza_38 Pieza 38: la escala. 8 lineas x 2 caracteres
+F 0x4c20 2,2
+D 0x4c32 0x4c64 pieza_39 Pieza 39: la maceta. 16 lineas x 3 caracteres
+F 0x4c32 2,3
+D 0x4c64 0x4c7e pieza_40 Pieza 40: una rama. 8 lineas x 3 caracteres
+F 0x4c64 2,3
+D 0x4c7e 0x4ce0 pieza_41 Pieza 41: las lianas del fondo. 32 lineas x 3 caracteres
+F 0x4c7e 2,3
+D 0x4ce0 0x4cfa pieza_42 Pieza 42: otra rama. 8 lineas x 3 caracteres
+F 0x4ce0 2,3
+D 0x4cfa 0x4d04 pieza_43 Pieza 43: el borde del agua. 8 lineas x 1 caracteres
+F 0x4cfa 2,1
+D 0x4d04 0x4d0e pieza_44 Pieza 44: el borde del agua, el otro. 8 lineas x 1 caracteres
+F 0x4d04 2,1
+D 0x4d0e 0x4d18 pieza_45 Pieza 45: el tronco. 8 lineas x 1 caracteres
+F 0x4d0e 2,1
+D 0x4d18 0x4d3a pieza_46 Pieza 46: los destellos del agua. 8 lineas x 4 caracteres
+F 0x4d18 2,4
+D 0x4d3a 0x4d44 pieza_47 Pieza 47: un hueco negro. 8 lineas x 1 caracteres
+F 0x4d3a 2,1
+D 0x4d44 0x4da4 tablaPiezas Desplazamiento de cada pieza desde 0x4150
+F 0x4d44 w8
+B 0x4da4 ===== LOS DIBUJOS DE LA SEGUNDA PARTE ===== Alto en lineas, ancho en medios caracteres y sus lineas: dibujo y mascara. Los numeros son pares
+D 0x4da4 0x4e96 puerta_1 Dibujo 0: la puerta cerrada. 40 lineas x 6
+F 0x4da4 2,6
+D 0x4e96 0x4f88 puerta_2 Dibujo 2: la puerta a medio abrir. 40 lineas x 6
+F 0x4e96 2,6
+D 0x4f88 0x507a puerta_3 Dibujo 4: la puerta abierta. 40 lineas x 6
+F 0x4f88 2,6
+D 0x507a 0x50bc vigia_1 Dibujo 6: el vigia de la torre. 8 lineas x 8
+F 0x507a 2,8
+D 0x50bc 0x50fe vigia_2 Dibujo 8: el vigia, segundo paso. 8 lineas x 8
+F 0x50bc 2,8
+D 0x50fe 0x5140 vigia_3 Dibujo 10: el vigia, tercer paso. 8 lineas x 8
+F 0x50fe 2,8
+D 0x5140 0x5152 granada_1 Dibujo 12: la granada. 8 lineas x 2
+F 0x5140 2,2
+D 0x5152 0x5164 granada_2 Dibujo 14: la granada, otra copia, que no pide nadie. 8 lineas x 2
+F 0x5152 2,2
+D 0x5164 0x51e6 bandera_1 Dibujo 16: la bandera de la ventana. 16 lineas x 8
+F 0x5164 2,8
+D 0x51e6 0x5268 bandera_2 Dibujo 18: la bandera, segundo paso. 16 lineas x 8
+F 0x51e6 2,8
+D 0x5268 0x52ea bandera_3 Dibujo 20: la bandera, tercer paso. 16 lineas x 8
+F 0x5268 2,8
+D 0x52ea 0x537c estallido Dibujo 22: el estallido de la granada. 24 lineas x 6
+F 0x52ea 2,6
+D 0x537c 0x53be fuego_1 Dibujo 24: el fuego de la chimenea. 16 lineas x 4
+F 0x537c 2,4
+D 0x53be 0x5400 fuego_2 Dibujo 26: el fuego de la chimenea, segundo paso. 16 lineas x 4
+F 0x53be 2,4
+D 0x5400 0x5422 telefono_1 Dibujo 28: el telefono. 8 lineas x 4
+F 0x5400 2,4
+D 0x5422 0x5444 telefono_2 Dibujo 30: el telefono que suena, a un lado. 8 lineas x 4
+F 0x5422 2,4
+D 0x5444 0x5466 telefono_3 Dibujo 32: el telefono que suena, al otro. 8 lineas x 4
+F 0x5444 2,4
+D 0x5466 0x5528 pajaro_1 Dibujo 34: el pajaro, con las alas abajo. 24 lineas x 8
+F 0x5466 2,8
+D 0x5528 0x55ea pajaro_2 Dibujo 36: segundo paso. 24 lineas x 8
+F 0x5528 2,8
+D 0x55ea 0x56ac pajaro_3 Dibujo 38: tercer paso. 24 lineas x 8
+F 0x55ea 2,8
+D 0x56ac 0x576e pajaro_4 Dibujo 40: cuarto paso. 24 lineas x 8
+F 0x56ac 2,8
+D 0x576e 0x5830 pajaro_5 Dibujo 42: con las alas arriba. 24 lineas x 8
+F 0x576e 2,8
+D 0x5830 0x58c2 agachado_izq Dibujo 44: el soldado agachado, hacia la izquierda. 24 lineas x 6
+F 0x5830 2,6
+D 0x58c2 0x5954 agachado_der Dibujo 46: el soldado agachado, hacia la derecha. 24 lineas x 6
+F 0x58c2 2,6
+D 0x5954 0x5a46 columna_agua Dibujo 48: la columna de agua. 40 lineas x 6
+F 0x5954 2,6
+D 0x5a46 0x5aa8 salpicadura Dibujo 50: la salpicadura. 16 lineas x 6
+F 0x5a46 2,6
+D 0x5aa8 0x5b0a onda Dibujo 52: la onda del agua. 16 lineas x 6
+F 0x5aa8 2,6
+D 0x5b0a 0x5b2c ojos_1 Dibujo 54: los ojos entre la maleza. 8 lineas x 4
+F 0x5b0a 2,4
+D 0x5b2c 0x5b4e ojos_2 Dibujo 56: los ojos, a medio cerrar. 8 lineas x 4
+F 0x5b2c 2,4
+D 0x5b4e 0x5b70 ojos_3 Dibujo 58: los ojos cerrados: un dibujo vacio, que sirve tambien para que el estallido parpadee. 8 lineas x 4
+F 0x5b4e 2,4
+D 0x5b70 0x5c32 soldado_izq_1 Dibujo 60: el soldado que anda hacia la izquierda. 32 lineas x 6
+F 0x5b70 2,6
+D 0x5c32 0x5cf4 soldado_izq_2 Dibujo 62: segundo paso. 32 lineas x 6
+F 0x5c32 2,6
+D 0x5cf4 0x5db6 soldado_izq_3 Dibujo 64: tercer paso. 32 lineas x 6
+F 0x5cf4 2,6
+D 0x5db6 0x5e78 soldado_der_1 Dibujo 66: el soldado que anda hacia la derecha. 32 lineas x 6
+F 0x5db6 2,6
+D 0x5e78 0x5f3a soldado_der_2 Dibujo 68: segundo paso. 32 lineas x 6
+F 0x5e78 2,6
+D 0x5f3a 0x5ffc soldado_der_3 Dibujo 70: tercer paso. 32 lineas x 6
+F 0x5f3a 2,6
+D 0x5ffc 0x60be escala_1 Dibujo 72: el soldado en la escala. 32 lineas x 6
+F 0x5ffc 2,6
+D 0x60be 0x6180 escala_2 Dibujo 74: la otra mano. 32 lineas x 6
+F 0x60be 2,6
+D 0x6180 0x6242 salto_der Dibujo 76: el salto hacia la derecha. 24 lineas x 8
+F 0x6180 2,8
+D 0x6242 0x6304 salto_izq Dibujo 78: el salto hacia la izquierda. 24 lineas x 8
+F 0x6242 2,8
+D 0x6304 0x63c6 lanza_izq_1 Dibujo 80: el soldado que lanza la granada hacia la izquierda. 32 lineas x 6
+F 0x6304 2,6
+D 0x63c6 0x6488 lanza_izq_2 Dibujo 82: y la suelta. 32 lineas x 6
+F 0x63c6 2,6
+D 0x6488 0x654a humo_3 Dibujo 84: el humo que queda al morir. 32 lineas x 6
+F 0x6488 2,6
+D 0x654a 0x660c lanza_der_1 Dibujo 86: el soldado que lanza la granada hacia la derecha. 32 lineas x 6
+F 0x654a 2,6
+D 0x660c 0x66ce lanza_der_2 Dibujo 88: y la suelta. 32 lineas x 6
+F 0x660c 2,6
+D 0x66ce 0x6790 enemigo_izq_1 Dibujo 90: el soldado enemigo hacia la izquierda. 32 lineas x 6
+F 0x66ce 2,6
+D 0x6790 0x6852 enemigo_izq_2 Dibujo 92: segundo paso. 32 lineas x 6
+F 0x6790 2,6
+D 0x6852 0x6914 enemigo_izq_3 Dibujo 94: tercer paso. 32 lineas x 6
+F 0x6852 2,6
+D 0x6914 0x69d6 enemigo_der_1 Dibujo 96: el soldado enemigo hacia la derecha. 32 lineas x 6
+F 0x6914 2,6
+D 0x69d6 0x6a98 enemigo_der_2 Dibujo 98: segundo paso. 32 lineas x 6
+F 0x69d6 2,6
+D 0x6a98 0x6b5a enemigo_der_3 Dibujo 100: tercer paso. 32 lineas x 6
+F 0x6a98 2,6
+D 0x6b5a 0x6c1c humo_2 Dibujo 102: el humo, segundo paso. 32 lineas x 6
+F 0x6b5a 2,6
+D 0x6c1c 0x6cde humo_1 Dibujo 104: el humo, el mas espeso. 32 lineas x 6
+F 0x6c1c 2,6
+D 0x6cde 0x6cf0 bala_1 Dibujo 106: la bala hacia la derecha. 8 lineas x 2
+F 0x6cde 2,2
+D 0x6cf0 0x6d02 bala_2 Dibujo 108: la bala hacia la izquierda y la de los enemigos. 8 lineas x 2
+F 0x6cf0 2,2
+D 0x6d02 0x6d14 bala_3 Dibujo 110: otra bala, que no pide nadie. 8 lineas x 2
+F 0x6d02 2,2
+D 0x6d14 0x6d84 tablaDibujos Desplazamiento de cada dibujo desde 0x4DA4
+F 0x6d14 w8
+D 0x6d84 0x6d94 coloresPieza_2 Los colores de la pieza 0, 1, 2: filas, columnas y un color por caracter
+F 0x6d84 2,2
+D 0x6d94 0x6d9c coloresPieza_3 Los colores de la pieza 3: filas, columnas y un color por caracter
+F 0x6d94 2,3
+D 0x6d9c 0x6da4 coloresPieza_4 Los colores de la pieza 4: filas, columnas y un color por caracter
+F 0x6d9c 2,3
+D 0x6da4 0x6daf coloresPieza_5 Los colores de la pieza 5: filas, columnas y un color por caracter
+F 0x6da4 2,3
+D 0x6daf 0x6dc9 coloresPieza_6 Los colores de la pieza 6: filas, columnas y un color por caracter
+F 0x6daf 2,4
+D 0x6dc9 0x6df3 coloresPieza_7 Los colores de la pieza 7: filas, columnas y un color por caracter
+F 0x6dc9 2,8
+D 0x6df3 0x6df6 coloresPieza_8 Los colores de la pieza 8: filas, columnas y un color por caracter
+F 0x6df3 2,1
+D 0x6df6 0x6e07 coloresPieza_9 Los colores de la pieza 9: filas, columnas y un color por caracter
+F 0x6df6 2,5
+D 0x6e07 0x6e0a coloresPieza_10 Los colores de la pieza 10: filas, columnas y un color por caracter
+F 0x6e07 2,1
+D 0x6e0a 0x6e0f coloresPieza_11 Los colores de la pieza 11: filas, columnas y un color por caracter
+F 0x6e0a 2,3
+D 0x6e0f 0x6e12 coloresPieza_12 Los colores de la pieza 12: filas, columnas y un color por caracter
+F 0x6e0f 2,1
+D 0x6e12 0x6e15 coloresPieza_13 Los colores de la pieza 13: filas, columnas y un color por caracter
+F 0x6e12 2,1
+D 0x6e15 0x6e19 coloresPieza_14 Los colores de la pieza 14: filas, columnas y un color por caracter
+F 0x6e15 2,2
+D 0x6e19 0x6e37 coloresPieza_15 Los colores de la pieza 15: filas, columnas y un color por caracter
+F 0x6e19 2,4
+D 0x6e37 0x6e3f coloresPieza_16 Los colores de la pieza 16: filas, columnas y un color por caracter
+F 0x6e37 2,2
+D 0x6e3f 0x6e4a coloresPieza_17 Los colores de la pieza 17: filas, columnas y un color por caracter
+F 0x6e3f 2,3
+D 0x6e4a 0x6e58 coloresPieza_18 Los colores de la pieza 18: filas, columnas y un color por caracter
+F 0x6e4a 2,3
+D 0x6e58 0x6e66 coloresPieza_19 Los colores de la pieza 19: filas, columnas y un color por caracter
+F 0x6e58 2,4
+D 0x6e66 0x6e8c coloresPieza_20 Los colores de la pieza 20: filas, columnas y un color por caracter
+F 0x6e66 2,6
+D 0x6e8c 0x6e9a coloresPieza_21 Los colores de la pieza 21: filas, columnas y un color por caracter
+F 0x6e8c 2,3
+D 0x6e9a 0x6ea2 coloresPieza_22 Los colores de la pieza 22: filas, columnas y un color por caracter
+F 0x6e9a 2,1
+D 0x6ea2 0x6eaa coloresPieza_23 Los colores de la pieza 23: filas, columnas y un color por caracter
+F 0x6ea2 2,1
+D 0x6eaa 0x6ead coloresPieza_24 Los colores de la pieza 24: filas, columnas y un color por caracter
+F 0x6eaa 2,1
+D 0x6ead 0x6eb0 coloresPieza_25 Los colores de la pieza 25: filas, columnas y un color por caracter
+F 0x6ead 2,1
+D 0x6eb0 0x6eb3 coloresPieza_26 Los colores de la pieza 26: filas, columnas y un color por caracter
+F 0x6eb0 2,1
+D 0x6eb3 0x6ebb coloresPieza_27 Los colores de la pieza 27: filas, columnas y un color por caracter
+F 0x6eb3 2,3
+D 0x6ebb 0x6ec3 coloresPieza_28 Los colores de la pieza 28: filas, columnas y un color por caracter
+F 0x6ebb 2,3
+D 0x6ec3 0x6ecb coloresPieza_29 Los colores de la pieza 29: filas, columnas y un color por caracter
+F 0x6ec3 2,3
+D 0x6ecb 0x6ed1 coloresPieza_30 Los colores de la pieza 30: filas, columnas y un color por caracter
+F 0x6ecb 2,2
+D 0x6ed1 0x6ed9 coloresPieza_31 Los colores de la pieza 31: filas, columnas y un color por caracter
+F 0x6ed1 2,3
+D 0x6ed9 0x6eef coloresPieza_32 Los colores de la pieza 32: filas, columnas y un color por caracter
+F 0x6ed9 2,5
+D 0x6eef 0x6ef9 coloresPieza_33 Los colores de la pieza 33: filas, columnas y un color por caracter
+F 0x6eef 2,4
+D 0x6ef9 0x6efd coloresPieza_34 Los colores de la pieza 34: filas, columnas y un color por caracter
+F 0x6ef9 2,1
+D 0x6efd 0x6f0e coloresPieza_35 Los colores de la pieza 35: filas, columnas y un color por caracter
+F 0x6efd 2,5
+D 0x6f0e 0x6f11 coloresPieza_36 Los colores de la pieza 36: filas, columnas y un color por caracter
+F 0x6f0e 2,1
+D 0x6f11 0x6f1d coloresPieza_37 Los colores de la pieza 37: filas, columnas y un color por caracter
+F 0x6f11 2,5
+D 0x6f1d 0x6f21 coloresPieza_38 Los colores de la pieza 38: filas, columnas y un color por caracter
+F 0x6f1d 2,2
+D 0x6f21 0x6f29 coloresPieza_39 Los colores de la pieza 39: filas, columnas y un color por caracter
+F 0x6f21 2,3
+D 0x6f29 0x6f2e coloresPieza_40 Los colores de la pieza 40: filas, columnas y un color por caracter
+F 0x6f29 2,3
+D 0x6f2e 0x6f3c coloresPieza_41 Los colores de la pieza 41: filas, columnas y un color por caracter
+F 0x6f2e 2,3
+D 0x6f3c 0x6f41 coloresPieza_42 Los colores de la pieza 42: filas, columnas y un color por caracter
+F 0x6f3c 2,3
+D 0x6f41 0x6f44 coloresPieza_43 Los colores de la pieza 43: filas, columnas y un color por caracter
+F 0x6f41 2,1
+D 0x6f44 0x6f47 coloresPieza_44 Los colores de la pieza 44: filas, columnas y un color por caracter
+F 0x6f44 2,1
+D 0x6f47 0x6f4a coloresPieza_45 Los colores de la pieza 45: filas, columnas y un color por caracter
+F 0x6f47 2,1
+D 0x6f4a 0x6f50 coloresPieza_46 Los colores de la pieza 46: filas, columnas y un color por caracter
+F 0x6f4a 2,4
+D 0x6f50 0x6f53 coloresPieza_47 Los colores de la pieza 47: filas, columnas y un color por caracter
+F 0x6f50 2,1
+D 0x6f53 0x6fb3 tablaColores Desplazamiento de cada bloque de colores desde 0x6D84
+F 0x6f53 w8
+D 0x6fb3 0x7064 sala_0 Sala 0: el largo y ordenes de pieza, columna, linea y clase de choque (252 y 254: repite hacia la derecha o hacia abajo; siguen veces y clase)
+F 0x6fb3 1,16
+D 0x7064 0x7119 sala_1 Sala 1: el largo y ordenes de pieza, columna, linea y clase de choque (252 y 254: repite hacia la derecha o hacia abajo; siguen veces y clase)
+F 0x7064 1,16
+D 0x7119 0x71ca sala_2 Sala 2: el largo y ordenes de pieza, columna, linea y clase de choque (252 y 254: repite hacia la derecha o hacia abajo; siguen veces y clase)
+F 0x7119 1,16
+D 0x71ca 0x7277 sala_3 Sala 3: el largo y ordenes de pieza, columna, linea y clase de choque (252 y 254: repite hacia la derecha o hacia abajo; siguen veces y clase)
+F 0x71ca 1,16
+D 0x7277 0x733a sala_4 Sala 4: el largo y ordenes de pieza, columna, linea y clase de choque (252 y 254: repite hacia la derecha o hacia abajo; siguen veces y clase)
+F 0x7277 1,16
+D 0x733a 0x7415 sala_5 Sala 5: el largo y ordenes de pieza, columna, linea y clase de choque (252 y 254: repite hacia la derecha o hacia abajo; siguen veces y clase)
+F 0x733a 1,16
+D 0x7415 0x74b6 sala_6 Sala 6: el largo y ordenes de pieza, columna, linea y clase de choque (252 y 254: repite hacia la derecha o hacia abajo; siguen veces y clase)
+F 0x7415 1,16
+D 0x74b6 0x7585 sala_7 Sala 7: el largo y ordenes de pieza, columna, linea y clase de choque (252 y 254: repite hacia la derecha o hacia abajo; siguen veces y clase)
+F 0x74b6 1,16
+D 0x7585 0x75fc sala_8 Sala 8: el largo y ordenes de pieza, columna, linea y clase de choque (252 y 254: repite hacia la derecha o hacia abajo; siguen veces y clase)
+F 0x7585 1,16
+D 0x75fc 0x7683 sala_9 Sala 9: el largo y ordenes de pieza, columna, linea y clase de choque (252 y 254: repite hacia la derecha o hacia abajo; siguen veces y clase)
+F 0x75fc 1,16
+D 0x7683 0x76ae sala_10 Sala 10: el largo y ordenes de pieza, columna, linea y clase de choque (252 y 254: repite hacia la derecha o hacia abajo; siguen veces y clase)
+F 0x7683 1,16
+D 0x76ae 0x770d sala_11 Sala 11: el largo y ordenes de pieza, columna, linea y clase de choque (252 y 254: repite hacia la derecha o hacia abajo; siguen veces y clase)
+F 0x76ae 1,16
+D 0x770d 0x7762 sala_12 Sala 12: el largo y ordenes de pieza, columna, linea y clase de choque (252 y 254: repite hacia la derecha o hacia abajo; siguen veces y clase)
+F 0x770d 1,16
+D 0x7762 0x77ed sala_13 Sala 13: el largo y ordenes de pieza, columna, linea y clase de choque (252 y 254: repite hacia la derecha o hacia abajo; siguen veces y clase)
+F 0x7762 1,16
+D 0x77ed 0x7880 sala_14 Sala 14: el largo y ordenes de pieza, columna, linea y clase de choque (252 y 254: repite hacia la derecha o hacia abajo; siguen veces y clase)
+F 0x77ed 1,16
+D 0x7880 0x7907 sala_15 Sala 15: el largo y ordenes de pieza, columna, linea y clase de choque (252 y 254: repite hacia la derecha o hacia abajo; siguen veces y clase)
+F 0x7880 1,16
+D 0x7907 0x7946 sala_16 Sala 16: el largo y ordenes de pieza, columna, linea y clase de choque (252 y 254: repite hacia la derecha o hacia abajo; siguen veces y clase)
+F 0x7907 1,16
+D 0x7946 0x799b sala_17 Sala 17: el largo y ordenes de pieza, columna, linea y clase de choque (252 y 254: repite hacia la derecha o hacia abajo; siguen veces y clase)
+F 0x7946 1,16
+D 0x799b 0x79fa sala_18 Sala 18: el largo y ordenes de pieza, columna, linea y clase de choque (252 y 254: repite hacia la derecha o hacia abajo; siguen veces y clase)
+F 0x799b 1,16
+D 0x79fa 0x7a69 sala_19 Sala 19: el largo y ordenes de pieza, columna, linea y clase de choque (252 y 254: repite hacia la derecha o hacia abajo; siguen veces y clase)
+F 0x79fa 1,16
+D 0x7a69 0x7a86 sala_20 Sala 20: el largo y ordenes de pieza, columna, linea y clase de choque (252 y 254: repite hacia la derecha o hacia abajo; siguen veces y clase)
+F 0x7a69 1,16
+D 0x7a86 0x7ab5 sala_21 Sala 21: el largo y ordenes de pieza, columna, linea y clase de choque (252 y 254: repite hacia la derecha o hacia abajo; siguen veces y clase)
+F 0x7a86 1,16
+D 0x7ab5 0x7ada sala_22 Sala 22: el largo y ordenes de pieza, columna, linea y clase de choque (252 y 254: repite hacia la derecha o hacia abajo; siguen veces y clase)
+F 0x7ab5 1,16
+D 0x7ada 0x7b11 sala_23 Sala 23: el largo y ordenes de pieza, columna, linea y clase de choque (252 y 254: repite hacia la derecha o hacia abajo; siguen veces y clase)
+F 0x7ada 1,16
+D 0x7b11 0x7b3c sala_24 Sala 24: el largo y ordenes de pieza, columna, linea y clase de choque (252 y 254: repite hacia la derecha o hacia abajo; siguen veces y clase)
+F 0x7b11 1,16
+D 0x7b3c 0x7b8f sala_25 Sala 25: el largo y ordenes de pieza, columna, linea y clase de choque (252 y 254: repite hacia la derecha o hacia abajo; siguen veces y clase)
+F 0x7b3c 1,16
+D 0x7b8f 0x7bbc sala_26 Sala 26: el largo y ordenes de pieza, columna, linea y clase de choque (252 y 254: repite hacia la derecha o hacia abajo; siguen veces y clase)
+F 0x7b8f 1,16
+D 0x7bbc 0x7beb sala_27 Sala 27: el largo y ordenes de pieza, columna, linea y clase de choque (252 y 254: repite hacia la derecha o hacia abajo; siguen veces y clase)
+F 0x7bbc 1,16
+D 0x7beb 0x7c1a sala_28 Sala 28: el largo y ordenes de pieza, columna, linea y clase de choque (252 y 254: repite hacia la derecha o hacia abajo; siguen veces y clase)
+F 0x7beb 1,16
+D 0x7c1a 0x7c51 sala_29 Sala 29: el largo y ordenes de pieza, columna, linea y clase de choque (252 y 254: repite hacia la derecha o hacia abajo; siguen veces y clase)
+F 0x7c1a 1,16
+D 0x7c51 0x7c86 sala_30 Sala 30: el largo y ordenes de pieza, columna, linea y clase de choque (252 y 254: repite hacia la derecha o hacia abajo; siguen veces y clase)
+F 0x7c51 1,16
+D 0x7c86 0x7cc9 sala_31 Sala 31: el largo y ordenes de pieza, columna, linea y clase de choque (252 y 254: repite hacia la derecha o hacia abajo; siguen veces y clase)
+F 0x7c86 1,16
+D 0x7cc9 0x7d0e sala_32 Sala 32: el largo y ordenes de pieza, columna, linea y clase de choque (252 y 254: repite hacia la derecha o hacia abajo; siguen veces y clase)
+F 0x7cc9 1,16
+D 0x7d0e 0x7d57 sala_33 Sala 33: el largo y ordenes de pieza, columna, linea y clase de choque (252 y 254: repite hacia la derecha o hacia abajo; siguen veces y clase)
+F 0x7d0e 1,16
+D 0x7d57 0x7d96 sala_34 Sala 34: el largo y ordenes de pieza, columna, linea y clase de choque (252 y 254: repite hacia la derecha o hacia abajo; siguen veces y clase)
+F 0x7d57 1,16
+D 0x7d96 0x7dd7 sala_35 Sala 35: el largo y ordenes de pieza, columna, linea y clase de choque (252 y 254: repite hacia la derecha o hacia abajo; siguen veces y clase)
+F 0x7d96 1,16
+D 0x7dd7 0x7e1f tablaSalas Desplazamiento de cada sala desde 0x6FB3
+F 0x7dd7 w8
+D 0x7e1f 0x7e41 curvaGranada La granada del jugador, paso a paso: lo que avanza y lo que baja, mas dos
+F 0x7e1f 2
+D 0x7e41 0x7e71 puestosSelva Los tres escondites de cada sala de la selva: X e Y
+F 0x7e41 6
+D 0x7e71 0x7e78 animEmboscada Los siete dibujos del que se asoma, del ultimo al primero
+D 0x7e78 0x7e95 animPuesto Los dibujos de los puestos del cuartel, por el numero de su clase (0x7E76 + clase). 0xFF y un numero: seguir por ahi
+D 0x7e95 0x7e9b animMuerte Los seis pasos de morir
+D 0x7e9b 0x7eb3 puertas Las ocho puertas por las que se puede entrar: sala, sala a la que da y X al salir
+F 0x7e9b 3
+D 0x7eb3 0x7eb7 andar Los tres dibujos de andar del soldado, y un cero
+D 0x7eb7 0x7ebb andarEne Los del enemigo
+D 0x7ebb 0x7ec7 granadas Tres fichas de cuatro bytes: X, Y, sentido y paso (0xFF, libre)
+F 0x7ebb 4
+D 0x7ec7 0x7ede balas Cinco balas del jugador: X, Y (250, libre) y sentido; lo que sobra no se usa
+F 0x7ec7 3
+D 0x7ede 0x7f0a choques La lista de choques de la sala que se esta viendo, cinco bytes por bloque: clase, Y, X, alto y ancho. En la cinta va con la de una sala
+F 0x7ede 5
+D 0x7f0a 0x7f5e puestos El puesto de cada sala del cuartel (de la 8 a la 35): X, Y y clase; 0, ninguno
+F 0x7f0a 3
+D 0x7f5e 0x7f8a curvaTiroEne La granada del enemigo: lo que cambia la Y en cada paso
+D 0x7f8a 0x7f93 animPajaro Los nueve dibujos del pajaro
+D 0x7f93 0x8003 resto_7f93 Sin uso: copias de las fichas de soldados vacias. Los cuatro ultimos bytes no los mueve nadie de la cinta
+F 0x7f93 13

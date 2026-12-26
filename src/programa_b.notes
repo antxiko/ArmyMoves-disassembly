@@ -1,0 +1,2773 @@
+# Generado por tools/anota.py a partir de src/*.mano. No se edita.
+B 0x82DC ===== EL PROGRAMA DE LA SEGUNDA PARTE =====
+B 0x82DC Escrito en BASIC y pasado por un compilador, como el de la primera. Los comentarios con una sentencia son la traduccion de
+B 0x82DC vuelta (tools/basic.py). El soldado recorre 36 salas: 0-7 la selva, 8-19 el cuartel por fuera y 20-35 el cuartel por dentro,
+B 0x82DC cuatro pisos de cuatro salas. El juego termina en la puerta de la caja fuerte.
+L 0x82dc inicio
+C 0x82dc BLOAD"cas:",R entra por aqui
+D 0x82df 0x82e5 entrada_basic Seis bytes que deja el compilador: call 0x9088 / jp 0xD178. No los ejecuta nadie
+L 0x82e5 prepara
+L 0x8392 bucle
+B 0x8392 ===== EL BUCLE DE LA PARTIDA =====
+B 0x8392 Una vuelta: emboscadas, soldado, suelo, granadas, balas, enemigos, tiros, pajaros, teclas, cambio de sala y volcado
+L 0x839f bucle_soldado
+L 0x83cc bucle_tiros
+L 0x83ed bucle_granada_ene
+L 0x83f7 bucle_explosion
+L 0x8401 bucle_pajaros
+L 0x840e bucle_pajaros_2
+L 0x8418 bucle_final
+L 0x8422 bucle_pausa
+L 0x8432 bucle_reiniciar
+L 0x8440 bucle_musica
+L 0x8452 bucle_puerta
+L 0x846e bucle_cierra
+L 0x8477 al_menu
+B 0x8477 ===== EL MENU =====
+L 0x84d0 textos_menu
+L 0x855c textos_menu_2
+L 0x85c5 bucle_menu
+L 0x85e8 menu_joystick
+L 0x861e menu_jugar
+B 0x861e La 3 solo funciona cuando 0xDE40 vale 1, que es lo que deja la clave correcta. Una vez dada vale hasta apagar
+L 0x8635 menu_clave
+L 0x8649 menu_animado
+L 0x866a menu_cierra
+L 0x8670 pide_clave
+B 0x8670 ===== LA CLAVE =====
+B 0x8670 INPUT de un entero de 16 bits (0xD18D) y una sola comparacion, en 0x869E, contra 0x915F. La primera parte muestra 37215, pero vale
+B 0x8670 todo lo que en 16 bits de 0x915F: -28321, -93857 y, en hexadecimal, &915F y &-6EA1
+L 0x86ae clave_buena
+L 0x86e4 clave_mala
+B 0x86e4 Cinco intentos (0xDE3F). Al quinto fallo, call 0x0000: la BIOS arranca de nuevo
+L 0x8779 clave_mala_fin
+L 0x877a apaga_cancion
+L 0x8784 cambia_musica
+L 0x8796 apaga_musica
+L 0x879e suelta_m
+L 0x87aa suelta_m_fin
+L 0x87ab mira_musica
+L 0x87b7 mira_musica_fin
+L 0x87b8 define_teclas
+L 0x87c7 define_empieza
+L 0x87f0 define_tecla
+L 0x87fd define_letra
+L 0x8865 empieza_partida
+B 0x8865 ===== LA PARTIDA =====
+L 0x88a7 quita_vida
+L 0x88b0 pinta_vidas
+L 0x88d0 sin_vidas
+L 0x88d3 lee_fuego2
+L 0x88e9 fuego2_suelto
+L 0x88f0 pinta_puntos
+L 0x8922 mision_fracasada
+L 0x8951 acaba_partida
+L 0x8956 limpia_ventana
+L 0x8960 final_del_juego
+B 0x8960 ===== EL FINAL ===== YOU MADE IT, fase 7 completada y CONTINUARA EN NAVY MOVES
+L 0x89d0 fase_completada
+L 0x89d3 fase_completada_texto
+L 0x8a1b pinta_fase
+L 0x8a3a mueve_soldados
+B 0x8a3a Del cuartel en adelante: con 31 de 256 por vuelta entra un soldado por un lado
+L 0x8a4f mueve_soldados_ya
+L 0x8a52 muere_soldado
+L 0x8a5f pierde_vida
+L 0x8a70 mueve_bala
+L 0x8a83 mueve_bala_2
+L 0x8a90 mueve_bala_3
+L 0x8abb mueve_bala_fin
+L 0x8abc dispara
+B 0x8abc Busca un hueco entre las cinco balas propias (0x7EC7: X, Y, sentido; Y = 250 es libre)
+L 0x8ad1 dispara_busca
+L 0x8aeb dispara_siguiente
+L 0x8b07 bala_nueva
+L 0x8b31 bala_nueva_fin
+L 0x8b32 balas_todas
+L 0x8b41 balas_una
+L 0x8b6a balas_mueve
+L 0x8b91 balas_siguiente
+L 0x8b9d choca_bala
+L 0x8bac choca_bala_pared
+L 0x8bca choca_bala_pajaro
+B 0x8bca Al pajaro la bala lo empuja ocho lineas hacia arriba y da 550 puntos cada vez
+L 0x8c03 choca_bala_quien
+L 0x8c0d choca_bala_propia
+L 0x8c1d choca_bala_enemiga
+L 0x8c3b choca_bala_fin
+L 0x8c3c caja_de_bala
+L 0x8c4a choca_bala_soldados
+L 0x8c99 choca_bala_soldados_fin
+L 0x8c9a choca_con_soldados
+L 0x8cac lleva_soldado
+B 0x8cac ===== EL SOLDADO =====
+L 0x8cbc soldado_escala
+L 0x8cc6 soldado_sale
+L 0x8cd0 soldado_lanza
+L 0x8cdd soldado_salta
+L 0x8ce7 soldado_cae
+L 0x8cf1 soldado_anda
+L 0x8cfb soldado_arriba
+L 0x8d14 soldado_granada
+L 0x8d2c soldado_abajo
+L 0x8d39 soldado_de_pie
+L 0x8d48 levanta
+L 0x8d5d levanta_fin
+L 0x8d5e salto_paso
+B 0x8d5e El salto: ocho vueltas, cuatro subiendo dos lineas y cuatro bajando dos, y una columna de lado en cada una
+L 0x8d87 salto_escalon
+L 0x8dae salto_dibujo
+L 0x8dc1 salto_lado
+L 0x8df2 salto_fin
+L 0x8df3 salto_cae
+B 0x8df3 En la selva el salto no acaba hasta que hay suelo debajo (bloque de clase 1) o se pasa de la linea 72
+L 0x8e23 salto_cae_2
+L 0x8e33 salto_cae_fin
+L 0x8e34 empieza_salto
+L 0x8e50 empieza_salto_ya
+L 0x8e5c lanza_paso
+L 0x8e7d lanza_suelta
+L 0x8e87 lanza_dibujo
+L 0x8e9a lanza_dibujo_fin
+L 0x8e9b muere_paso
+L 0x8ed7 muere_paso_fin
+L 0x8ed8 mueve_granada
+B 0x8ed8 La granada: quince pasos, de la tabla 0x7E1F (dX, dY + 2). Rebota en los bloques de clase 6
+L 0x8efc granada_avanza
+L 0x8f1e granada_choca
+L 0x8f44 granada_estalla
+L 0x8f72 granada_cuenta
+L 0x8f8a granada_dibujo
+L 0x8fa5 granada_pinta
+L 0x8fb5 lanza_granada
+L 0x8fc6 lanza_granada_busca
+L 0x8fde lanza_granada_siguiente
+L 0x8ffa granada_nueva
+L 0x9022 granada_nueva_fin
+L 0x9023 onda_granada
+B 0x9023 La explosion mata a los soldados que pille desde 15 medios caracteres a la izquierda, en 36 de ancho, y borra sus balas
+L 0x903b onda_expansiva
+L 0x9048 onda_expansiva_uno
+L 0x90a4 onda_expansiva_siguiente
+L 0x90b6 recorta_area
+L 0x90d5 recorta_area_fin
+L 0x90d6 granadas_todas
+L 0x90e0 granadas_una
+L 0x912b granadas_mueve
+L 0x9145 granadas_siguiente
+L 0x9151 lee_direccion
+L 0x9156 lee_direccion_n
+L 0x916c lee_direccion_una
+L 0x9188 lee_direccion_siguiente
+L 0x9194 lee_disparo
+L 0x91a6 lee_disparo_tecla
+L 0x91c8 lee_disparo_suelta
+L 0x91dc lee_disparo_fin
+L 0x91dd elige_dibujo
+L 0x91f6 elige_dibujo_fin
+L 0x91f7 paso_soldado
+L 0x9217 paso_soldado_fin
+L 0x9218 paso_enemigo
+L 0x9238 paso_enemigo_fin
+L 0x9239 choca_soldado
+B 0x9239 ===== LOS CHOQUES =====
+B 0x9239 La lista 0x7EDE la llena el dibujo de la sala: clase, Y, X, alto y ancho de cada bloque. Clases: 1 suelo, 2 y 3 cajas, 4 la caja fuerte,
+B 0x9239 5 escala, 6 pared
+L 0x9258 choca_soldado_caja
+L 0x9268 choca_sala
+L 0x9275 choca
+L 0x928b choca_ficha
+L 0x92bf choca_granada
+L 0x92cf choca_bala_sala
+L 0x92d5 choca_tiro_ene
+D 0x92e5 0x92e6 resto_92e5 Un RETURN suelto
+L 0x92e6 recorta_x
+L 0x9305 recorta_x_fin
+L 0x9306 mide_soldado
+L 0x9341 mide_soldado_fin
+D 0x9342 0x9343 resto_9342 Un RETURN suelto
+L 0x9343 pinta_soldado
+L 0x939f pinta_soldado_ya
+L 0x93b6 pinta_soldado_fin
+L 0x93b7 anda
+L 0x93d0 anda_choca
+L 0x93e0 anda_caja_fuerte
+L 0x93ef anda_fin
+L 0x93f0 anda_atras
+L 0x9409 anda_atras_fin
+L 0x940a puestos_todos
+B 0x940a ===== LAS EMBOSCADAS Y LOS PUESTOS =====
+B 0x940a En la selva se abren unos ojos en uno de los tres escondites de la sala (0x7E41), al azar, y tiran una granada. En el cuartel
+B 0x940a cada sala tiene como mucho un puesto (0x7EF2: X, Y, clase): una ventana desde la que tiran, un vigia, la bandera, un telefono o una puerta
+L 0x941a emboscada_sigue
+L 0x9424 emboscada_empieza
+D 0x9427 0x9428 resto_9427 Un RETURN suelto
+L 0x9428 emboscada_paso
+L 0x9445 emboscada_sitio
+L 0x9452 emboscada_sortea
+L 0x949c puesto_de_sala
+L 0x94dd puesto_fijo
+L 0x94ea puesto_ventana
+L 0x94f7 puesto_animado
+L 0x951f puesto_paso
+L 0x953a puesto_pinta
+L 0x955b puesto_ritmo
+L 0x9579 puesto_ritmo_fin
+L 0x957a soldados_todos
+B 0x957a ===== LOS SOLDADOS ENEMIGOS ===== Tres por sala (0xCFD0, trece bytes: vivo, Y, X, alto, ancho, sentido, muerte y dos balas de tres)
+L 0x958a soldados_uno
+L 0x95e6 soldados_uno_2
+L 0x95f5 soldados_uno_3
+L 0x95ff soldados_mueve
+L 0x961f soldados_balas
+L 0x9665 soldado_muere
+B 0x9665 El humo del soldado abatido tendria que salir en gris: hay un POKE con 225 (0xE1), el mismo color que 0x9398 da al jugador, pero a
+B 0x9665 la direccion que hay en 0xCF46, una variable que nadie escribe. Vale 0, asi que el POKE cae en la ROM y el humo sale en cian
+L 0x969c soldado_muere_fin
+L 0x969d soldado_dispara
+L 0x96b2 soldado_dispara_busca
+L 0x96cc soldado_dispara_sig
+L 0x96e8 bala_enemiga
+L 0x9712 bala_enemiga_fin
+L 0x9713 mueve_enemigo
+L 0x972c mueve_enemigo_pinta
+L 0x9753 enemigo_busca
+L 0x978d enemigo_anda
+L 0x97a6 enemigo_choca
+L 0x97df enemigo_toca
+L 0x97fe enemigo_toca_fin
+L 0x97ff saca_soldado
+L 0x9810 saca_soldado_busca
+L 0x9821 saca_soldado_sig
+L 0x983d saca_soldado_sitio
+L 0x9851 saca_soldado_ve
+L 0x9861 saca_soldado_libre
+L 0x987c saca_soldado_libre_2
+L 0x9895 saca_soldado_guarda
+L 0x98b8 borra_soldados
+L 0x98f8 borra_todos_soldados
+L 0x994d lado_de_entrada
+L 0x9976 lado_de_entrada_2
+L 0x998f lado_de_entrada_3
+L 0x999e lado_de_entrada_4
+L 0x99a2 sale_de_puerta
+L 0x99b5 sale_de_puerta_2
+L 0x99df sale_de_puerta_fin
+L 0x99e0 por_donde_sale
+L 0x99ed por_donde_sale_2
+L 0x99fa por_donde_sale_fin
+L 0x99fb mira_si_cabe
+L 0x9a38 mira_si_cabe_fin
+L 0x9a39 puerta
+B 0x9a39 ===== LAS PUERTAS =====
+B 0x9a39 Las puertas se abren solas y a veces sale un soldado. Con la puerta abierta del todo (dibujo 4) y la tecla de arriba, el jugador entra:
+B 0x9a39 0x7E9B dice a que sala da cada una y en que columna se aparece
+L 0x9a53 puerta_abierta
+L 0x9a72 puerta_paso
+D 0x9a75 0x9a76 resto_9a75 Un RETURN suelto
+L 0x9a76 puerta_soldado
+L 0x9ad3 puerta_soldado_fin
+L 0x9ad4 puerta_enemigo
+L 0x9ae1 puerta_enemigo_fin
+L 0x9ae2 entra_por_puerta
+L 0x9aef entra_busca
+L 0x9b22 entra_siguiente
+D 0x9b34 0x9b35 resto_9b34 Un RETURN suelto
+L 0x9b35 mueve_granada_ene
+B 0x9b35 La granada enemiga: empieza mas o menos adentro de la tabla de alturas 0x7F5D segun lo lejos que este el soldado
+L 0x9b42 granada_ene_vuela
+L 0x9b6c granada_ene_borde
+L 0x9b7c granada_ene_suelo
+L 0x9ba0 granada_ene_paso
+L 0x9bc4 granada_ene_pinta
+L 0x9bd3 tira_granada_ene
+L 0x9be0 tira_granada_ene_2
+L 0x9c0a tira_granada_mide
+L 0x9c2c tira_granada_azar
+L 0x9c6e tira_a_veces
+L 0x9c7e tira_a_veces_fin
+L 0x9c7f estalla_granada_ene
+L 0x9ca4 estalla_paso
+L 0x9cc4 estalla_paso_2
+L 0x9cd4 estalla_alcanza
+L 0x9d02 cae_granada_ene
+L 0x9d0f cae_en_sala_7
+L 0x9d26 cae_en_la_selva
+L 0x9d48 cae_al_agua
+B 0x9d48 En la selva, si no da en suelo firme se hunde y salta una columna de agua
+L 0x9d61 columna_de_agua
+L 0x9d86 columna_de_agua_2
+L 0x9dca columna_de_agua_3
+L 0x9de6 columna_de_agua_pinta
+L 0x9de9 mata_si_toca
+L 0x9e0d mata_si_toca_fin
+L 0x9e0e pajaros
+B 0x9e0e ===== LOS PAJAROS =====
+B 0x9e0e Salen en las salas 0-6 con 25 de 256 por vuelta si el soldado esta en la columna 44 o antes; con 15 de 256 vienen dos
+L 0x9e27 pajaros_vuelan
+L 0x9e4d pajaros_chocan
+L 0x9e9b pajaros_segundo
+L 0x9ebe saca_pajaro
+L 0x9ec9 saca_pajaro_2
+L 0x9ed1 saca_pajaro_3
+L 0x9ed9 saca_pajaro_sortea
+L 0x9ee7 pajaro_nuevo
+L 0x9f0e pajaro_nuevo_fin
+L 0x9f0f pinta_dibujo
+L 0x9f2a busca_dibujo
+L 0x9f3d mira_escala
+B 0x9f3d ===== LAS ESCALAS =====
+L 0x9f58 no_hay_escala
+L 0x9f60 agarra_escala
+L 0x9f76 en_la_escala
+L 0x9f96 escala_abajo
+L 0x9fb6 escala_lados
+L 0x9fe6 escala_pinta
+L 0x9fe9 escala_dibujo
+L 0x9ff9 escala_dibujo_2
+L 0x9fff anda_segun_tecla
+L 0xa00f anda_segun_tecla_fin
+L 0xa010 mira_hacia
+L 0xa01f mira_a_la_izquierda
+L 0xa02e mira_hacia_fin
+L 0xa02f da_un_paso
+D 0xa040 0xa041 resto_a040 Un RETURN suelto
+L 0xa041 tope_de_arriba
+L 0xa065 tope_de_arriba_fin
+L 0xa066 tope_de_abajo
+L 0xa092 tope_de_abajo_fin
+L 0xa093 baja_o_se_agacha
+L 0xa0aa se_agacha
+L 0xa0bf agachado_pinta
+L 0xa0d2 agachado_lados
+L 0xa0e1 mira_el_suelo
+B 0xa0e1 En las salas 0-7, si no hay ningun bloque debajo, el soldado se hunde. En la 7, solo hasta la columna 31
+L 0xa111 mira_el_suelo_7
+L 0xa12a mira_el_suelo_fin
+L 0xa12b se_hunde
+L 0xa14a se_hunde_dibujo
+L 0xa15d se_hunde_pinta
+L 0xa1c6 se_hunde_agua
+L 0xa1d6 cambia_sala
+B 0xa1d6 ===== DE UNA SALA A OTRA =====
+B 0xa1d6 Por la derecha, sala + 1; por la izquierda, sala - 1. De la 20 en adelante, tambien por arriba (sala - 4) y por abajo (sala + 4).
+B 0xa1d6 De la 19 se pasa a la 28 subiendo por la columna 42, que es la entrada del cuartel
+L 0xa1fc cambia_sala_19
+L 0xa228 cambia_sala_derecha
+L 0xa24d cambia_sala_izquierda
+L 0xa275 cambia_sala_alto
+L 0xa280 cambia_sala_arriba
+L 0xa2a5 cambia_sala_abajo
+L 0xa2ca cambia_sala_fin
+L 0xa2cb vuelve_a_la_19
+L 0xa2e9 vuelve_a_la_19_fin
+L 0xa2ea entra_en_sala
+B 0xa2ea Al entrar en la sala 8 con la fase en 5, y en la 28 con la fase en 6, fase completada
+L 0xa30c entra_en_sala_28
+L 0xa323 entra_en_sala_nueva
+L 0xa337 entra_en_sala_fin
+L 0xa33a sale_por_puerta
+L 0xa36a sale_por_puerta_2
+L 0xa36d saliendo_paso
+L 0xa380 saliendo_puerta
+L 0xa38d saliendo_mira
+L 0xa397 saliendo_mira_fin
+L 0xa398 monta_sala
+B 0xa398 ===== EL DIBUJO DE LA SALA =====
+B 0xa398 Cada sala es una lista de ordenes: pieza, columna, linea y clase de choque. Con 252 o 254 en el cuarto byte siguen dos mas: las
+B 0xa398 veces que se repite (hacia la derecha o hacia abajo) y la clase. Cada orden con clase mete un bloque en la lista de choques.
+L 0xa3fa dibuja_ordenes
+B 0xa449 Los soldados de la sala que se deja se guardan en 0xCFF8: si se vuelve a ella, siguen donde estaban
+L 0xa479 dibuja_ordenes_nueva
+L 0xa47d dibuja_orden
+L 0xa4da dibuja_orden_una
+L 0xa4f3 apunta_choque
+L 0xa516 apunta_choque_2
+L 0xa523 apunta_choque_3
+L 0xa55e dibuja_siguiente
+L 0xa579 dibuja_otra
+L 0xa57c dibuja_repite
+L 0xa587 dibuja_repite_una
+L 0xa59f dibuja_repite_abajo
+L 0xa5b4 dibuja_repite_cuenta
+L 0xa5d5 dibuja_pieza
+L 0xa5df pieza_del_marco
+L 0xa5fa pieza_de_sala
+L 0xa62a pinta_pieza
+L 0xa673 pinta_pieza_fin
+L 0xa674 dibuja_marcador
+L 0xa6c9 colorea_marcador
+L 0xa6d6 colorea_marcador_1
+L 0xa708 colorea_marcador_2
+L 0xa72e dibuja_menu
+L 0xa738 dibuja_marco
+L 0xa74a borra_pantalla
+L 0xa755 tapa_entrada
+B 0xa755 En la sala 19 la pieza 21 se vuelve a poner encima del soldado: asi pasa por detras. Tiene un fallo: el POKE 0xD2FE, 24 hace que la
+B 0xa755 biblioteca pinte ademas una fila de color de mas (0xD30E), y como la pieza llega al fondo de la ventana, esos tres bytes caen fuera
+B 0xa755 del bufer, en 0xCA1C + 21, donde el motor guarda los colores que tapa el soldado. Al reponerlos quedan manchas del color 0xB1
+L 0xa78c vuelve_a_la_entrada
+B 0xa78c Al perder una vida, el soldado vuelve al sitio y la postura con los que entro en la sala
+L 0xa7bb sortea
+L 0xa7c2 borra_listas
+L 0xa7ea suena
+L 0xa812 nada
+L 0xa813 vuelca_ventana
+L 0xa82c borra_ventana
+L 0xa84f borra_ventana_ya
+L 0xa85f colorea_ventana
+D 0xa878 0xa8bd resto_a878 Codigo sin camino de llegada: escribe 1 en los dos extremos de 13 renglones de 32 columnas en 0xBC66, el bufer de patrones
+L 0xa8bd lee_ventana
+L 0xa8d3 color_del_marco
+D 0xa8db 0xa8f3 resto_a8db Codigo sin camino de llegada: llena con 0x41 los 768 bytes de 0x5800. Es el sitio y el tamano de los atributos de la pantalla del Spectrum
+D 0xa8f3 0xa8f6 salida_basic jp 0xD178: el final del programa compilado
+D 0xa8f6 0xa988 resto_a8f6 146 bytes detras del programa: son los de grppe, que estaban ahi cuando se grabo este fichero. Iguales a los de 0x59BE de los datos
+C 0x82e5 GOSUB arranca   ()
+C 0x82ee POKE 0xDE3A (opcion_mandos), 26
+C 0x82f6 DOKE &fuente, &letras
+C 0x82ff POKE 0xAB6E (op_filas_de_color), 0
+C 0x8306 POKE 0xAB5A (op_guarda_color), 201
+C 0x830d POKE 0xD2FE (op_copia_color), 201
+C 0x8314 POKE 0xD53D (op_relleno), 241
+C 0x831b FILL desde &buferColores, 390 bytes
+C 0x8324 POKE 0xD53D (op_relleno), 0
+C 0x832c DOKE &bufPatrones, &buferPatrones
+C 0x8336 DOKE &bufColores, &buferColores
+C 0x833f POKE 0xD1B5 (anchoBufer), 30
+C 0x8346 POKE 0xDE3F (intentos), 5
+C 0x834d POKE 0xDE40 (clave_dada), 0
+C 0x8358 POKE 0xB832 (piezaDelRotulo), 1
+C 0x835f POKE 0xDE26 (cajaSoldado), 1
+C 0x8363 POKE 0xDE27, 0
+C 0x8367 POKE 0xDE28, 0
+C 0x836b POKE 0xDE29, 0
+C 0x836f POKE 0xDE2A, 0
+C 0x8373 POKE 0xDE2B, 255
+C 0x837a POKE 0xDE1C (cajaPajaro), 1
+C 0x837e POKE 0xDE1D, 0
+C 0x8382 POKE 0xDE1E, 0
+C 0x8386 POKE 0xDE1F, 24
+C 0x838a POKE 0xDE20, 8
+C 0x838e POKE 0xDE21, 255
+C 0x838f GOTO al_menu
+C 0x8392 GOSUB nada
+C 0x8399 IF saliendo <> 0 GOTO bucle_soldado
+C 0x839c GOSUB puestos_todos
+C 0x839f GOSUB choca_soldado
+C 0x83a2 GOSUB lleva_soldado
+C 0x83a5 GOSUB recorta_x
+C 0x83a8 GOSUB mide_soldado
+C 0x83b2 POKE 0xDE27, solY
+C 0x83b7 POKE 0xDE28, solXvista
+C 0x83bc POKE 0xDE29, alto
+C 0x83c1 POKE 0xDE2A, ancho
+C 0x83c6 IF cayendo <> 0 GOTO bucle_tiros
+C 0x83c9 GOSUB mira_el_suelo
+C 0x83cc GOSUB granadas_todas
+C 0x83cf GOSUB lee_disparo
+C 0x83d5 pBalas = &balas
+C 0x83da deEnemigos = 0
+C 0x83dd GOSUB balas_todas
+C 0x83e7 IF sala <= 7 GOTO bucle_granada_ene
+C 0x83ea GOSUB mueve_soldados
+C 0x83f1 IF granadaEne = 0 GOTO bucle_explosion
+C 0x83f4 GOSUB mueve_granada_ene
+C 0x83fb IF explosionGrande = 0 GOTO bucle_pajaros
+C 0x83fe GOSUB columna_de_agua
+C 0x8408 IF sala > 6 GOTO bucle_pajaros_2
+C 0x840b GOSUB saca_pajaro
+C 0x8412 IF pajaro = 0 GOTO bucle_final
+C 0x8415 GOSUB pajaros
+C 0x841c IF mision_cumplida = 0 GOTO bucle_pausa
+C 0x841f GOSUB final_del_juego
+C 0x842a IF INKEY(tecla_pausa) <> 0 GOTO bucle_reiniciar
+C 0x842f PAUSE 0
+C 0x843a IF INKEY(tecla_reiniciar) <> 0 GOTO bucle_musica
+C 0x843d GOTO al_menu
+C 0x8440 GOSUB mira_musica
+C 0x8447 IF fin_partida = 0 GOTO bucle_puerta
+C 0x844c PAUSE 0
+C 0x844f GOTO al_menu
+C 0x8456 IF salaDestino = 0 GOTO bucle_cierra
+C 0x845c solX = xDestino
+C 0x8462 salaAntes = sala
+C 0x8468 sala = salaDestino
+C 0x846b GOSUB sale_por_puerta
+C 0x846e GOSUB cambia_sala
+C 0x8471 GOSUB vuelca_ventana
+C 0x8474 GOTO bucle
+C 0x8477 GOSUB v_deshace
+C 0x8480 FILL desde &saliendo, 245 bytes
+C 0x8489 FILL desde &parY, 104 bytes
+C 0x848c GOSUB v_borra_listas
+C 0x8491 BORDER 1
+C 0x8496 fase = 5
+C 0x8499 GOSUB borra_todos_soldados
+C 0x849e vidas = 57
+C 0x84a4 dibujoSol = 108
+C 0x84ab solY = opcion_mandos
+C 0x84b0 solX = 17
+C 0x84b9 POKE 0xD1B4 (aPantalla), 0
+C 0x84ba GOSUB borra_pantalla
+C 0x84bd GOSUB dibuja_menu
+C 0x84c8 IF opcion_mandos <> 42 GOTO textos_menu
+C 0x84cd sin_leer_mando = 1
+C 0x84d0 GOSUB apaga_cancion
+C 0x84d9 POKE 0xD1BC (color), 241
+C 0x84e0 LOCATE columna 11, fila 5
+C 0x84e4 PRINT "1-TECLADO"
+C 0x84f7 LOCATE columna 11, fila 7
+C 0x84fb PRINT "2-JOYSTICK"
+C 0x850f LOCATE columna 11, fila 9
+C 0x8513 PRINT "3-JUGAR"
+C 0x8524 LOCATE columna 11, fila 11
+C 0x8528 PRINT "M-MUSICA"
+C 0x8539 IF clave_dada <> 0 GOTO textos_menu_2
+C 0x8542 LOCATE columna 7, fila 13
+C 0x8546 PRINT "A-CODIGO DE ACCESO"
+C 0x8562 POKE 0xD1BC (color), 161
+C 0x8569 LOCATE columna 4, fila 17
+C 0x856d PRINT "PROGRAMA POR VICTOR RUIZ"
+C 0x858f LOCATE columna 2, fila 19
+C 0x8593 PRINT "COPYRIGHT DINAMIC SOFT. 1987"
+C 0x85b3 GOSUB lee_ventana
+C 0x85b8 colorFondo = 241
+C 0x85bb GOSUB colorea_ventana
+C 0x85c2 solY = opcion_mandos
+C 0x85c5 GOSUB nada
+C 0x85ce POKE 0xD1BC (color), 129
+C 0x85cf GOSUB pinta_soldado
+C 0x85d8 IF INKEY(1) <> 0 GOTO menu_joystick
+C 0x85db GOSUB define_teclas
+C 0x85e0 solY = 26
+C 0x85e5 sin_leer_mando = 0
+C 0x85ee IF INKEY(2) <> 0 GOTO menu_jugar
+C 0x85f7 POKE 0xDE13 (tecla_derecha), 79
+C 0x85fb POKE 0xDE14 (tecla_izquierda), 76
+C 0x85ff POKE 0xDE15 (tecla_arriba), 77
+C 0x8603 POKE 0xDE16 (tecla_fuego1), 64
+C 0x8607 POKE 0xDE17 (tecla_abajo), 78
+C 0x860b POKE 0xDE18 (tecla_fuego2), 72
+C 0x860f POKE 0xDE19 (tecla_reiniciar), 9
+C 0x8613 POKE 0xDE1A (tecla_pausa), 0
+C 0x8616 solY = 42
+C 0x861b sin_leer_mando = 1
+C 0x8626 IF clave_dada <> 1 GOTO menu_clave
+C 0x862f IF INKEY(3) <> 0 GOTO menu_clave
+C 0x8632 GOTO empieza_partida
+C 0x863a IF clave_dada <> 0 GOTO menu_animado
+C 0x8643 IF INKEY(22) <> 0 GOTO menu_animado
+C 0x8646 GOSUB pide_clave
+C 0x8649 GOSUB mira_musica
+C 0x864f copiaY = solY
+C 0x8654 solY = 55
+C 0x8657 GOSUB saca_pajaro_2
+C 0x865d solY = copiaY
+C 0x8664 IF pajaro = 0 GOTO menu_cierra
+C 0x8667 GOSUB pajaros
+C 0x866a GOSUB vuelca_ventana
+C 0x866d GOTO bucle_menu
+C 0x8676 POKE 0xD1BC (color), 113
+C 0x867d LOCATE columna 5, fila 14
+C 0x8681 PRINT "CODIGO DE ACCESO ? "
+C 0x8698 GOSUB v_input_numero   ()
+C 0x869b clave = ?
+C 0x86a8 IF clave = 0x915F GOTO clave_buena
+C 0x86ab GOTO clave_mala
+C 0x86b4 POKE 0xDE40 (clave_dada), 1
+C 0x86bb POKE 0xD1B4 (aPantalla), 1
+C 0x86c2 LOCATE columna 6, fila 11
+C 0x86c6 PRINT "                  "
+C 0x86e2 POKE 0xD1B4 (aPantalla), 0
+C 0x86e3 RETURN
+C 0x86ea POKE 0xD1BC (color), 129
+C 0x86ef quedanIntentos = intentos
+C 0x86f8 LOCATE columna 1, fila 14
+C 0x8702 POKE 0xD1B5 (anchoBufer), 32
+C 0x8703 PRINT "CODIGO ERRONEO-ACCESO DENEGADO"
+C 0x872b POKE 0xD1B5 (anchoBufer), 30
+C 0x8732 quedanIntentos = quedanIntentos - 1
+C 0x873c POKE 0xDE3F (intentos), quedanIntentos
+C 0x873f PAUSE 0
+C 0x8746 IF quedanIntentos <> 0 GOTO clave_mala_fin
+C 0x874f LOCATE columna 3, fila 15
+C 0x8753 PRINT " LO SIENTO TE HAS PASADO. "
+C 0x8773 PAUSE 0
+C 0x8776 GOSUB L_0000   ()
+C 0x8779 RETURN
+C 0x877d parY = &cancion
+C 0x8780 GOSUB v_toca_cancion
+C 0x8783 RETURN
+C 0x8788 IF musica <> 0 GOTO apaga_musica
+C 0x878b GOSUB v_solo_efectos
+C 0x8790 musica = 1
+C 0x8793 GOTO suelta_m
+C 0x8798 musica = 0
+C 0x879b GOSUB apaga_cancion
+C 0x87a4 IF INKEY(34) <> 0 GOTO suelta_m_fin
+C 0x87a7 GOTO suelta_m
+C 0x87aa RETURN
+C 0x87b1 IF INKEY(34) <> 0 GOTO mira_musica_fin
+C 0x87b4 GOSUB cambia_musica
+C 0x87b7 RETURN
+C 0x87b8 GOSUB vuelca_ventana
+C 0x87c1 IF INKEY(64) <> 0 GOTO define_empieza
+C 0x87c4 GOTO define_teclas
+C 0x87cd LOCATE columna 9, fila 13
+C 0x87d1 PRINT "              "
+C 0x87e6 i = 0
+C 0x87ed fin_i = 8
+C 0x87f3 letra = 0
+C 0x87fa finLetra = 9
+C 0x8810 parY = PEEK((i) * 9 + 0xD100 + letra)
+C 0x881e LOCATE columna 12 + letra, fila 13
+C 0x8825 PRINT CHR$(parY)
+C 0x882a letra = letra + 1
+C 0x8834 IF letra + 1 < finLetra GOTO define_letra
+C 0x8839 PAUSE 0
+C 0x8849 POKE &tecla_derecha + i, tecla_pulsada
+C 0x884d sonido = 34
+C 0x8850 GOSUB suena
+C 0x8857 i = i + 1
+C 0x8861 IF i + 1 < fin_i GOTO define_tecla
+C 0x8864 RETURN
+C 0x886b POKE 0xAB5A (op_guarda_color), 201
+C 0x8873 POKE 0xDE3A (opcion_mandos), solY
+C 0x8874 GOSUB borra_pantalla
+C 0x887a dibujoSol = 66
+C 0x887f solY = 50
+C 0x8884 solX = 13
+C 0x8889 salto = 1
+C 0x888f sala = 0
+C 0x8892 GOSUB dibuja_marcador
+C 0x8895 GOSUB colorea_marcador
+C 0x8898 GOSUB monta_sala
+C 0x889b GOSUB pinta_vidas
+C 0x889e GOSUB pinta_puntos
+C 0x88a1 GOSUB pinta_fase
+C 0x88a4 GOTO bucle
+C 0x88ad vidas = vidas - 1
+C 0x88b6 POKE 0xD1BC (color), 241
+C 0x88bd LOCATE columna 2, fila 18
+C 0x88c4 PRINT CHR$(vidas)
+C 0x88cc IF vidas <= 48 GOTO sin_vidas
+C 0x88cf RETURN
+C 0x88d0 GOTO mision_fracasada
+C 0x88df IF INKEY(tecla_fuego2) <> 0 GOTO fuego2_suelto
+C 0x88e5 parY = 0
+C 0x88e8 RETURN
+C 0x88ec parY = 1
+C 0x88ef RETURN
+C 0x88f6 POKE 0xD1BC (color), 241
+C 0x88fd POKE 0xD802 (op_signo), 24
+C 0x8904 POKE 0xD1B1 (modoNumero), 1
+C 0x890b LOCATE columna 14, fila 19
+C 0x8912 PRINT puntos
+C 0x8915 PRINT "0"
+C 0x8920 POKE 0xD1B1 (modoNumero), 0
+C 0x8921 RETURN
+C 0x8928 POKE 0xD1BC (color), 129
+C 0x8929 GOSUB acaba_partida
+C 0x8932 LOCATE columna 5, fila 8
+C 0x8936 PRINT "LA MISION HA FRACASADO"
+C 0x8950 RETURN
+C 0x8953 fin_partida = 1
+C 0x8956 GOSUB borra_ventana
+C 0x8959 GOSUB nada
+C 0x895c GOSUB vuelca_ventana
+C 0x895f RETURN
+C 0x8966 POKE 0xD1BC (color), 241
+C 0x8967 GOSUB acaba_partida
+C 0x8970 LOCATE columna 11, fila 6
+C 0x8974 PRINT "YOU MADE IT"
+C 0x8983 GOSUB fase_completada_texto
+C 0x8988 PAUSE 5
+C 0x898e sonido = 92
+C 0x8991 GOSUB suena
+C 0x899a POKE 0xD1BC (color), 33
+C 0x89a1 LOCATE columna 4, fila 10
+C 0x89ab POKE 0xD1B5 (anchoBufer), 32
+C 0x89ac PRINT "CONTINUARA EN NAVY MOVES"
+C 0x89ce POKE 0xD1B5 (anchoBufer), 30
+C 0x89cf RETURN
+C 0x89d0 GOSUB limpia_ventana
+C 0x89d9 POKE 0xD1BC (color), 129
+C 0x89e0 POKE 0xD1B1 (modoNumero), 0
+C 0x89e7 LOCATE columna 8, fila 8
+C 0x89eb PRINT "COMPLETADA FASE "
+C 0x8a02 PRINT fase
+C 0x8a0b fase = fase + 1
+C 0x8a14 POKE 0xD1B1 (modoNumero), 1
+C 0x8a17 PAUSE 0
+C 0x8a1a RETURN
+C 0x8a21 POKE 0xD1B1 (modoNumero), 1
+C 0x8a28 POKE 0xD1BC (color), 241
+C 0x8a2f LOCATE columna 25, fila 19
+C 0x8a36 PRINT fase
+C 0x8a39 RETURN
+C 0x8a3c quienSale = 2
+C 0x8a3f GOSUB sortea
+C 0x8a49 IF azar > 30 GOTO mueve_soldados_ya
+C 0x8a4c GOSUB saca_soldado
+C 0x8a4f GOTO soldados_todos
+C 0x8a59 IF muriendo > 5 GOTO pierde_vida
+C 0x8a5c GOTO muere_paso
+C 0x8a61 sonido = 142
+C 0x8a64 GOSUB suena
+C 0x8a67 GOSUB quita_vida
+C 0x8a6a GOSUB vuelve_a_la_entrada
+C 0x8a6d GOTO monta_sala
+C 0x8a73 dibujo = 108
+C 0x8a7a IF balaDir <> 0 GOTO mueve_bala_2
+C 0x8a80 dibujo = 106
+C 0x8a87 IF deEnemigos = 0 GOTO mueve_bala_3
+C 0x8a8d dibujo = 108
+C 0x8a90 GOSUB choca_bala
+C 0x8a96 pintaY = balaY
+C 0x8a9c pintaX = balaX
+C 0x8a9f GOSUB pinta_dibujo
+C 0x8aa8 balaX = balaX - 3
+C 0x8aaf IF balaDir <> 0 GOTO mueve_bala_fin
+C 0x8ab8 balaX = balaX + 6
+C 0x8abb RETURN
+C 0x8ac3 i = 0x7EC8
+C 0x8ace fin_i = 0x7ED5
+C 0x8ad9 IF PEEK(i) <> 250 GOTO dispara_siguiente
+C 0x8ae5 parY = i - 1
+C 0x8ae8 GOTO bala_nueva
+C 0x8af2 i = i + 2
+C 0x8af9 i = i + 1
+C 0x8b03 IF i + 1 < fin_i GOTO dispara_busca
+C 0x8b06 RETURN
+C 0x8b11 POKE parY, solX - 2
+C 0x8b19 POKE parY + 1, solY + 6
+C 0x8b1e POKE parY + 1 + 1, mira_izq
+C 0x8b23 IF mira_izq <> 0 GOTO bala_nueva_fin
+C 0x8b30 POKE parY, solX + 6
+C 0x8b31 RETURN
+C 0x8b34 n = 0
+C 0x8b3e fin_n = 4 - deEnemigos
+C 0x8b4f pBala = (n) * 3 + pBalas
+C 0x8b5a balaY = PEEK(pBala + 1)
+C 0x8b64 IF balaY <> 250 GOTO balas_mueve
+C 0x8b67 GOTO balas_siguiente
+C 0x8b6e balaX = PEEK(pBala)
+C 0x8b79 balaDir = PEEK(pBala + 2)
+C 0x8b7c GOSUB mueve_bala
+C 0x8b86 POKE pBala, balaX
+C 0x8b8b POKE pBala + 1, balaY
+C 0x8b90 POKE pBala + 1 + 1, balaDir
+C 0x8b94 n = n + 1
+C 0x8b99 IF fin_n >= n GOTO balas_una
+C 0x8b9c RETURN
+C 0x8ba4 IF balaX <= 60 GOTO choca_bala_pared
+C 0x8ba9 balaY = 250
+C 0x8baf ancho = 2
+C 0x8bb5 alto = 4
+C 0x8bb8 GOSUB choca_bala_sala
+C 0x8bc2 IF choque <> 6 GOTO choca_bala_pajaro
+C 0x8bc7 balaY = 250
+C 0x8bcd parPuntero = &cajaPajaro
+C 0x8bd0 GOSUB choca
+C 0x8bda IF choque <> 1 GOTO choca_bala_quien
+C 0x8be1 IF pajaro = 0 GOTO choca_bala_quien
+C 0x8bea pajaroY = pajaroY - 8
+C 0x8bf4 puntos = puntos + 55
+C 0x8bf7 GOSUB pinta_puntos
+C 0x8bfd sonido = 134
+C 0x8c00 GOSUB suena
+C 0x8c07 IF deEnemigos = 0 GOTO choca_bala_propia
+C 0x8c0a GOTO choca_bala_enemiga
+C 0x8c10 ancho = 2
+C 0x8c16 alto = 4
+C 0x8c19 GOSUB choca_bala_soldados
+C 0x8c1c RETURN
+C 0x8c20 ancho = 2
+C 0x8c26 alto = 1
+C 0x8c29 GOSUB caja_de_bala
+C 0x8c2c GOSUB mata_si_toca
+C 0x8c33 IF muriendo = 0 GOTO choca_bala_fin
+C 0x8c38 balaY = 250
+C 0x8c3b RETURN
+C 0x8c43 POKE 0xD098 (parY), balaY
+C 0x8c48 POKE 0xD099 (parX), balaX
+C 0x8c49 RETURN
+C 0x8c4a GOSUB caja_de_bala
+C 0x8c50 parPuntero = &soldados
+C 0x8c53 GOSUB choca_con_soldados
+C 0x8c5d IF choque <> 1 GOTO choca_bala_soldados_fin
+C 0x8c69 IF PEEK(halladoFicha + 6) <> 0 GOTO choca_bala_soldados_fin
+C 0x8c72 POKE halladoFicha, 2
+C 0x8c7d POKE halladoFicha + 6, 1
+C 0x8c80 balaY = 250
+C 0x8c8a puntos = puntos + 25
+C 0x8c8d GOSUB pinta_puntos
+C 0x8c93 sonido = 142
+C 0x8c96 GOSUB suena
+C 0x8c99 RETURN
+C 0x8ca0 POKE 0xAE56 (paso_fichas), 13
+C 0x8ca1 GOSUB choca
+C 0x8caa POKE 0xAE56 (paso_fichas), 5
+C 0x8cab RETURN
+C 0x8cac GOSUB lee_direccion
+C 0x8cb3 IF muriendo = 0 GOTO soldado_escala
+C 0x8cb6 GOSUB muere_soldado
+C 0x8cb9 GOTO saliendo_mira
+C 0x8cc0 IF en_escala = 0 GOTO soldado_sale
+C 0x8cc3 GOTO en_la_escala
+C 0x8cca IF saliendo = 0 GOTO soldado_lanza
+C 0x8ccd GOTO saliendo_paso
+C 0x8cd4 IF lanzando = 0 GOTO soldado_salta
+C 0x8cd7 GOSUB lanza_paso
+C 0x8cda GOTO pinta_soldado
+C 0x8ce1 IF salto = 0 GOTO soldado_cae
+C 0x8ce4 GOTO salto_paso
+C 0x8ceb IF cayendo = 0 GOTO soldado_anda
+C 0x8cee GOTO se_hunde
+C 0x8cf5 IF direccion = 0 GOTO soldado_arriba
+C 0x8cf8 GOSUB anda_segun_tecla
+C 0x8d02 IF direccion <> 3 GOTO soldado_granada
+C 0x8d0e IF (aterriza OR en_puerta) <> 0 GOTO soldado_granada
+C 0x8d11 GOTO mira_escala
+C 0x8d1b IF direccion <> 4 GOTO soldado_abajo
+C 0x8d20 lanzando = 3
+C 0x8d26 sonido = 60
+C 0x8d29 GOSUB suena
+C 0x8d33 IF direccion <> 5 GOTO soldado_de_pie
+C 0x8d36 GOTO baja_o_se_agacha
+C 0x8d39 GOSUB levanta
+C 0x8d3c GOSUB elige_dibujo
+C 0x8d41 aterriza = 0
+C 0x8d44 GOSUB pinta_soldado
+C 0x8d47 RETURN
+C 0x8d4c IF agachado = 0 GOTO levanta_fin
+C 0x8d55 solY = solY - 8
+C 0x8d5a agachado = 0
+C 0x8d5d RETURN
+C 0x8d64 solY = solY - 2
+C 0x8d6e IF salto > 4 GOTO salto_escalon
+C 0x8d77 solY = solY + 4
+C 0x8d81 IF sala > 7 GOTO salto_escalon
+C 0x8d84 GOSUB salto_cae
+C 0x8d8e IF salto <> 8 GOTO salto_dibujo
+C 0x8d95 IF mira_izq <> 0 GOTO salto_dibujo
+C 0x8d98 GOSUB choca_soldado
+C 0x8da2 IF choque <> 6 GOTO salto_dibujo
+C 0x8dab solX = solX - 2
+C 0x8db1 dibujoSol = 78
+C 0x8db8 IF mira_izq <> 0 GOTO salto_lado
+C 0x8dbe dibujoSol = 76
+C 0x8dc1 GOSUB anda
+C 0x8dca salto = salto - 1
+C 0x8dcd GOSUB pinta_soldado
+C 0x8dd4 IF salto <> 0 GOTO salto_fin
+C 0x8dda pasoSol = 0
+C 0x8ddf aterriza = 1
+C 0x8de6 IF mira_izq <> 0 GOTO salto_fin
+C 0x8def solX = solX + 2
+C 0x8df2 RETURN
+C 0x8df9 salto = salto + 1
+C 0x8dff ancho = 8
+C 0x8e05 alto = 28
+C 0x8e08 GOSUB choca_soldado_caja
+C 0x8e12 IF choque <> 1 GOTO salto_cae_2
+C 0x8e17 salto = 1
+C 0x8e20 solY = choqueY - 26
+C 0x8e2b IF solY < 72 GOTO salto_cae_fin
+C 0x8e30 salto = 1
+C 0x8e33 RETURN
+C 0x8e3b IF sala <> 19 GOTO empieza_salto_ya
+C 0x8e45 IF solX <= 18 GOTO empieza_salto_ya
+C 0x8e4a salto = 0
+C 0x8e4d GOTO pinta_soldado
+C 0x8e53 sonido = 0
+C 0x8e56 GOSUB suena
+C 0x8e59 GOTO pinta_soldado
+C 0x8e62 lanzando = lanzando - 1
+C 0x8e6c IF lanzando > 1 GOTO lanza_suelta
+C 0x8e6f GOSUB lanza_suelta
+C 0x8e79 dibujoSol = dibujoSol + 2
+C 0x8e7c RETURN
+C 0x8e81 IF lanzando <> 0 GOTO lanza_dibujo
+C 0x8e84 GOSUB lanza_granada
+C 0x8e8a dibujoSol = 80
+C 0x8e91 IF mira_izq <> 0 GOTO lanza_dibujo_fin
+C 0x8e97 dibujoSol = 86
+C 0x8e9a RETURN
+C 0x8e9e copiaDibujo = dibujoSol
+C 0x8ea1 GOSUB pinta_soldado
+C 0x8eaf dibujoSol = PEEK(&animMuerte + muriendo)
+C 0x8eb2 GOSUB pinta_soldado
+C 0x8eb8 dibujoSol = copiaDibujo
+C 0x8ec1 muriendo = muriendo + 1
+C 0x8ecb IF muriendo <> 2 GOTO muere_paso_fin
+C 0x8ed1 sonido = 40
+C 0x8ed4 GOSUB suena
+C 0x8ed7 RETURN
+C 0x8ee1 granadaDX = PEEK(&curvaGranada + granadaPaso)
+C 0x8ef9 granadaY = PEEK(0x7E20 + granadaPaso) + granadaY - 2
+C 0x8f04 granadaX = granadaX - granadaDX
+C 0x8f0b IF granadaDir <> 0 GOTO granada_choca
+C 0x8f1b granadaX = granadaX + granadaDX + granadaDX
+C 0x8f21 ancho = 2
+C 0x8f27 alto = 6
+C 0x8f2a GOSUB choca_granada
+C 0x8f34 IF choque <> 6 GOTO granada_estalla
+C 0x8f3e granadaDir = 1 - granadaDir
+C 0x8f41 GOTO granada_avanza
+C 0x8f47 dibujo = 12
+C 0x8f51 IF granadaPaso <= 26 GOTO granada_cuenta
+C 0x8f57 dibujo = 22
+C 0x8f5d ancho = 36
+C 0x8f63 alto = 6
+C 0x8f66 GOSUB onda_granada
+C 0x8f6c sonido = 162
+C 0x8f6f GOSUB suena
+C 0x8f78 granadaPaso = granadaPaso + 2
+C 0x8f82 IF granadaPaso <= 30 GOTO granada_dibujo
+C 0x8f87 granadaPaso = 255
+C 0x8f94 IF dibujo <> 22 GOTO granada_pinta
+C 0x8f9d POKE 0xAB5A (op_guarda_color), 253
+C 0x8fa4 POKE 0xD1BC (color), 129
+C 0x8fa8 pintaY = granadaY
+C 0x8fae pintaX = granadaX
+C 0x8fb1 GOSUB pinta_dibujo
+C 0x8fb4 RETURN
+C 0x8fb8 i = &granadas
+C 0x8fc3 fin_i = 0x7EC4
+C 0x8fd2 IF PEEK(i + 3) <> 255 GOTO lanza_granada_siguiente
+C 0x8fd8 parY = i
+C 0x8fdb GOTO granada_nueva
+C 0x8fe5 i = i + 3
+C 0x8fec i = i + 1
+C 0x8ff6 IF i + 1 < fin_i GOTO lanza_granada_busca
+C 0x8ff9 RETURN
+C 0x9001 POKE parY, solX
+C 0x9006 POKE parY + 1, solY
+C 0x900b POKE parY + 1 + 1, mira_izq
+C 0x900f POKE parY + 1 + 1 + 1, 0
+C 0x9014 IF mira_izq <> 0 GOTO granada_nueva_fin
+C 0x9021 POKE parY, solX + 4
+C 0x9022 RETURN
+C 0x9026 centroX = granadaX
+C 0x902c areaY = granadaY
+C 0x9035 areaX = centroX - 15
+C 0x9038 GOSUB recorta_area
+C 0x903e i_A4 = 0
+C 0x9045 fin_A4 = 3
+C 0x904f POKE 0xD098 (parY), areaY
+C 0x9054 POKE 0xD099 (parX), areaX
+C 0x9062 parPuntero = (i_A4) * 13 + &soldados
+C 0x9065 GOSUB choca_con_soldados
+C 0x906f IF choque <> 1 GOTO onda_expansiva_siguiente
+C 0x9078 POKE halladoFicha, 2
+C 0x9083 POKE halladoFicha + 6, 1
+C 0x908e POKE halladoFicha + 8, 250
+C 0x9099 POKE halladoFicha + 11, 250
+C 0x90a1 puntos = puntos + 25
+C 0x90a8 i_A4 = i_A4 + 1
+C 0x90b2 IF i_A4 + 1 < fin_A4 GOTO onda_expansiva_uno
+C 0x90b5 RETURN
+C 0x90bd IF areaX > 255 GOTO recorta_area_fin
+C 0x90c7 IF areaX <= 128 GOTO recorta_area_fin
+C 0x90cc areaX = 0
+C 0x90d2 ancho = 21
+C 0x90d5 RETURN
+C 0x90d8 i_C4 = 0
+C 0x90dd fin_C4 = 2
+C 0x90ed pGranada = (i_C4) * 4 + &granadas
+C 0x90f3 granadaPaso = 0
+C 0x90fa granadaX = PEEK(pGranada)
+C 0x9105 granadaY = PEEK(pGranada + 1)
+C 0x9110 granadaDir = PEEK(pGranada + 2)
+C 0x911b granadaPaso = PEEK(pGranada + 3)
+C 0x9125 IF granadaPaso <> 255 GOTO granadas_mueve
+C 0x9128 GOTO granadas_siguiente
+C 0x912b GOSUB mueve_granada
+C 0x9135 POKE pGranada, granadaX
+C 0x913a POKE pGranada + 1, granadaY
+C 0x913f POKE pGranada + 1 + 1, granadaDir
+C 0x9144 POKE pGranada + 1 + 1 + 1, granadaPaso
+C 0x9148 i_C4 = i_C4 + 1
+C 0x914d IF fin_C4 >= i_C4 GOTO granadas_una
+C 0x9150 RETURN
+C 0x9153 finTeclas = 5
+C 0x9158 direccion = 0
+C 0x915e i = 0
+C 0x9163 i = 1
+C 0x9169 fin_i = finTeclas
+C 0x9175 parY = PEEK(&teclas + i)
+C 0x917f IF INKEY(parY) <> 0 GOTO lee_direccion_siguiente
+C 0x9185 direccion = i
+C 0x918b i = i + 1
+C 0x9190 IF fin_i >= i GOTO lee_direccion_una
+C 0x9193 RETURN
+C 0x91a2 IF ((en_escala OR cayendo) OR muriendo) = 0 GOTO lee_disparo_tecla
+C 0x91a5 RETURN
+C 0x91a6 GOSUB lee_fuego2
+C 0x91ad IF parY <> 0 GOTO lee_disparo_suelta
+C 0x91b4 IF fuego2_antes <> 0 GOTO lee_disparo_suelta
+C 0x91b9 sin_leer = 0
+C 0x91bf sonido = 34
+C 0x91c2 GOSUB suena
+C 0x91c5 GOSUB dispara
+C 0x91ca fuego2_antes = 0
+C 0x91cd GOSUB lee_fuego2
+C 0x91d4 IF parY <> 0 GOTO lee_disparo_fin
+C 0x91d9 fuego2_antes = 1
+C 0x91dc RETURN
+C 0x91e0 pAndar = &andar
+C 0x91e3 GOSUB paso_soldado
+C 0x91ea IF mira_izq <> 0 GOTO elige_dibujo_fin
+C 0x91f3 dibujoSol = dibujoSol + 6
+C 0x91f6 RETURN
+C 0x9202 dibujoSol = PEEK(pAndar + pasoSol)
+C 0x920c IF pasoSol <= 2 GOTO paso_soldado_fin
+C 0x9211 pasoSol = 0
+C 0x9214 GOTO paso_soldado
+C 0x9217 RETURN
+C 0x9223 dibujo = PEEK(pAndar + pasoEne)
+C 0x922d IF pasoEne <= 2 GOTO paso_enemigo_fin
+C 0x9232 pasoEne = 0
+C 0x9235 GOTO paso_enemigo
+C 0x9238 RETURN
+C 0x923c ancho = 6
+C 0x9242 alto = 32
+C 0x9249 IF salto = 0 GOTO choca_soldado_caja
+C 0x924f ancho = 8
+C 0x9255 alto = 24
+C 0x9258 GOSUB recorta_x
+C 0x9262 POKE 0xD098 (parY), solY
+C 0x9267 POKE 0xD099 (parX), solXvista
+C 0x926b parPuntero = &choques
+C 0x9274 POKE 0xAE56 (paso_fichas), 5
+C 0x9275 GOSUB busca_choque
+C 0x927a choque = 0
+C 0x9287 IF halladoN <> 0xFFFF GOTO choca_ficha
+C 0x928a RETURN
+C 0x928f choque = PEEK(halladoFicha)
+C 0x929a choqueY = PEEK(halladoFicha + 1)
+C 0x92a5 choqueX = PEEK(halladoFicha + 2)
+C 0x92b0 choqueAlto = PEEK(halladoFicha + 3)
+C 0x92bb choqueAncho = PEEK(halladoFicha + 4)
+C 0x92be RETURN
+C 0x92c6 POKE 0xD098 (parY), granadaY
+C 0x92cb POKE 0xD099 (parX), granadaX
+C 0x92cc GOTO choca_sala
+C 0x92cf GOSUB caja_de_bala
+C 0x92d2 GOTO choca_sala
+C 0x92dc POKE 0xD098 (parY), tiroEneY
+C 0x92e1 POKE 0xD099 (parX), tiroEneX
+C 0x92e2 GOTO choca_sala
+C 0x92e9 solXvista = solX
+C 0x92f3 IF solX > 255 GOTO recorta_x_fin
+C 0x92fd IF solX <= 128 GOTO recorta_x_fin
+C 0x9302 solXvista = 0
+C 0x9305 RETURN
+C 0x9315 parPuntero = DEEK(dibujoSol + &dibujos) + &baseDibujos
+C 0x931c alto = PEEK(parPuntero)
+C 0x9327 ancho = PEEK(parPuntero + 1)
+C 0x9332 IF solX = solXvista GOTO mide_soldado_fin
+C 0x933e ancho = solX + 6 - 255
+C 0x9341 RETURN
+C 0x934a POKE 0xD098 (parY), solY
+C 0x934f POKE 0xD099 (parX), solX
+C 0x935f parPuntero = DEEK(dibujoSol + &dibujos) + &baseDibujos
+C 0x936f IF PEEK(parPuntero) + solY > 104 GOTO pinta_soldado_ya
+C 0x937a IF solY < 0 GOTO pinta_soldado_ya
+C 0x9383 POKE 0xAB5A (op_guarda_color), 253
+C 0x938a POKE 0xD1BC (color), 112
+C 0x9395 IF sala <= 7 GOTO pinta_soldado_ya
+C 0x939e POKE 0xD1BC (color), 225
+C 0x939f GOSUB v_pinta_dibujo
+C 0x93a8 POKE 0xAB5A (op_guarda_color), 201
+C 0x93b0 IF sala <> 19 GOTO pinta_soldado_fin
+C 0x93b3 GOSUB tapa_entrada
+C 0x93b6 RETURN
+C 0x93bd solX = solX - 1
+C 0x93c4 IF mira_izq <> 0 GOTO anda_choca
+C 0x93cd solX = solX + 2
+C 0x93d0 GOSUB choca_soldado
+C 0x93da IF choque <> 6 GOTO anda_caja_fuerte
+C 0x93dd GOTO anda_atras
+C 0x93e7 IF choque <> 4 GOTO anda_fin
+C 0x93ec mision_cumplida = 1
+C 0x93ef RETURN
+C 0x93f6 solX = solX + 1
+C 0x93fd IF mira_izq <> 0 GOTO anda_atras_fin
+C 0x9406 solX = solX - 2
+C 0x9409 RETURN
+C 0x9414 IF sala <= 7 GOTO emboscada_sigue
+C 0x9417 GOTO puesto_de_sala
+C 0x941e IF emboscada = 0 GOTO emboscada_empieza
+C 0x9421 GOTO emboscada_paso
+C 0x9424 GOTO emboscada_sortea
+C 0x942e emboscada = emboscada - 1
+C 0x943c dibujo = PEEK(&animEmboscada + emboscada)
+C 0x943f GOSUB emboscada_sitio
+C 0x9442 GOTO pinta_dibujo
+C 0x9448 pintaX = embX
+C 0x944e pintaY = embY
+C 0x9451 RETURN
+C 0x945b parY = (RND) / 10922
+C 0x9467 parY = (parY) * 2
+C 0x947c parY = (sala) * 6 + &puestosSelva + parY
+C 0x9483 embX = PEEK(parY)
+C 0x948e embY = PEEK(parY + 1)
+C 0x9493 emboscada = 7
+C 0x9496 GOSUB emboscada_sitio
+C 0x9499 GOTO tira_granada_ene
+C 0x94a9 parY = (sala) * 3 + &puestos
+C 0x94b0 pintaX = PEEK(parY)
+C 0x94bb pintaY = PEEK(parY + 1)
+C 0x94c5 pPuesto = parY + 2
+C 0x94cb puesto = 0
+C 0x94d2 puesto = PEEK(pPuesto)
+C 0x94d9 IF puesto <> 0 GOTO puesto_fijo
+C 0x94dc RETURN
+C 0x94e4 IF puesto <> 1 GOTO puesto_ventana
+C 0x94e7 GOTO tira_a_veces
+C 0x94f1 IF puesto > 6 GOTO puesto_animado
+C 0x94f4 GOSUB tira_a_veces
+C 0x94ff parY = &animPuesto + puesto
+C 0x9508 dibujo = PEEK(parY)
+C 0x9512 IF dibujo > 4 GOTO puesto_paso
+C 0x9519 IF saliendo <> 0 GOTO puesto_paso
+C 0x951c GOTO puerta
+C 0x951f GOSUB puesto_ritmo
+C 0x9529 IF dibujo <> 255 GOTO puesto_pinta
+C 0x9534 puesto = PEEK(parY + 1)
+C 0x9537 GOTO puesto_animado
+C 0x9541 POKE pPuesto, puesto
+C 0x9548 POKE 0xD1BC (color), 129
+C 0x954f POKE 0xAB5A (op_guarda_color), 253
+C 0x9550 GOSUB pinta_dibujo
+C 0x9559 POKE 0xAB5A (op_guarda_color), 201
+C 0x955a RETURN
+C 0x9561 ritmoPuesto = ritmoPuesto - 1
+C 0x9568 IF ritmoPuesto <> 0 GOTO puesto_ritmo_fin
+C 0x9571 puesto = puesto + 1
+C 0x9576 ritmoPuesto = 3
+C 0x9579 RETURN
+C 0x957d i_C4 = 0
+C 0x9582 i_C4 = 0
+C 0x9587 fin_C4 = 2
+C 0x9597 pSoldado = (i_C4) * 13 + &soldados
+C 0x959e eneVivo = PEEK(pSoldado)
+C 0x95a9 eneY = PEEK(pSoldado + 1)
+C 0x95b4 eneX = PEEK(pSoldado + 2)
+C 0x95bf eneDir = PEEK(pSoldado + 5)
+C 0x95ca eneMuere = PEEK(pSoldado + 6)
+C 0x95d4 pBalasEne = pSoldado + 7
+C 0x95de IF eneX <> 65 GOTO soldados_uno_2
+C 0x95e3 eneVivo = 0
+C 0x95ed IF eneX <> 240 GOTO soldados_uno_3
+C 0x95f2 eneVivo = 0
+C 0x95f9 IF eneVivo <> 0 GOTO soldados_mueve
+C 0x95fc GOTO soldados_balas
+C 0x95ff GOSUB mueve_enemigo
+C 0x9605 pBalas = pBalasEne
+C 0x9608 GOSUB sortea
+C 0x9612 IF azar > 20 GOTO soldados_balas
+C 0x9619 IF eneMuere <> 0 GOTO soldados_balas
+C 0x961c GOSUB soldado_dispara
+C 0x9622 pBalas = pBalasEne
+C 0x9627 deEnemigos = 3
+C 0x962a GOSUB balas_todas
+C 0x9634 POKE pSoldado, eneVivo
+C 0x9639 POKE pSoldado + 1, eneY
+C 0x963e POKE pSoldado + 1 + 1, eneX
+C 0x964a POKE pSoldado + 5, eneDir
+C 0x964f POKE pSoldado + 5 + 1, eneMuere
+C 0x9653 i_C4 = i_C4 + 1
+C 0x9658 IF fin_C4 >= i_C4 GOTO soldados_uno
+C 0x9661 pasoEne = pasoEne + 1
+C 0x9664 RETURN
+C 0x9670 dibujo = PEEK(&animMuerte + eneMuere)
+C 0x9679 POKE 0xAB5A (op_guarda_color), 253
+C 0x9680 POKE punteroSinPoner, 225
+C 0x9681 GOSUB pinta_dibujo
+C 0x968a eneMuere = eneMuere + 1
+C 0x9694 IF eneMuere <= 5 GOTO soldado_muere_fin
+C 0x9699 eneVivo = 0
+C 0x969c RETURN
+C 0x96a4 i = pBalas + 1
+C 0x96af fin_i = pBalas + 3 + 1
+C 0x96ba IF PEEK(i) <> 250 GOTO soldado_dispara_sig
+C 0x96c6 parY = i - 1
+C 0x96c9 GOTO bala_enemiga
+C 0x96d3 i = i + 2
+C 0x96da i = i + 1
+C 0x96e4 IF i + 1 < fin_i GOTO soldado_dispara_busca
+C 0x96e7 RETURN
+C 0x96f2 POKE parY, eneX - 2
+C 0x96fa POKE parY + 1, eneY + 5
+C 0x96ff POKE parY + 1 + 1, eneDir
+C 0x9704 IF eneDir <> 0 GOTO bala_enemiga_fin
+C 0x9711 POKE parY, eneX + 6
+C 0x9712 RETURN
+C 0x9716 pAndar = &andarEne
+C 0x9719 GOSUB paso_enemigo
+C 0x9720 IF eneDir <> 0 GOTO mueve_enemigo_pinta
+C 0x9729 dibujo = dibujo + 6
+C 0x972f pintaY = eneY
+C 0x9735 pintaX = eneX
+C 0x973e POKE 0xAB5A (op_guarda_color), 253
+C 0x9745 POKE 0xD1BC (color), 113
+C 0x9746 GOSUB pinta_dibujo
+C 0x974d IF eneMuere = 0 GOTO enemigo_busca
+C 0x9750 GOTO soldado_muere
+C 0x9757 IF en_escala <> 0 GOTO enemigo_anda
+C 0x975d temp = solX
+C 0x9763 solX = eneX
+C 0x9766 GOSUB recorta_x
+C 0x976c solX = temp
+C 0x9772 temp = solXvista
+C 0x9775 GOSUB recorta_x
+C 0x977a eneDir = 0
+C 0x9785 IF solXvista >= temp GOTO enemigo_anda
+C 0x978a eneDir = 1
+C 0x9793 eneX = eneX - 1
+C 0x979a IF eneDir <> 0 GOTO enemigo_choca
+C 0x97a3 eneX = eneX + 2
+C 0x97a9 alto = 32
+C 0x97af ancho = 6
+C 0x97b9 POKE 0xD098 (parY), eneY
+C 0x97be POKE 0xD099 (parX), eneX
+C 0x97c2 parPuntero = &choques
+C 0x97c5 GOSUB choca
+C 0x97cf IF choque <> 6 GOTO enemigo_toca
+C 0x97d9 eneDir = 1 - eneDir
+C 0x97dc GOTO enemigo_anda
+C 0x97e2 parPuntero = &cajaSoldado
+C 0x97e5 GOSUB choca
+C 0x97ef IF choque <> 1 GOTO enemigo_toca_fin
+C 0x97f6 IF muriendo <> 0 GOTO enemigo_toca_fin
+C 0x97fb muriendo = 1
+C 0x97fe RETURN
+C 0x9802 i = &soldados
+C 0x980d fin_i = 0xCFEB
+C 0x9815 IF PEEK(i) <> 0 GOTO saca_soldado_sig
+C 0x981b pHueco = i
+C 0x981e GOTO saca_soldado_sitio
+C 0x9828 i = i + 12
+C 0x982f i = i + 1
+C 0x9839 IF i + 1 < fin_i GOTO saca_soldado_busca
+C 0x983c RETURN
+C 0x983f nuevoEneY = 72
+C 0x9849 IF sala <= 19 GOTO saca_soldado_ve
+C 0x984e nuevoEneY = 64
+C 0x9851 GOSUB por_donde_sale
+C 0x9857 i_BE = 0
+C 0x985e fin_BE = 3
+C 0x9878 IF nuevoEneX <> PEEK((i_BE) * 13 + &soldados + 2) GOTO saca_soldado_libre_2
+C 0x987b RETURN
+C 0x9880 i_BE = i_BE + 1
+C 0x988a IF i_BE + 1 < fin_BE GOTO saca_soldado_libre
+C 0x9891 IF nuevoEneX <> 0 GOTO saca_soldado_guarda
+C 0x9894 RETURN
+C 0x989b POKE pHueco, 1
+C 0x98a0 POKE pHueco + 1, nuevoEneY
+C 0x98a5 POKE pHueco + 1 + 1, nuevoEneX
+C 0x98a9 POKE pHueco + 1 + 1 + 1, 32
+C 0x98ad POKE pHueco + 1 + 1 + 1 + 1, 6
+C 0x98b2 POKE pHueco + 1 + 1 + 1 + 1 + 1, nuevoEneDir
+C 0x98b6 POKE pHueco + 1 + 1 + 1 + 1 + 1 + 1, 0
+C 0x98b7 RETURN
+C 0x98be POKE 0xD53D (op_relleno), 250
+C 0x98c5 FILL desde &soldados, 39 bytes
+C 0x98d2 POKE 0xCFF7, 255
+C 0x98d9 POKE 0xD53D (op_relleno), 0
+C 0x98e0 POKE 0xCFD0 (soldados), 0
+C 0x98eb POKE 0xCFDD, 0
+C 0x98f6 POKE 0xCFEA, 0
+C 0x98f7 RETURN
+C 0x98f8 GOSUB borra_soldados
+C 0x9901 POKE 0xD53D (op_relleno), 250
+C 0x9908 FILL desde &soldadosFase, 79 bytes
+C 0x9911 POKE 0xCFF8 (soldadosFase), 0
+C 0x991c POKE 0xD005, 0
+C 0x9927 POKE 0xD012, 0
+C 0x992e POKE 0xD020, 0
+C 0x9939 POKE 0xD02D, 0
+C 0x9944 POKE 0xD03A, 0
+C 0x994b POKE 0xD53D (op_relleno), 0
+C 0x994c RETURN
+C 0x9954 IF solX <= 10 GOTO lado_de_entrada_2
+C 0x995e IF solX > 128 GOTO lado_de_entrada_2
+C 0x9963 nuevoEneX = 245
+C 0x9966 GOSUB sortea
+C 0x9970 IF azar > 125 GOTO lado_de_entrada_2
+C 0x9973 GOTO lado_de_entrada_4
+C 0x997d IF solX <= 128 GOTO lado_de_entrada_3
+C 0x9987 IF solX > 255 GOTO lado_de_entrada_3
+C 0x998c nuevoEneX = 62
+C 0x9996 IF solX > 44 GOTO lado_de_entrada_4
+C 0x999b nuevoEneX = 62
+C 0x999e GOSUB mira_si_cabe
+C 0x99a1 RETURN
+C 0x99a2 GOSUB sortea
+C 0x99ac IF azar <= 20 GOTO sale_de_puerta_2
+C 0x99b1 nuevoEneX = 0
+C 0x99b4 RETURN
+C 0x99bb nuevoEneX = pintaX - 1
+C 0x99c0 nuevoEneDir = 1
+C 0x99c3 GOSUB recorta_x
+C 0x99ce IF pintaX >= solXvista GOTO sale_de_puerta_fin
+C 0x99d3 nuevoEneDir = 0
+C 0x99dc nuevoEneX = pintaX + 1
+C 0x99df RETURN
+C 0x99e7 IF quienSale <> 2 GOTO por_donde_sale_2
+C 0x99ea GOTO lado_de_entrada
+C 0x99f4 IF quienSale <> 3 GOTO por_donde_sale_fin
+C 0x99f7 GOTO sale_de_puerta
+C 0x99fa RETURN
+C 0x9a01 areaX = nuevoEneX - 8
+C 0x9a04 GOSUB recorta_area
+C 0x9a0e POKE 0xD098 (parY), nuevoEneY
+C 0x9a13 POKE 0xD099 (parX), areaX
+C 0x9a17 alto = 32
+C 0x9a1d ancho = 6
+C 0x9a23 parPuntero = &choques
+C 0x9a26 GOSUB choca
+C 0x9a30 IF choque <> 6 GOTO mira_si_cabe_fin
+C 0x9a35 nuevoEneX = 0
+C 0x9a38 RETURN
+C 0x9a39 GOSUB sortea
+C 0x9a3c GOSUB puerta_soldado
+C 0x9a43 IF dibujo <> 0 GOTO puerta_abierta
+C 0x9a4d IF azar <= 15 GOTO puerta_abierta
+C 0x9a50 GOTO puesto_pinta
+C 0x9a5a IF dibujo <> 4 GOTO puerta_paso
+C 0x9a5f quienSale = 3
+C 0x9a62 GOSUB puerta_enemigo
+C 0x9a6c IF azar <= 30 GOTO puerta_paso
+C 0x9a6f GOTO puesto_pinta
+C 0x9a72 GOTO puesto_paso
+C 0x9a78 en_puerta = 0
+C 0x9a7e alto = 40
+C 0x9a84 ancho = 6
+C 0x9a8e POKE 0xD098 (parY), pintaY
+C 0x9a93 POKE 0xD099 (parX), pintaX
+C 0x9a97 parPuntero = &cajaSoldado
+C 0x9a9a GOSUB choca
+C 0x9aa4 IF choque <> 1 GOTO puerta_soldado_fin
+C 0x9aa9 azar = 255
+C 0x9aaf en_puerta = dibujo
+C 0x9ab2 GOSUB lee_direccion
+C 0x9abc IF direccion <> 3 GOTO puerta_soldado_fin
+C 0x9ac6 IF dibujo <> 4 GOTO puerta_soldado_fin
+C 0x9acd IF muriendo <> 0 GOTO puerta_soldado_fin
+C 0x9ad0 GOTO entra_por_puerta
+C 0x9ad3 RETURN
+C 0x9adb IF azar = 255 GOTO puerta_enemigo_fin
+C 0x9ade GOSUB saca_soldado
+C 0x9ae1 RETURN
+C 0x9ae5 i = 0
+C 0x9aec fin_i = 8
+C 0x9afc pPuerta = (i) * 3 + &puertas
+C 0x9b08 IF PEEK(pPuerta) <> sala GOTO entra_siguiente
+C 0x9b13 salaDestino = PEEK(pPuerta + 1)
+C 0x9b1e xDestino = PEEK(pPuerta + 2)
+C 0x9b21 RETURN
+C 0x9b26 i = i + 1
+C 0x9b30 IF i + 1 < fin_i GOTO entra_busca
+C 0x9b33 RETURN
+C 0x9b3c IF granadaEne <= 120 GOTO granada_ene_vuela
+C 0x9b3f GOTO estalla_paso
+C 0x9b50 tiroEneY = PEEK(&curvaTiroEne + granadaEne) + tiroEneY
+C 0x9b59 tiroEneX = tiroEneX - 1
+C 0x9b60 IF tiroEneDir <> 0 GOTO granada_ene_borde
+C 0x9b69 tiroEneX = tiroEneX + 2
+C 0x9b73 IF tiroEneX <= 60 GOTO granada_ene_suelo
+C 0x9b78 granadaEne = 0
+C 0x9b7b RETURN
+C 0x9b7f dibujo = 12
+C 0x9b8a IF tiroEneY < tiroSuelo GOTO granada_ene_paso
+C 0x9b94 IF tiroEneY > 128 GOTO granada_ene_paso
+C 0x9b9a tiroEneY = tiroSuelo
+C 0x9b9d GOTO cae_granada_ene
+C 0x9ba6 granadaEne = granadaEne + 1
+C 0x9bb3 IF dibujo <> 22 GOTO granada_ene_pinta
+C 0x9bbc POKE 0xAB5A (op_guarda_color), 253
+C 0x9bc3 POKE 0xD1BC (color), 129
+C 0x9bc7 pintaY = tiroEneY
+C 0x9bcd pintaX = tiroEneX
+C 0x9bd0 GOSUB pinta_dibujo
+C 0x9bdc IF (granadaEne OR salto) = 0 GOTO tira_granada_ene_2
+C 0x9bdf RETURN
+C 0x9be6 tiroEneX = pintaX + 2
+C 0x9bef tiroEneY = pintaY + 4
+C 0x9bf4 tiroEneDir = 1
+C 0x9bf7 GOSUB recorta_x
+C 0x9c02 IF tiroEneX >= solXvista GOTO tira_granada_mide
+C 0x9c07 tiroEneDir = 0
+C 0x9c12 distancia = tiroEneX - solXvista
+C 0x9c1c IF distancia <= 128 GOTO tira_granada_azar
+C 0x9c29 distancia = 255 - distancia + 1
+C 0x9c2c GOSUB sortea
+C 0x9c37 azar = (azar) / 65
+C 0x9c42 distancia = (distancia) / 3
+C 0x9c45 GOSUB mide_soldado
+C 0x9c54 granadaEne = 20 - distancia - azar
+C 0x9c62 tiroSuelo = solY + alto - 6
+C 0x9c68 sonido = 60
+C 0x9c6b GOSUB suena
+C 0x9c6e GOSUB sortea
+C 0x9c78 IF azar > 30 GOTO tira_a_veces_fin
+C 0x9c7b GOTO tira_granada_ene
+C 0x9c7e RETURN
+C 0x9c81 granadaEne = 121
+C 0x9c8a tiroEneY = tiroEneY - 18
+C 0x9c93 tiroEneX = tiroEneX - 2
+C 0x9c98 parpadeo = 1
+C 0x9c9e sonido = 162
+C 0x9ca1 GOSUB suena
+C 0x9ca7 dibujo = 22
+C 0x9cb1 parpadeo = 0 - parpadeo
+C 0x9cbb IF parpadeo <> 1 GOTO estalla_paso_2
+C 0x9cc1 dibujo = 58
+C 0x9ccb IF granadaEne <> 128 GOTO estalla_alcanza
+C 0x9cd0 granadaEne = 0
+C 0x9cd3 RETURN
+C 0x9cd7 alto = 24
+C 0x9cdd ancho = 6
+C 0x9ce7 POKE 0xD098 (parY), tiroEneY
+C 0x9cec POKE 0xD099 (parX), tiroEneX
+C 0x9ced GOSUB mata_si_toca
+C 0x9cf3 areaX = tiroEneX
+C 0x9cf9 areaY = tiroEneY
+C 0x9cfc GOSUB onda_expansiva
+C 0x9cff GOTO granada_ene_paso
+C 0x9d09 IF sala <= 7 GOTO cae_en_sala_7
+C 0x9d0c GOTO estalla_granada_ene
+C 0x9d16 IF sala <> 7 GOTO cae_en_la_selva
+C 0x9d20 IF tiroEneX <= 25 GOTO cae_en_la_selva
+C 0x9d23 GOTO estalla_granada_ene
+C 0x9d29 ancho = 4
+C 0x9d2f alto = 24
+C 0x9d32 GOSUB choca_tiro_ene
+C 0x9d3c IF choque <> 1 GOTO cae_al_agua
+C 0x9d42 tiroEneY = choqueY
+C 0x9d45 GOTO estalla_granada_ene
+C 0x9d4a explosionGrande = 10
+C 0x9d4f granadaEne = 0
+C 0x9d58 estallaY = tiroEneY + 4
+C 0x9d5e estallaX = tiroEneX
+C 0x9d67 explosionGrande = explosionGrande - 1
+C 0x9d71 IF explosionGrande > 3 GOTO columna_de_agua_2
+C 0x9d77 pintaY = estallaY
+C 0x9d7d pintaX = estallaX
+C 0x9d83 dibujo = 50
+C 0x9d8d IF explosionGrande > 2 GOTO columna_de_agua_3
+C 0x9d96 pintaY = estallaY - 24
+C 0x9d9c pintaX = estallaX
+C 0x9da2 dibujo = 48
+C 0x9da8 alto = 40
+C 0x9dae ancho = 6
+C 0x9db8 POKE 0xD098 (parY), pintaY
+C 0x9dbd POKE 0xD099 (parX), pintaX
+C 0x9dbe GOSUB mata_si_toca
+C 0x9dc4 sonido = 162
+C 0x9dc7 GOSUB suena
+C 0x9dd1 IF explosionGrande <= 8 GOTO columna_de_agua_pinta
+C 0x9dd7 pintaY = estallaY
+C 0x9ddd pintaX = estallaX
+C 0x9de3 dibujo = 52
+C 0x9de6 GOTO pinta_dibujo
+C 0x9dec parPuntero = &cajaSoldado
+C 0x9def GOSUB choca
+C 0x9df9 IF choque <> 1 GOTO mata_si_toca_fin
+C 0x9e05 IF (muriendo OR cayendo) <> 0 GOTO mata_si_toca_fin
+C 0x9e0a muriendo = 1
+C 0x9e0d RETURN
+C 0x9e14 pajaroX = pajaroX - 1
+C 0x9e1e IF pajaroX <> 230 GOTO pajaros_vuelan
+C 0x9e23 pajaro = 0
+C 0x9e26 RETURN
+C 0x9e32 dibujo = PEEK(&animPajaro + pajaro)
+C 0x9e3b pajaro = pajaro + 1
+C 0x9e45 IF pajaro <> 10 GOTO pajaros_chocan
+C 0x9e4a pajaro = 1
+C 0x9e50 alto = 22
+C 0x9e56 ancho = 8
+C 0x9e60 POKE 0xD098 (parY), pajaroY
+C 0x9e65 POKE 0xD099 (parX), pajaroX
+C 0x9e66 GOSUB mata_si_toca
+C 0x9e70 POKE 0xDE1D, pajaroY
+C 0x9e75 POKE 0xDE1E, pajaroX
+C 0x9e79 pintaY = pajaroY
+C 0x9e7f pintaX = pajaroX
+C 0x9e88 POKE 0xAB5A (op_guarda_color), 253
+C 0x9e8f POKE 0xD1BC (color), 161
+C 0x9e90 GOSUB pinta_dibujo
+C 0x9e97 IF dos_pajaros <> 0 GOTO pajaros_segundo
+C 0x9e9a RETURN
+C 0x9ea1 pintaY = pajaroY - 24
+C 0x9eaa pintaX = pajaroX + 16
+C 0x9eb3 POKE 0xAB5A (op_guarda_color), 253
+C 0x9eba POKE 0xD1BC (color), 161
+C 0x9ebb GOTO pinta_dibujo
+C 0x9ec5 IF solXvista <= 44 GOTO saca_pajaro_2
+C 0x9ec8 RETURN
+C 0x9ecd IF pajaro = 0 GOTO saca_pajaro_3
+C 0x9ed0 RETURN
+C 0x9ed5 IF salto = 0 GOTO saca_pajaro_sortea
+C 0x9ed8 RETURN
+C 0x9ed9 GOSUB sortea
+C 0x9ee3 IF azar > 230 GOTO pajaro_nuevo
+C 0x9ee6 RETURN
+C 0x9ee9 pajaroX = 61
+C 0x9ef2 pajaroY = solY - 14
+C 0x9ef7 pajaro = 1
+C 0x9efc dos_pajaros = 0
+C 0x9f06 IF azar <= 240 GOTO pajaro_nuevo_fin
+C 0x9f0b dos_pajaros = 1
+C 0x9f0e RETURN
+C 0x9f16 POKE 0xD098 (parY), pintaY
+C 0x9f1b POKE 0xD099 (parX), pintaX
+C 0x9f1c GOSUB busca_dibujo
+C 0x9f1f GOSUB v_pinta_dibujo
+C 0x9f28 POKE 0xAB5A (op_guarda_color), 201
+C 0x9f29 RETURN
+C 0x9f39 parPuntero = DEEK(dibujo + &dibujos) + &baseDibujos
+C 0x9f3c RETURN
+C 0x9f44 IF choque <> 5 GOTO no_hay_escala
+C 0x9f52 IF solY < choqueY + 8 GOTO no_hay_escala
+C 0x9f55 GOTO agarra_escala
+C 0x9f5a salto = 8
+C 0x9f5d GOTO empieza_salto
+C 0x9f66 solX = choqueX - 1
+C 0x9f6b dibujoSol = 72
+C 0x9f70 en_escala = 1
+C 0x9f73 GOSUB levanta
+C 0x9f7d IF direccion <> 3 GOTO escala_abajo
+C 0x9f80 GOSUB tope_de_arriba
+C 0x9f87 IF puede_subir <> 0 GOTO escala_abajo
+C 0x9f90 solY = solY - 4
+C 0x9f93 GOSUB escala_dibujo
+C 0x9f9d IF direccion <> 5 GOTO escala_lados
+C 0x9fa0 GOSUB tope_de_abajo
+C 0x9fa7 IF puede_subir <> 0 GOTO escala_lados
+C 0x9fb0 solY = solY + 4
+C 0x9fb3 GOSUB escala_dibujo
+C 0x9fb8 finTeclas = 2
+C 0x9fbb GOSUB lee_direccion_n
+C 0x9fc5 IF direccion > 2 GOTO escala_pinta
+C 0x9fcc IF direccion = 0 GOTO escala_pinta
+C 0x9fd6 IF solY <> 64 GOTO escala_pinta
+C 0x9fe0 IF sala = 28 GOTO escala_pinta
+C 0x9fe3 GOSUB anda_segun_tecla
+C 0x9fe6 GOTO pinta_soldado
+C 0x9ff0 IF dibujoSol <> 72 GOTO escala_dibujo_2
+C 0x9ff5 dibujoSol = 74
+C 0x9ff8 RETURN
+C 0x9ffb dibujoSol = 72
+C 0x9ffe RETURN
+C 0x9fff GOSUB mira_hacia
+C 0xa009 IF direccion > 2 GOTO anda_segun_tecla_fin
+C 0xa00c GOTO da_un_paso
+C 0xa00f RETURN
+C 0xa017 IF direccion <> 1 GOTO mira_a_la_izquierda
+C 0xa01c mira_izq = 0
+C 0xa026 IF direccion <> 2 GOTO mira_hacia_fin
+C 0xa02b mira_izq = 1
+C 0xa02e RETURN
+C 0xa035 pasoSol = pasoSol + 1
+C 0xa03a en_escala = 0
+C 0xa03d GOTO anda
+C 0xa043 puede_subir = 0
+C 0xa04e IF choqueY < solY GOTO tope_de_arriba_fin
+C 0xa053 puede_subir = 1
+C 0xa05d IF solY > 60 GOTO tope_de_arriba_fin
+C 0xa062 puede_subir = 0
+C 0xa065 RETURN
+C 0xa068 puede_subir = 0
+C 0xa07b IF choqueY + choqueAlto >= solY + 36 GOTO tope_de_abajo_fin
+C 0xa080 puede_subir = 1
+C 0xa08a IF solY <= 64 GOTO tope_de_abajo_fin
+C 0xa08f puede_subir = 0
+C 0xa092 RETURN
+C 0xa09a IF choque <> 5 GOTO se_agacha
+C 0xa0a4 IF choqueY <= 60 GOTO se_agacha
+C 0xa0a7 GOTO agarra_escala
+C 0xa0ae IF agachado <> 0 GOTO agachado_pinta
+C 0xa0b7 solY = solY + 8
+C 0xa0bc agachado = 1
+C 0xa0c2 dibujoSol = 44
+C 0xa0c9 IF mira_izq <> 0 GOTO agachado_lados
+C 0xa0cf dibujoSol = 46
+C 0xa0d2 GOSUB pinta_soldado
+C 0xa0d7 finTeclas = 2
+C 0xa0da GOSUB lee_direccion_n
+C 0xa0dd GOSUB mira_hacia
+C 0xa0e0 RETURN
+C 0xa0e1 GOSUB choca_soldado
+C 0xa0e8 IF salto <> 0 GOTO mira_el_suelo_7
+C 0xa0ef IF choque <> 0 GOTO mira_el_suelo_7
+C 0xa0f9 IF sala > 7 GOTO mira_el_suelo_7
+C 0xa0ff cayendo = 1
+C 0xa105 hoyoX = solX
+C 0xa10e hoyoY = solY + 26
+C 0xa118 IF sala <> 7 GOTO mira_el_suelo_fin
+C 0xa122 IF solX <= 31 GOTO mira_el_suelo_fin
+C 0xa127 cayendo = 0
+C 0xa12a RETURN
+C 0xa131 cayendo = cayendo + 1
+C 0xa13b IF cayendo <= 8 GOTO se_hunde_dibujo
+C 0xa141 cayendo = 0
+C 0xa146 muriendo = 6
+C 0xa149 RETURN
+C 0xa14d dibujoSol = 62
+C 0xa154 IF mira_izq <> 0 GOTO se_hunde_pinta
+C 0xa15a dibujoSol = 68
+C 0xa16d hundeY = (cayendo) * 4 + solY + 4
+C 0xa17c hundeAlto = (8 - cayendo) * 4
+C 0xa186 POKE 0xA994 (recorte), hundeAlto
+C 0xa18a POKE 0xA995, 6
+C 0xa192 POKE 0xD098 (parY), hundeY
+C 0xa197 POKE 0xD099 (parX), solX
+C 0xa1ab parPuntero = DEEK(dibujoSol + &dibujos) + &baseDibujos + 2
+C 0xa1ae GOSUB v_pinta_recortado
+C 0xa1b4 dibujo = 50
+C 0xa1be IF cayendo <= 7 GOTO se_hunde_agua
+C 0xa1c3 dibujo = 52
+C 0xa1c9 pintaY = hoyoY
+C 0xa1cf pintaX = hoyoX
+C 0xa1d2 GOSUB pinta_dibujo
+C 0xa1d5 RETURN
+C 0xa1dd IF sala <> 19 GOTO cambia_sala_19
+C 0xa1e7 IF solX <> 42 GOTO cambia_sala_19
+C 0xa1ec solX = 253
+C 0xa1f1 solY = 64
+C 0xa1f6 sala = 28
+C 0xa1f9 GOTO entra_en_sala
+C 0xa1ff salaAntes = sala
+C 0xa209 IF sala <> 19 GOTO cambia_sala_derecha
+C 0xa213 IF solX <> 42 GOTO cambia_sala_derecha
+C 0xa218 solX = 253
+C 0xa21d solY = 64
+C 0xa222 sala = 28
+C 0xa225 GOTO entra_en_sala
+C 0xa22f IF solX <= 57 GOTO cambia_sala_izquierda
+C 0xa239 IF solX > 128 GOTO cambia_sala_izquierda
+C 0xa242 sala = sala + 1
+C 0xa247 solX = 253
+C 0xa24a GOSUB entra_en_sala
+C 0xa254 IF solX > 252 GOTO cambia_sala_alto
+C 0xa25e IF solX <= 128 GOTO cambia_sala_alto
+C 0xa267 sala = sala - 1
+C 0xa26c solX = 56
+C 0xa26f GOSUB vuelve_a_la_19
+C 0xa272 GOSUB entra_en_sala
+C 0xa27c IF sala > 19 GOTO cambia_sala_arriba
+C 0xa27f RETURN
+C 0xa287 IF solY > 240 GOTO cambia_sala_abajo
+C 0xa291 IF solY <= 128 GOTO cambia_sala_abajo
+C 0xa29a sala = sala - 4
+C 0xa29f solY = 96
+C 0xa2a2 GOSUB entra_en_sala
+C 0xa2ac IF solY <= 100 GOTO cambia_sala_fin
+C 0xa2b6 IF solY > 128 GOTO cambia_sala_fin
+C 0xa2bf sala = sala + 4
+C 0xa2c4 solY = 244
+C 0xa2c7 GOSUB entra_en_sala
+C 0xa2ca RETURN
+C 0xa2d2 IF sala <> 27 GOTO vuelve_a_la_19_fin
+C 0xa2d7 sala = 19
+C 0xa2dc solX = 41
+C 0xa2e1 solY = 72
+C 0xa2e6 salto = 0
+C 0xa2e9 RETURN
+C 0xa2f1 IF sala <> 8 GOTO entra_en_sala_28
+C 0xa2fb IF fase <> 5 GOTO entra_en_sala_28
+C 0xa2fe GOSUB fase_completada
+C 0xa304 salto = 0
+C 0xa309 solY = 72
+C 0xa313 IF sala <> 28 GOTO entra_en_sala_nueva
+C 0xa31d IF fase <> 6 GOTO entra_en_sala_nueva
+C 0xa320 GOSUB fase_completada
+C 0xa32b IF sala = salaAntes GOTO entra_en_sala_fin
+C 0xa32e GOSUB monta_sala
+C 0xa334 salaUltima = salaAntes
+C 0xa337 GOTO pinta_fase
+C 0xa347 pPuesto = (sala) * 3 + 0x7EF4
+C 0xa350 POKE pPuesto, 14
+C 0xa353 saliendo = 4
+C 0xa358 mira_izq = 0
+C 0xa362 IF solX <= 29 GOTO sale_por_puerta_2
+C 0xa367 mira_izq = 1
+C 0xa36a GOTO entra_en_sala
+C 0xa36d GOSUB elige_dibujo
+C 0xa370 GOSUB pinta_soldado
+C 0xa37a IF saliendo <> 1 GOTO saliendo_puerta
+C 0xa37d GOSUB anda
+C 0xa380 GOSUB puesto_de_sala
+C 0xa389 saliendo = saliendo - 1
+C 0xa38c RETURN
+C 0xa391 IF saliendo = 0 GOTO saliendo_mira_fin
+C 0xa394 GOTO saliendo_paso
+C 0xa397 RETURN
+C 0xa398 GOSUB v_deshace
+C 0xa3a1 POKE 0xD1B4 (aPantalla), 1
+C 0xa3a4 muriendo = 0
+C 0xa3aa pieza = 0
+C 0xa3af emboscada = 0
+C 0xa3b4 pajaro = 0
+C 0xa3b9 explosionGrande = 0
+C 0xa3be granadaEne = 0
+C 0xa3c3 salaDestino = 0
+C 0xa3c8 pasoEne = 0
+C 0xa3cd ritmoPuesto = 1
+C 0xa3d2 piezasComunes = 0
+C 0xa3d5 GOSUB borra_ventana
+C 0xa3ed pOrden = DEEK((sala) * 2 + &salas) + &baseSalas
+C 0xa3f6 POKE 0xD2FE (op_copia_color), 201
+C 0xa3f7 GOSUB borra_listas
+C 0xa401 ordenesQuedan = PEEK(pOrden) - 1
+C 0xa40b pOrden = pOrden + 1
+C 0xa411 pChoques = &choques
+C 0xa41a POKE 0x7EDE (choques), 255
+C 0xa41e copiaY = solY
+C 0xa424 entraX = solX
+C 0xa42a entraSalto = salto
+C 0xa430 entraMira = mira_izq
+C 0xa436 entraEscala = en_escala
+C 0xa43c entraDibujo = dibujoSol
+C 0xa43f GOSUB dibuja_orden
+C 0xa448 POKE 0xD1B4 (aPantalla), 0
+C 0xa451 IF sala <> salaUltima GOTO dibuja_ordenes_nueva
+C 0xa45e ed b0
+C 0xa46a ed b0
+C 0xa476 ed b0
+C 0xa478 RETURN
+C 0xa479 GOSUB borra_soldados
+C 0xa47c RETURN
+C 0xa481 pieza = PEEK(pOrden)
+C 0xa48c piezaX = PEEK(pOrden + 1)
+C 0xa497 piezaY = PEEK(pOrden + 2)
+C 0xa4a2 repite = PEEK(pOrden + 3)
+C 0xa4a8 clasePieza = repite
+C 0xa4ae pieza0X = piezaX
+C 0xa4b4 pieza0Y = piezaY
+C 0xa4be IF repite <= 251 GOTO dibuja_orden_una
+C 0xa4c9 veces = PEEK(pOrden + 4)
+C 0xa4d4 clasePieza = PEEK(pOrden + 5)
+C 0xa4d7 GOTO dibuja_repite
+C 0xa4da GOSUB dibuja_pieza
+C 0xa4e5 piezaX = piezaX + ancho
+C 0xa4f0 piezaY = piezaY + alto
+C 0xa4fb bloqueAncho = piezaX - pieza0X
+C 0xa506 bloqueAlto = piezaY - pieza0Y
+C 0xa50d IF bloqueAlto <> 0 GOTO apunta_choque_2
+C 0xa513 bloqueAlto = alto
+C 0xa51a IF bloqueAncho <> 0 GOTO apunta_choque_3
+C 0xa520 bloqueAncho = ancho
+C 0xa527 IF clasePieza = 0 GOTO dibuja_siguiente
+C 0xa531 POKE pChoques, clasePieza
+C 0xa536 POKE pChoques + 1, pieza0Y
+C 0xa540 POKE pChoques + 1 + 1, (pieza0X) * 2
+C 0xa545 POKE pChoques + 1 + 1 + 1, bloqueAlto
+C 0xa54f POKE pChoques + 1 + 1 + 1 + 1, (bloqueAncho) * 2
+C 0xa553 POKE pChoques + 1 + 1 + 1 + 1 + 1, 255
+C 0xa55b pChoques = pChoques + 5
+C 0xa565 pOrden = pOrden + 4
+C 0xa56e ordenesQuedan = ordenesQuedan - 4
+C 0xa575 IF ordenesQuedan <> 0 GOTO dibuja_otra
+C 0xa578 RETURN
+C 0xa579 GOTO dibuja_orden
+C 0xa57e i_rep = 1
+C 0xa584 fin_rep = veces
+C 0xa587 GOSUB dibuja_pieza
+C 0xa591 IF repite <> 252 GOTO dibuja_repite_abajo
+C 0xa59c piezaX = piezaX + ancho
+C 0xa5a6 IF repite <> 254 GOTO dibuja_repite_cuenta
+C 0xa5b1 piezaY = piezaY + alto
+C 0xa5b7 i_rep = i_rep + 1
+C 0xa5bc IF fin_rep >= i_rep GOTO dibuja_repite_una
+C 0xa5c6 pOrden = pOrden + 2
+C 0xa5cf ordenesQuedan = ordenesQuedan - 2
+C 0xa5d2 GOTO apunta_choque
+C 0xa5d9 IF piezasComunes <> 0 GOTO pieza_del_marco
+C 0xa5dc GOTO pieza_de_sala
+C 0xa5f4 dibujo = DEEK((pieza) * 2 + &piezasMarco) + &baseMarco
+C 0xa5f7 GOTO pinta_pieza
+C 0xa60f dibujo = DEEK((pieza) * 2 + &piezas) + 0x4150
+C 0xa627 coloresPieza = DEEK((pieza) * 2 + &coloresPiezas) + &baseColores
+C 0xa631 POKE 0xD098 (parY), piezaY
+C 0xa636 POKE 0xD099 (parX), piezaX
+C 0xa63b alto = PEEK(dibujo)
+C 0xa646 ancho = PEEK(dibujo + 1)
+C 0xa650 parPuntero = dibujo + 2
+C 0xa653 GOSUB pinta_pieza_lib   (a=PEEK(dibujo + 1), hl=dibujo + 2, bc=2)
+C 0xa65a IF piezasComunes <> 0 GOTO pinta_pieza_fin
+C 0xa669 POKE 0xD098 (parY), (piezaY) / 8
+C 0xa66d parPuntero = coloresPieza
+C 0xa670 GOSUB v_pone_colores
+C 0xa673 RETURN
+C 0xa677 pOrden = &ordenesMarcador
+C 0xa684 POKE 0xB834 (lineaDelRotulo), 120
+C 0xa685 GOSUB dibuja_marco
+C 0xa692 POKE 0xB834 (lineaDelRotulo), 0
+C 0xa696 dibujo = 46
+C 0xa699 GOSUB busca_dibujo
+C 0xa69f dibujo = parPuntero
+C 0xa6a5 piezaX = 6
+C 0xa6ab piezaY = 136
+C 0xa6b5 POKE 0xD098 (parY), piezaY
+C 0xa6ba POKE 0xD099 (parX), piezaX
+C 0xa6bb GOSUB v_compone_pieza
+C 0xa6c4 POKE 0xD1BC (color), 33
+C 0xa6c5 GOSUB pinta_pieza_lib   (a=33)
+C 0xa6c8 RETURN
+C 0xa6cc i = 0
+C 0xa6d3 fin_i = 64
+C 0xa6d9 parY = 161
+C 0xa6e4 parPuntero = 12392 + i
+C 0xa6e7 GOSUB vpoke   (hl=12392 + i, bc=i)
+C 0xa6ee i = i + 1
+C 0xa6f8 IF i + 1 < fin_i GOTO colorea_marcador_1
+C 0xa6fe i = 0
+C 0xa705 fin_i = 40
+C 0xa70b parY = 161
+C 0xa716 parPuntero = 12488 + i
+C 0xa719 GOSUB vpoke   (hl=12488 + i, bc=i)
+C 0xa720 i = i + 1
+C 0xa72a IF i + 1 < fin_i GOTO colorea_marcador_2
+C 0xa72d RETURN
+C 0xa731 pOrden = &ordenesMenu
+C 0xa734 GOSUB dibuja_marco
+C 0xa737 RETURN
+C 0xa73a piezasComunes = 1
+C 0xa73d GOSUB color_del_marco
+C 0xa740 GOSUB apaga_pantalla   ()
+C 0xa743 GOSUB dibuja_ordenes
+C 0xa746 GOSUB enciende_pantalla   ()
+C 0xa749 RETURN
+C 0xa750 POKE 0xD1BC (color), 1
+C 0xa751 GOSUB v_cls   (a=1)
+C 0xa754 RETURN
+C 0xa757 piezaY = 72
+C 0xa75c piezaX = 21
+C 0xa765 POKE 0xD1B4 (aPantalla), 1
+C 0xa76c POKE 0xD2FE (op_copia_color), 24
+C 0xa773 POKE 0xD1BC (color), 177
+C 0xa777 pieza = 21
+C 0xa77a GOSUB pieza_de_sala
+C 0xa783 POKE 0xD2FE (op_copia_color), 201
+C 0xa78a POKE 0xD1B4 (aPantalla), 0
+C 0xa78b RETURN
+C 0xa78f solY = copiaY
+C 0xa795 solX = entraX
+C 0xa79b salto = entraSalto
+C 0xa7a1 mira_izq = entraMira
+C 0xa7a7 en_escala = entraEscala
+C 0xa7ad dibujoSol = entraDibujo
+C 0xa7b2 cayendo = 0
+C 0xa7b7 agachado = 0
+C 0xa7ba RETURN
+C 0xa7be azar = RND
+C 0xa7c1 RETURN
+C 0xa7c8 POKE 0xD53D (op_relleno), 250
+C 0xa7cf FILL desde &balas, 24 bytes
+C 0xa7d8 POKE 0xD53D (op_relleno), 255
+C 0xa7df FILL desde &granadas, 12 bytes
+C 0xa7e8 POKE 0xD53D (op_relleno), 0
+C 0xa7e9 RETURN
+C 0xa7f2 parPuntero = &efectos + sonido
+C 0xa7fd POKE 0xBA5D (prioridad), PEEK(parPuntero)
+C 0xa805 parPuntero = parPuntero + 1
+C 0xa80b parY = 2
+C 0xa80e GOSUB v_toca_efecto
+C 0xa811 RETURN
+C 0xa812 RETURN
+C 0xa816 parY = 258
+C 0xa81c alto = 13
+C 0xa822 ancho = 30
+C 0xa825 GOSUB v_vuelca_ventana
+C 0xa828 GOSUB v_deshace
+C 0xa82b RETURN
+C 0xa82e colorFondo = 112
+C 0xa838 IF sala <= 7 GOTO borra_ventana_ya
+C 0xa83d colorFondo = 129
+C 0xa847 IF sala <= 19 GOTO borra_ventana_ya
+C 0xa84c colorFondo = 241
+C 0xa855 POKE 0xD53D (op_relleno), 0
+C 0xa85c FILL desde &buferPatrones, 3120 bytes
+C 0xa866 POKE 0xD53D (op_relleno), colorFondo
+C 0xa86d FILL desde &buferColores, 390 bytes
+C 0xa876 POKE 0xD53D (op_relleno), 0
+C 0xa877 RETURN
+C 0xa8c0 parY = 258
+C 0xa8c6 alto = 13
+C 0xa8cc ancho = 30
+C 0xa8cf GOSUB v_lee_ventana
+C 0xa8d2 RETURN
+C 0xa8d9 POKE 0xD1BC (color), 65
+C 0xa8da RETURN
+C 0x82e8 opcion_mandos
+C 0x82ef fuente
+C 0x82f3 letras
+C 0x82f9 op_filas_de_color
+C 0x8300 op_guarda_color
+C 0x8307 op_copia_color
+C 0x830e op_relleno
+C 0x8315 buferColores
+C 0x831e op_relleno
+C 0x8325 bufPatrones
+C 0x8329 buferPatrones
+C 0x832f bufColores
+C 0x8333 buferColores
+C 0x8339 anchoBufer
+C 0x8340 intentos
+C 0x8347 clave_dada
+C 0x834e ordenesMarcador
+C 0x8359 cajaSoldado
+C 0x8374 cajaPajaro
+C 0x8395 saliendo
+C 0x83af solY
+C 0x83b4 solXvista
+C 0x83b9 alto
+C 0x83be ancho
+C 0x83c2 cayendo
+C 0x83d2 balas
+C 0x83e0 sala
+C 0x83ed granadaEne
+C 0x83f7 explosionGrande
+C 0x8401 sala
+C 0x840e pajaro
+C 0x8418 mision_cumplida
+C 0x8422 tecla_pausa
+C 0x8432 tecla_reiniciar
+C 0x8443 fin_partida
+C 0x8452 salaDestino
+C 0x8459 xDestino
+C 0x845f sala
+C 0x8465 salaDestino
+C 0x847a saliendo
+C 0x8483 parY
+C 0x84a7 opcion_mandos
+C 0x84b3 aPantalla
+C 0x84c0 opcion_mandos
+C 0x84d3 color
+C 0x8534 clave_dada
+C 0x855c color
+C 0x85be opcion_mandos
+C 0x85c8 color
+C 0x85f1 tecla_derecha
+C 0x861e clave_dada
+C 0x8635 clave_dada
+C 0x864c solY
+C 0x865a copiaY
+C 0x8660 pajaro
+C 0x8670 color
+C 0x869e clave
+C 0x86ae clave_dada
+C 0x86b5 aPantalla
+C 0x86dc aPantalla
+C 0x86e4 color
+C 0x86eb intentos
+C 0x86fc anchoBufer
+C 0x8725 anchoBufer
+C 0x872c quedanIntentos
+C 0x8735 intentos
+C 0x8739 quedanIntentos
+C 0x8742 quedanIntentos
+C 0x877a cancion
+C 0x8784 musica
+C 0x87fd i
+C 0x880a letra
+C 0x8818 letra
+C 0x8822 parY
+C 0x8826 letra
+C 0x882d finLetra
+C 0x883c tecla_derecha
+C 0x883f i
+C 0x8845 tecla_pulsada
+C 0x8853 i
+C 0x885a fin_i
+C 0x8865 op_guarda_color
+C 0x886c opcion_mandos
+C 0x8870 solY
+C 0x88a7 vidas
+C 0x88b0 color
+C 0x88c1 vidas
+C 0x88c5 vidas
+C 0x88d3 teclas
+C 0x88f0 color
+C 0x88f7 op_signo
+C 0x88fe modoNumero
+C 0x890f puntos
+C 0x891a modoNumero
+C 0x8922 color
+C 0x8960 color
+C 0x8994 color
+C 0x89a5 anchoBufer
+C 0x89c8 anchoBufer
+C 0x89d3 color
+C 0x89da modoNumero
+C 0x89ff fase
+C 0x8a05 fase
+C 0x8a0e modoNumero
+C 0x8a1b modoNumero
+C 0x8a22 color
+C 0x8a33 fase
+C 0x8a42 azar
+C 0x8a52 muriendo
+C 0x8a76 balaDir
+C 0x8a83 deEnemigos
+C 0x8a93 balaY
+C 0x8a99 balaX
+C 0x8aa2 balaX
+C 0x8aab balaDir
+C 0x8ab2 balaX
+C 0x8abc balas
+C 0x8ac6 balas
+C 0x8ad1 i
+C 0x8adc i
+C 0x8aeb i
+C 0x8af5 i
+C 0x8afc fin_i
+C 0x8b07 parY
+C 0x8b0b solX
+C 0x8b13 solY
+C 0x8b1b mira_izq
+C 0x8b1f mira_izq
+C 0x8b26 parY
+C 0x8b2a solX
+C 0x8b39 deEnemigos
+C 0x8b41 n
+C 0x8b4a pBalas
+C 0x8b52 pBala
+C 0x8b5d balaY
+C 0x8b6a pBala
+C 0x8b71 pBala
+C 0x8b7f pBala
+C 0x8b83 balaX
+C 0x8b88 balaY
+C 0x8b8d balaDir
+C 0x8b91 n
+C 0x8b95 fin_n
+C 0x8b9d balaX
+C 0x8bbb choque
+C 0x8bca cajaPajaro
+C 0x8bd3 choque
+C 0x8bdd pajaro
+C 0x8be4 pajaroY
+C 0x8bed puntos
+C 0x8c03 deEnemigos
+C 0x8c2f muriendo
+C 0x8c3c parY
+C 0x8c40 balaY
+C 0x8c45 balaX
+C 0x8c4d soldados
+C 0x8c56 choque
+C 0x8c60 halladoFicha
+C 0x8c6c halladoFicha
+C 0x8c73 halladoFicha
+C 0x8c83 puntos
+C 0x8c9a paso_fichas
+C 0x8ca4 paso_fichas
+C 0x8caf muriendo
+C 0x8cbc en_escala
+C 0x8cc6 saliendo
+C 0x8cd0 lanzando
+C 0x8cdd salto
+C 0x8ce7 cayendo
+C 0x8cf1 direccion
+C 0x8cfb direccion
+C 0x8d05 aterriza
+C 0x8d08 en_puerta
+C 0x8d14 direccion
+C 0x8d2c direccion
+C 0x8d48 agachado
+C 0x8d4f solY
+C 0x8d5e solY
+C 0x8d67 salto
+C 0x8d71 solY
+C 0x8d7a sala
+C 0x8d87 salto
+C 0x8d91 mira_izq
+C 0x8d9b choque
+C 0x8da5 solX
+C 0x8db4 mira_izq
+C 0x8dc4 salto
+C 0x8dd0 salto
+C 0x8de2 mira_izq
+C 0x8de9 solX
+C 0x8df3 salto
+C 0x8e0b choque
+C 0x8e1a choqueY
+C 0x8e27 solY
+C 0x8e34 sala
+C 0x8e3e solX
+C 0x8e5c lanzando
+C 0x8e65 lanzando
+C 0x8e72 dibujoSol
+C 0x8e7d lanzando
+C 0x8e8d mira_izq
+C 0x8e9b dibujoSol
+C 0x8ea4 animMuerte
+C 0x8ea7 muriendo
+C 0x8eb5 copiaDibujo
+C 0x8ebb muriendo
+C 0x8ec4 muriendo
+C 0x8ed8 curvaGranada
+C 0x8edb granadaPaso
+C 0x8ee4 curvaGranada
+C 0x8eeb granadaPaso
+C 0x8ef1 granadaY
+C 0x8efc granadaX
+C 0x8eff granadaDX
+C 0x8f07 granadaDir
+C 0x8f0e granadaX
+C 0x8f11 granadaDX
+C 0x8f16 granadaDX
+C 0x8f2d choque
+C 0x8f39 granadaDir
+C 0x8f4a granadaPaso
+C 0x8f72 granadaPaso
+C 0x8f7b granadaPaso
+C 0x8f8a dibujo
+C 0x8f97 op_guarda_color
+C 0x8f9e color
+C 0x8fa5 granadaY
+C 0x8fab granadaX
+C 0x8fb5 granadas
+C 0x8fbb granadas
+C 0x8fc6 i
+C 0x8fd5 i
+C 0x8fde i
+C 0x8fe8 i
+C 0x8fef fin_i
+C 0x8ffa parY
+C 0x8ffe solX
+C 0x9003 solY
+C 0x9008 mira_izq
+C 0x9010 mira_izq
+C 0x9017 parY
+C 0x901b solX
+C 0x9023 granadaX
+C 0x9029 granadaY
+C 0x902f centroX
+C 0x9048 parY
+C 0x904c areaY
+C 0x9051 areaX
+C 0x9055 i_A4
+C 0x905e soldados
+C 0x9068 choque
+C 0x9072 halladoFicha
+C 0x9079 halladoFicha
+C 0x9084 halladoFicha
+C 0x908f halladoFicha
+C 0x909a puntos
+C 0x90a4 i_A4
+C 0x90ab fin_A4
+C 0x90b6 areaX
+C 0x90c0 areaX
+C 0x90e0 i_C4
+C 0x90e9 granadas
+C 0x90f6 pGranada
+C 0x90fd pGranada
+C 0x9108 pGranada
+C 0x9113 pGranada
+C 0x911e granadaPaso
+C 0x912e pGranada
+C 0x9132 granadaX
+C 0x9137 granadaY
+C 0x913c granadaDir
+C 0x9141 granadaPaso
+C 0x9145 i_C4
+C 0x9149 fin_C4
+C 0x9166 finTeclas
+C 0x916c teclas
+C 0x916f i
+C 0x9178 parY
+C 0x9182 i
+C 0x9188 i
+C 0x918c fin_i
+C 0x9194 en_escala
+C 0x9197 cayendo
+C 0x919c muriendo
+C 0x91a9 parY
+C 0x91b0 fuego2_antes
+C 0x91d0 parY
+C 0x91dd andar
+C 0x91e6 mira_izq
+C 0x91ed dibujoSol
+C 0x91f7 pAndar
+C 0x91fa pasoSol
+C 0x9205 pasoSol
+C 0x9218 pAndar
+C 0x921b pasoEne
+C 0x9226 pasoEne
+C 0x9245 salto
+C 0x925b parY
+C 0x925f solY
+C 0x9264 solXvista
+C 0x9268 choques
+C 0x926e paso_fichas
+C 0x927d halladoN
+C 0x928b halladoFicha
+C 0x9292 halladoFicha
+C 0x929d halladoFicha
+C 0x92a8 halladoFicha
+C 0x92b3 halladoFicha
+C 0x92bf parY
+C 0x92c3 granadaY
+C 0x92c8 granadaX
+C 0x92d5 parY
+C 0x92d9 tiroEneY
+C 0x92de tiroEneX
+C 0x92e6 solX
+C 0x92ec solX
+C 0x92f6 solX
+C 0x9306 dibujoSol
+C 0x9309 dibujos
+C 0x9311 baseDibujos
+C 0x9318 parPuntero
+C 0x931f parPuntero
+C 0x932a solXvista
+C 0x932e solX
+C 0x9335 solX
+C 0x9343 parY
+C 0x9347 solY
+C 0x934c solX
+C 0x9350 dibujoSol
+C 0x9353 dibujos
+C 0x935b baseDibujos
+C 0x9362 parPuntero
+C 0x9366 solY
+C 0x9376 solY
+C 0x937d op_guarda_color
+C 0x9384 color
+C 0x938b sala
+C 0x9398 color
+C 0x93a2 op_guarda_color
+C 0x93a9 sala
+C 0x93b7 solX
+C 0x93c0 mira_izq
+C 0x93c7 solX
+C 0x93d3 choque
+C 0x93e0 choque
+C 0x93f0 solX
+C 0x93f9 mira_izq
+C 0x9400 solX
+C 0x940a sala
+C 0x941a emboscada
+C 0x9428 emboscada
+C 0x9431 animEmboscada
+C 0x9434 emboscada
+C 0x9445 embX
+C 0x944b embY
+C 0x945e parY
+C 0x946a sala
+C 0x9473 puestosSelva
+C 0x9477 parY
+C 0x947f parY
+C 0x9486 parY
+C 0x949c sala
+C 0x94a5 puestos
+C 0x94ac parY
+C 0x94b3 parY
+C 0x94be parY
+C 0x94ce pPuesto
+C 0x94d5 puesto
+C 0x94dd puesto
+C 0x94ea puesto
+C 0x94f7 animPuesto
+C 0x94fa puesto
+C 0x9502 parY
+C 0x950b dibujo
+C 0x9515 saliendo
+C 0x9522 dibujo
+C 0x952c parY
+C 0x953a pPuesto
+C 0x953e puesto
+C 0x9542 color
+C 0x9549 op_guarda_color
+C 0x9553 op_guarda_color
+C 0x955b ritmoPuesto
+C 0x9564 ritmoPuesto
+C 0x956b puesto
+C 0x958a i_C4
+C 0x9593 soldados
+C 0x959a pSoldado
+C 0x95a1 pSoldado
+C 0x95ac pSoldado
+C 0x95b7 pSoldado
+C 0x95c2 pSoldado
+C 0x95cd pSoldado
+C 0x95d7 eneX
+C 0x95e6 eneX
+C 0x95f5 eneVivo
+C 0x9602 pBalasEne
+C 0x960b azar
+C 0x9615 eneMuere
+C 0x961f pBalasEne
+C 0x962d pSoldado
+C 0x9631 eneVivo
+C 0x9636 eneY
+C 0x963b eneX
+C 0x963f pSoldado
+C 0x9647 eneDir
+C 0x964c eneMuere
+C 0x9650 i_C4
+C 0x9654 fin_C4
+C 0x965b pasoEne
+C 0x9665 animMuerte
+C 0x9668 eneMuere
+C 0x9673 op_guarda_color
+C 0x967a punteroSinPoner
+C 0x9684 eneMuere
+C 0x968d eneMuere
+C 0x969d pBalas
+C 0x96a7 pBalas
+C 0x96b2 i
+C 0x96bd i
+C 0x96cc i
+C 0x96d6 i
+C 0x96dd fin_i
+C 0x96e8 parY
+C 0x96ec eneX
+C 0x96f4 eneY
+C 0x96fc eneDir
+C 0x9700 eneDir
+C 0x9707 parY
+C 0x970b eneX
+C 0x9713 andarEne
+C 0x971c eneDir
+C 0x9723 dibujo
+C 0x972c eneY
+C 0x9732 eneX
+C 0x9738 op_guarda_color
+C 0x973f color
+C 0x9749 eneMuere
+C 0x9753 en_escala
+C 0x975a solX
+C 0x9760 eneX
+C 0x9769 temp
+C 0x976f solXvista
+C 0x977d temp
+C 0x9781 solXvista
+C 0x978d eneX
+C 0x9796 eneDir
+C 0x979d eneX
+C 0x97b2 parY
+C 0x97b6 eneY
+C 0x97bb eneX
+C 0x97bf choques
+C 0x97c8 choque
+C 0x97d4 eneDir
+C 0x97df cajaSoldado
+C 0x97e8 choque
+C 0x97f2 muriendo
+C 0x97ff soldados
+C 0x9805 soldados
+C 0x9810 i
+C 0x9818 i
+C 0x9821 i
+C 0x982b i
+C 0x9832 fin_i
+C 0x9842 sala
+C 0x9861 i_BE
+C 0x986a soldados
+C 0x9874 nuevoEneX
+C 0x987c i_BE
+C 0x9883 fin_BE
+C 0x988d nuevoEneX
+C 0x9895 pHueco
+C 0x989d nuevoEneY
+C 0x98a2 nuevoEneX
+C 0x98af nuevoEneDir
+C 0x98b8 op_relleno
+C 0x98bf soldados
+C 0x98c8 soldados
+C 0x98d3 op_relleno
+C 0x98da soldados
+C 0x98e1 soldados
+C 0x98ec soldados
+C 0x98fb op_relleno
+C 0x9902 soldadosFase
+C 0x990b soldadosFase
+C 0x9912 soldadosFase
+C 0x991d soldadosFase
+C 0x9945 op_relleno
+C 0x994d solX
+C 0x9957 solX
+C 0x9969 azar
+C 0x9976 solX
+C 0x9980 solX
+C 0x998f solX
+C 0x99a5 azar
+C 0x99b5 pintaX
+C 0x99c6 solXvista
+C 0x99ca pintaX
+C 0x99d6 pintaX
+C 0x99e0 quienSale
+C 0x99ed quienSale
+C 0x99fb nuevoEneX
+C 0x9a07 parY
+C 0x9a0b nuevoEneY
+C 0x9a10 areaX
+C 0x9a20 choques
+C 0x9a29 choque
+C 0x9a3f dibujo
+C 0x9a46 azar
+C 0x9a53 dibujo
+C 0x9a65 azar
+C 0x9a87 parY
+C 0x9a8b pintaY
+C 0x9a90 pintaX
+C 0x9a94 cajaSoldado
+C 0x9a9d choque
+C 0x9aac dibujo
+C 0x9ab5 direccion
+C 0x9abf dibujo
+C 0x9ac9 muriendo
+C 0x9ad4 azar
+C 0x9aef i
+C 0x9af8 puertas
+C 0x9aff sala
+C 0x9b03 pPuerta
+C 0x9b0b pPuerta
+C 0x9b16 pPuerta
+C 0x9b22 i
+C 0x9b29 fin_i
+C 0x9b35 granadaEne
+C 0x9b42 curvaTiroEne
+C 0x9b45 granadaEne
+C 0x9b4b tiroEneY
+C 0x9b53 tiroEneX
+C 0x9b5c tiroEneDir
+C 0x9b63 tiroEneX
+C 0x9b6c tiroEneX
+C 0x9b82 tiroSuelo
+C 0x9b86 tiroEneY
+C 0x9b8d tiroEneY
+C 0x9b97 tiroSuelo
+C 0x9ba0 granadaEne
+C 0x9ba9 dibujo
+C 0x9bb6 op_guarda_color
+C 0x9bbd color
+C 0x9bc4 tiroEneY
+C 0x9bca tiroEneX
+C 0x9bd3 granadaEne
+C 0x9bd6 salto
+C 0x9be0 pintaX
+C 0x9be9 pintaY
+C 0x9bfa solXvista
+C 0x9bfe tiroEneX
+C 0x9c0a tiroEneX
+C 0x9c0d solXvista
+C 0x9c15 distancia
+C 0x9c21 distancia
+C 0x9c2f azar
+C 0x9c3a distancia
+C 0x9c4a distancia
+C 0x9c4f azar
+C 0x9c57 solY
+C 0x9c5a alto
+C 0x9c71 azar
+C 0x9c84 tiroEneY
+C 0x9c8d tiroEneX
+C 0x9cac parpadeo
+C 0x9cb4 parpadeo
+C 0x9cc4 granadaEne
+C 0x9ce0 parY
+C 0x9ce4 tiroEneY
+C 0x9ce9 tiroEneX
+C 0x9cf0 tiroEneX
+C 0x9cf6 tiroEneY
+C 0x9d02 sala
+C 0x9d0f sala
+C 0x9d19 tiroEneX
+C 0x9d35 choque
+C 0x9d3f choqueY
+C 0x9d52 tiroEneY
+C 0x9d5b tiroEneX
+C 0x9d61 explosionGrande
+C 0x9d6a explosionGrande
+C 0x9d74 estallaY
+C 0x9d7a estallaX
+C 0x9d86 explosionGrande
+C 0x9d90 estallaY
+C 0x9d99 estallaX
+C 0x9db1 parY
+C 0x9db5 pintaY
+C 0x9dba pintaX
+C 0x9dca explosionGrande
+C 0x9dd4 estallaY
+C 0x9dda estallaX
+C 0x9de9 cajaSoldado
+C 0x9df2 choque
+C 0x9dfc muriendo
+C 0x9dff cayendo
+C 0x9e0e pajaroX
+C 0x9e17 pajaroX
+C 0x9e27 animPajaro
+C 0x9e2a pajaro
+C 0x9e35 pajaro
+C 0x9e3e pajaro
+C 0x9e59 parY
+C 0x9e5d pajaroY
+C 0x9e62 pajaroX
+C 0x9e6d pajaroY
+C 0x9e72 pajaroX
+C 0x9e76 pajaroY
+C 0x9e7c pajaroX
+C 0x9e82 op_guarda_color
+C 0x9e89 color
+C 0x9e93 dos_pajaros
+C 0x9e9b pajaroY
+C 0x9ea4 pajaroX
+C 0x9ead op_guarda_color
+C 0x9eb4 color
+C 0x9ebe solXvista
+C 0x9ec9 pajaro
+C 0x9ed1 salto
+C 0x9edc azar
+C 0x9eec solY
+C 0x9eff azar
+C 0x9f0f parY
+C 0x9f13 pintaY
+C 0x9f18 pintaX
+C 0x9f22 op_guarda_color
+C 0x9f2a dibujo
+C 0x9f2d dibujos
+C 0x9f35 baseDibujos
+C 0x9f3d choque
+C 0x9f47 choqueY
+C 0x9f4e solY
+C 0x9f60 choqueX
+C 0x9f76 direccion
+C 0x9f83 puede_subir
+C 0x9f8a solY
+C 0x9f96 direccion
+C 0x9fa3 puede_subir
+C 0x9faa solY
+C 0x9fbe direccion
+C 0x9fc8 direccion
+C 0x9fcf solY
+C 0x9fd9 sala
+C 0x9fe9 dibujoSol
+C 0xa002 direccion
+C 0xa010 direccion
+C 0xa01f direccion
+C 0xa02f pasoSol
+C 0xa046 solY
+C 0xa04a choqueY
+C 0xa056 solY
+C 0xa06b solY
+C 0xa072 choqueY
+C 0xa075 choqueAlto
+C 0xa083 solY
+C 0xa093 choque
+C 0xa09d choqueY
+C 0xa0aa agachado
+C 0xa0b1 solY
+C 0xa0c5 mira_izq
+C 0xa0e4 salto
+C 0xa0eb choque
+C 0xa0f2 sala
+C 0xa102 solX
+C 0xa108 solY
+C 0xa111 sala
+C 0xa11b solX
+C 0xa12b cayendo
+C 0xa134 cayendo
+C 0xa150 mira_izq
+C 0xa15d cayendo
+C 0xa165 solY
+C 0xa172 cayendo
+C 0xa17f recorte
+C 0xa183 hundeAlto
+C 0xa18b parY
+C 0xa18f hundeY
+C 0xa194 solX
+C 0xa198 dibujoSol
+C 0xa19b dibujos
+C 0xa1a3 baseDibujos
+C 0xa1b7 cayendo
+C 0xa1c6 hoyoY
+C 0xa1cc hoyoX
+C 0xa1d6 sala
+C 0xa1e0 solX
+C 0xa1fc sala
+C 0xa202 sala
+C 0xa20c solX
+C 0xa228 solX
+C 0xa232 solX
+C 0xa23c sala
+C 0xa24d solX
+C 0xa257 solX
+C 0xa261 sala
+C 0xa275 sala
+C 0xa280 solY
+C 0xa28a solY
+C 0xa294 sala
+C 0xa2a5 solY
+C 0xa2af solY
+C 0xa2b9 sala
+C 0xa2cb sala
+C 0xa2ea sala
+C 0xa2f4 fase
+C 0xa30c sala
+C 0xa316 fase
+C 0xa323 salaAntes
+C 0xa327 sala
+C 0xa331 salaAntes
+C 0xa33a sala
+C 0xa34a pPuesto
+C 0xa35b solX
+C 0xa373 saliendo
+C 0xa383 saliendo
+C 0xa38d saliendo
+C 0xa39b aPantalla
+C 0xa3d8 sala
+C 0xa3e1 salas
+C 0xa3e9 baseSalas
+C 0xa3f0 op_copia_color
+C 0xa3fa pOrden
+C 0xa404 pOrden
+C 0xa40e choques
+C 0xa414 choques
+C 0xa41b solY
+C 0xa421 solX
+C 0xa427 salto
+C 0xa42d mira_izq
+C 0xa433 en_escala
+C 0xa439 dibujoSol
+C 0xa442 aPantalla
+C 0xa449 salaUltima
+C 0xa44d sala
+C 0xa454 soldadosFase
+C 0xa458 soldados
+C 0xa460 soldados
+C 0xa470 soldadosFase
+C 0xa47d pOrden
+C 0xa484 pOrden
+C 0xa48f pOrden
+C 0xa49a pOrden
+C 0xa4a5 repite
+C 0xa4ab piezaX
+C 0xa4b1 piezaY
+C 0xa4b7 repite
+C 0xa4c1 pOrden
+C 0xa4cc pOrden
+C 0xa4dd piezaX
+C 0xa4e0 ancho
+C 0xa4e8 piezaY
+C 0xa4eb alto
+C 0xa4f3 piezaX
+C 0xa4f6 pieza0X
+C 0xa4fe piezaY
+C 0xa501 pieza0Y
+C 0xa509 bloqueAlto
+C 0xa510 alto
+C 0xa516 bloqueAncho
+C 0xa51d ancho
+C 0xa523 clasePieza
+C 0xa52a pChoques
+C 0xa52e clasePieza
+C 0xa533 pieza0Y
+C 0xa538 pieza0X
+C 0xa542 bloqueAlto
+C 0xa547 bloqueAncho
+C 0xa554 pChoques
+C 0xa55e pOrden
+C 0xa568 ordenesQuedan
+C 0xa571 ordenesQuedan
+C 0xa581 veces
+C 0xa58a repite
+C 0xa594 piezaX
+C 0xa597 ancho
+C 0xa59f repite
+C 0xa5a9 piezaY
+C 0xa5ac alto
+C 0xa5b4 i_rep
+C 0xa5b8 fin_rep
+C 0xa5bf pOrden
+C 0xa5c9 ordenesQuedan
+C 0xa5d5 piezasComunes
+C 0xa5df pieza
+C 0xa5e8 piezasMarco
+C 0xa5f0 baseMarco
+C 0xa5fa pieza
+C 0xa603 piezas
+C 0xa612 pieza
+C 0xa61b coloresPiezas
+C 0xa623 baseColores
+C 0xa62a parY
+C 0xa62e piezaY
+C 0xa633 piezaX
+C 0xa637 dibujo
+C 0xa63e dibujo
+C 0xa649 dibujo
+C 0xa656 piezasComunes
+C 0xa65d parY
+C 0xa661 piezaY
+C 0xa66a coloresPieza
+C 0xa674 ordenesMarcador
+C 0xa67a ordenesMarcador
+C 0xa688 ordenesMarcador
+C 0xa69c parPuntero
+C 0xa6ae parY
+C 0xa6b2 piezaY
+C 0xa6b7 piezaX
+C 0xa6be color
+C 0xa6df i
+C 0xa6ea i
+C 0xa6f1 fin_i
+C 0xa711 i
+C 0xa71c i
+C 0xa723 fin_i
+C 0xa72e ordenesMenu
+C 0xa74a color
+C 0xa75f aPantalla
+C 0xa766 op_copia_color
+C 0xa76d color
+C 0xa77d op_copia_color
+C 0xa784 aPantalla
+C 0xa78c copiaY
+C 0xa792 entraX
+C 0xa798 entraSalto
+C 0xa79e entraMira
+C 0xa7a4 entraEscala
+C 0xa7aa entraDibujo
+C 0xa7c2 op_relleno
+C 0xa7c9 balas
+C 0xa7d2 op_relleno
+C 0xa7d9 granadas
+C 0xa7e2 op_relleno
+C 0xa7ea efectos
+C 0xa7ed sonido
+C 0xa7f5 prioridad
+C 0xa7f9 parPuntero
+C 0xa7fe parPuntero
+C 0xa831 sala
+C 0xa840 sala
+C 0xa84f op_relleno
+C 0xa856 buferPatrones
+C 0xa85f op_relleno
+C 0xa863 colorFondo
+C 0xa867 buferColores
+C 0xa870 op_relleno
+C 0xa8d3 color
+D 0x84e7 0x84f1 texto_84e7 '1-TECLADO'
+D 0x84fe 0x8509 texto_84fe '2-JOYSTICK'
+D 0x8516 0x851e texto_8516 '3-JUGAR'
+D 0x852b 0x8534 texto_852b 'M-MUSICA'
+D 0x8549 0x855c texto_8549 'A-CODIGO DE ACCESO'
+D 0x8570 0x8589 texto_8570 'PROGRAMA POR VICTOR RUIZ'
+D 0x8596 0x85b3 texto_8596 'COPYRIGHT DINAMIC SOFT. 1987'
+D 0x89ee 0x89ff texto_89ee 'COMPLETADA FASE '
+D 0x8977 0x8983 texto_8977 'YOU MADE IT'
+D 0x89af 0x89c8 texto_89af 'CONTINUARA EN NAVY MOVES'
+D 0x8918 0x891a texto_8918 '0'
+D 0x8939 0x8950 texto_8939 'LA MISION HA FRACASADO'
+D 0x8684 0x8698 texto_8684 'CODIGO DE ACCESO ? '
+D 0x8706 0x8725 texto_8706 'CODIGO ERRONEO-ACCESO DENEGADO'
+D 0x8756 0x8771 texto_8756 ' LO SIENTO TE HAS PASADO. '
+D 0x86c9 0x86dc texto_86c9 '                  '
+D 0x87d4 0x87e3 texto_87d4 '              '

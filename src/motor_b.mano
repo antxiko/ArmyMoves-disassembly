@@ -1,0 +1,16 @@
+D 0xd9b6 0xd9b7 resto_d9b6 Un byte a 0xFF
+D 0xd9b7 0xdaca cargador_serie Restos de otro programa, sin camino de llegada: un cargador que recibe ficheros por el puerto serie. Busca el RS-232 con la BIOS extendida (call 0xFFCA con D = 8) y lee de el octetos: direccion, largo y datos
+F 0xd9b7 16
+D 0xdaca 0xdb6a cancionLista La cancion, en trozos de cuatro palabras: las melodias de los tres canales y los volumenes; 0xFFFF acaba. El canal B va siempre vacio: es el de los efectos
+F 0xdaca w4
+D 0xdb6a 0xdd14 cancionMelodias Las melodias: periodo (dos bytes) y cuadros de cada nota; 0xFF acaba
+F 0xdb6a 3
+D 0xdd14 0xdd36 cancionVolumenes Las envolventes de volumen de los tres canales, diez bytes cada una; lo que sobra, a cero
+F 0xdd14 10
+D 0xdd36 0xddee efectosDatos Diez efectos: cuadros de espera por paso y, en cada paso, volumen, ruido y periodo; 0xFF acaba. Los de 0xDD84 y 0xDD8E no los pide nadie
+F 0xdd36 16
+D 0xddee 0xde12 resto_ddee Restos del cargador serie de 0xD9B7: la funcion de la ranura, repetida
+D 0xde12 0xde13 resto_de12 Un byte sin uso: las teclas se leen con indice de 1 a 8
+D 0xde13 0xde1b teclasDatos Las ocho teclas (fila x 8 + bit): derecha, izquierda, arriba, fuego 1, abajo, fuego 2, reiniciar y pausa
+D 0xde1b 0xde1d resto_de1b El final del fichero
+B 0xd699 El cursor es un guion; en la otra cara, un subrayado: es el unico byte distinto de la biblioteca

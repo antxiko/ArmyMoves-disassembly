@@ -1,0 +1,44 @@
+# La pantalla de carga, con su programa y la biblioteca del compilador (las notas de esta, en src/biblioteca.mano).
+B 0xB3B0 ===== LA PANTALLA DE CARGA =====
+D 0xb3b0 0xcbb0 dibujo 6.144 bytes: los 256 x 192 puntos, ya en el orden de la VRAM (ocho bytes por caracter)
+F 0xb3b0 8
+D 0xcbb0 0xceb0 colores 768 bytes: un color por caracter, como en el Spectrum. El programa lo repite en sus ocho lineas
+F 0xcbb0 32
+D 0xceb0 0xcf08 relleno_ceb0 Relleno a 0xFF
+L 0xcf08 inicio
+C 0xcf08 BLOAD"cas:",R entra por aqui
+D 0xcf0b 0xcf11 entrada_basic Seis bytes que deja el compilador: call 0x9088 / jp 0xD178. No los ejecuta nadie
+L 0xcf11 pinta_carga
+B 0xcf11 Un programa en BASIC compilado: dos FOR que escriben byte a byte con VPOKE y con la pantalla apagada
+D 0xcfb8 0xcfc0 resto_cfb8 Restos de otra version: jp 0xD178, dos bytes y otro jp 0xD178
+D 0xcfc0 0xd098 relleno_cfc0 Relleno
+C 0xcf11 arranca la biblioteca: SCREEN 2 e interrupcion propia
+C 0xcf14 0xD1BC, el color
+C 0xcf1b apaga la pantalla
+C 0xcf1e y nada de interrupciones
+C 0xcf1f FOR i = 0 TO 6144
+L 0xcf2c pinta_patron
+C 0xcf2c los patrones, desde 0xB3B0
+C 0xcf33 0xB3B0 + i
+C 0xcf34 PEEK
+C 0xcf37 el valor para VPOKE
+C 0xcf3a VPOKE i, valor
+C 0xcf40 NEXT
+C 0xcf49 falta i
+C 0xcf4e los colores, desde 0x2000
+C 0xcf54 FOR p = 0xCBB0 TO 0xCEAF
+L 0xcf61 pinta_color
+C 0xcf64 PEEK(p)
+C 0xcf67 el valor para VPOKE
+C 0xcf6a FOR j = 0 TO 7: las ocho lineas del caracter
+L 0xcf77 pinta_color_linea
+C 0xcf7e direccion + j
+C 0xcf82 VPOKE
+C 0xcf88 NEXT j
+C 0xcf93 faltan
+C 0xcf99 el caracter siguiente
+C 0xcfa3 NEXT p
+C 0xcfae faltan
+C 0xcfb1 ya se pueden atender
+C 0xcfb2 enciende la pantalla: aparece de golpe
+C 0xcfb5 y vuelve al BASIC, que carga el fichero siguiente

@@ -1,0 +1,399 @@
+# Notas escritas a mano del programa de la primera parte. tools/anota.py les suma las sentencias y hace programa_a.notes.
+B 0x82DC ===== EL PROGRAMA DE LA PRIMERA PARTE =====
+B 0x82DC Escrito en BASIC y pasado por un compilador: cada sentencia deja siempre la misma forma. Los comentarios con una
+B 0x82DC sentencia (`estado = 0`, `IF ... GOTO ...`) son la traduccion de vuelta, hecha por tools/basic.py; los nombres de las
+B 0x82DC variables (0xCEA4-0xCF74) y de las rutinas son de este desensamblado. Los dibujos y los choques los hace el motor (0xA988).
+L 0x82dc inicio
+C 0x82dc BLOAD"cas:",R entra por aqui
+D 0x82df 0x82e5 entrada_basic Seis bytes que deja el compilador: call 0x9088 / jp 0xD178, para llamar al programa y volver al BASIC. No los ejecuta nadie
+L 0x82e5 prepara
+B 0x82e5 Prepara lo que el motor y los datos traen a medias: el bufer de 30 columnas, la letra, las curvas de vuelo y los limites
+B 0x82e5 de las cuatro fases (los cinco bytes del final de cada mapa: fondo, X maxima, X minima, X e Y de salida).
+L 0x844d bucle
+B 0x844d ===== EL BUCLE DE LA PARTIDA =====
+B 0x844d Una vuelta: objetos, vehiculo, enemigos, disparos, explosiones, teclas, marcador y volcado del bufer a la pantalla.
+B 0x844d No espera al barrido: la vuelta dura lo que tarda en calcularse.
+L 0x8464 bucle_mueve
+L 0x8483 mira_reiniciar
+L 0x8491 mira_pausa
+L 0x84a1 mira_musica
+L 0x84ad mira_destello
+L 0x84b7 mira_fin
+L 0x84c1 mira_suelo
+C 0x84c1 Y entre 75 y 128: el vehiculo ha tocado el suelo o el mar
+L 0x84e1 mira_soldado
+L 0x84ee cierra_vuelta
+L 0x8506 otra_vuelta
+L 0x8509 anima_fondo
+B 0x8509 Hace correr el suelo: en la fase del jeep, una franja hacia la izquierda; en las del helicoptero, tres hacia la derecha, mas deprisa
+B 0x8509 cuanto mas abajo. El codigo esta entre los datos, en 0x7C68 y 0x7C7A
+L 0x8514 anima_fondo_heli
+L 0x8518 al_menu
+B 0x8518 ===== EL MENU =====
+L 0x8580 textos_menu
+L 0x8652 bucle_menu
+L 0x8666 menu_joystick
+L 0x869c menu_jugar
+L 0x86b0 menu_musica
+L 0x86bc menu_enemigos
+B 0x86bc Mientras se espera en el menu, los enemigos de la primera fase pasan por la ventana: se fingen un vehiculo (35, 30) y la fase 3
+L 0x86ee borra_renglon
+L 0x870b cambia_musica
+L 0x871d apaga_musica
+L 0x872b suelta_m
+L 0x8737 suelta_m_fin
+L 0x8738 define_teclas
+B 0x8738 La tecla 1 no solo elige el teclado: pide las ocho teclas una por una (los ocho rotulos de nueve letras de 0xD100)
+L 0x8752 define_empieza
+L 0x8766 define_tecla
+L 0x877f define_letra
+L 0x87cc empieza_partida
+B 0x87cc ===== LA PARTIDA =====
+L 0x880c monta_fase
+B 0x880c Pone a cero la fase, coge los cinco bytes del final de su mapa, dibuja el fondo y coloca los cuatro primeros objetos
+L 0x88b1 primeros_objetos
+L 0x88ed monta_fase_fin
+L 0x88fa pinta_vehiculo_marcador
+B 0x88fa El vehiculo de la fase, en azul, en el centro del marcador
+L 0x891b pinta_vehiculo_marcador_2
+L 0x8959 borra_enemigos
+L 0x8987 quita_vida
+L 0x8993 pinta_vidas
+L 0x899a pinta_vidas_color
+L 0x89b3 sin_vidas
+L 0x89f9 color_del_objeto
+B 0x89f9 Algunos objetos llevan color propio: el poste (78) y el edificio (82) en rojo, la torre (56) en amarillo, y las nubes en cian (64) y en blanco (66). Los
+B 0x89f9 demas se pintan sin tocar el color del fondo (el ret de 0xAB5A)
+L 0x8a0d color_del_objeto_56
+L 0x8a21 color_del_objeto_82
+L 0x8a35 color_del_objeto_64
+L 0x8a49 color_del_objeto_66
+L 0x8a5d color_del_objeto_ninguno
+L 0x8a5e activa_color
+L 0x8a66 lee_fuego2
+L 0x8a7c fuego2_suelto
+L 0x8a83 pinta_puntos
+L 0x8a8a pinta_puntos_color
+B 0x8a8a Los puntos se guardan divididos por diez: el 0 final se pinta aparte. Cada 25.000 puntos, una vida mas, hasta seis
+L 0x8af6 pinta_puntos_fin
+L 0x8af7 mision_fracasada
+L 0x8b24 sin_gasolina_texto
+L 0x8b51 fase_completada
+L 0x8b91 mira_clave
+B 0x8b91 ===== LA CLAVE DE LA SEGUNDA PARTE =====
+B 0x8b91 Al completar la cuarta fase se imprime el numero de 0xCEB4, que 0x8532 deja siempre en 0x915F. En 0x8A8A el programa ha quitado
+B 0x8b91 el signo a la rutina de imprimir (0xD802), asi que sale 37215
+L 0x8bd2 mira_clave_fin
+L 0x8bd3 prima_aterrizaje
+L 0x8c41 prima_vida
+L 0x8c4b prima_fin
+L 0x8c78 prima_sigue
+L 0x8c7b limpia_ventana
+L 0x8c8c destella
+B 0x8c8c Al ganar una vida el marco, los puntos y las vidas cambian de color doce veces
+L 0x8ca1 destella_rojo
+L 0x8cb6 destella_otro
+L 0x8ccf destella_cuenta
+L 0x8ced destella_fin
+L 0x8cee banda_titulo
+B 0x8cee El rotulo del menu entra desde arriba: Y de 200 (que es -56) a 264 (que es 8), de cuatro en cuatro
+L 0x8cfb banda_titulo_paso
+L 0x8d3a pinta_gasolina
+L 0x8d59 explota_vehiculo
+L 0x8d72 explota_vehiculo_sigue
+L 0x8d88 explota_vehiculo_mira
+L 0x8d93 explota_vehiculo_fin
+L 0x8d9d repite_fase
+L 0x8da8 mueve_tiro
+B 0x8da8 Un disparo, segun su trayectoria: 0 sube en diagonal, 1 baja hacia atras, 2 cae, 3 va recto hacia delante, 4 hacia atras,
+B 0x8da8 5 sube mas empinado
+L 0x8dc9 tiro_abajo_atras
+L 0x8dea tiro_cae
+L 0x8e20 tiro_recto
+L 0x8e38 tiro_atras
+L 0x8e50 tiro_empinado
+L 0x8e6c tiro_enemigo
+L 0x8e7b tiro_pinta
+L 0x8e96 dispara
+B 0x8e96 Busca un hueco entre los cuatro disparos propios (0x7BFA, seis bytes cada uno)
+L 0x8ea7 dispara_busca
+L 0x8ec2 dispara_siguiente
+L 0x8ede tiro_nuevo
+L 0x8eed tiro_nuevo_jeep
+L 0x8efe tiro_nuevo_jeep_fin
+L 0x8f01 tiro_nuevo_heli
+L 0x8f21 tiro_nuevo_guarda
+L 0x8f4f tiro_nuevo_guarda_heli
+L 0x8f70 tiros_todos
+B 0x8f70 Los ocho disparos: los cuatro primeros son del jugador y los cuatro ultimos, de los enemigos
+L 0x8f7a tiros_uno
+L 0x8f9b tiros_paso
+L 0x8ff1 misil_gira
+B 0x8fdb El misil del jeep sale en diagonal, cae en el paso 4 y va recto desde el 9
+L 0x9007 tiros_mueve
+L 0x9026 tiros_siguiente
+L 0x9032 choca_tiro
+L 0x9041 choca_tiro_enemigo
+L 0x907b choca_tiro_suelo
+L 0x90a6 choca_tiro_vehiculo
+L 0x90cb choca_tiro_fin
+L 0x90cc perdona_recien_salido
+B 0x90cc Los disparos enemigos no destruyen a los enemigos que acaban de salir (estado 195)
+L 0x90e5 perdona_recien_salido_fin
+D 0x90e6 0x90e7 resto_90e6 Un RETURN suelto
+L 0x90e7 fuegos_todos
+B 0x90e7 Las explosiones: seis fichas de cuatro bytes en 0x75C4 y cinco dibujos (0x75BF: 48, 50, 52, 50, 48)
+L 0x90fa fuegos_uno
+L 0x9121 fuegos_pinta
+L 0x9190 fuegos_paso
+L 0x91b3 fuegos_guarda
+L 0x91c0 fuegos_siguiente
+L 0x91d7 fuego_sin_color
+L 0x91f2 fuego_sin_color_fin
+L 0x91f3 fuego_nuevo
+L 0x9204 fuego_nuevo_busca
+L 0x921d fuego_nuevo_siguiente
+L 0x9239 fuego_guarda
+L 0x9250 fuego_arrastra
+L 0x925f fuego_arrastra_fin
+L 0x9260 fuego_lanzador
+B 0x9260 Si el alcanzado es un lanzador (enemigo 6), el fuego sale en su base, desplazado segun la tabla 0x757E, y se mueve con el suelo
+L 0x928a fuego_lanzador_fin
+L 0x928b dispara_enemigo
+L 0x92a0 dispara_enemigo_busca
+L 0x92b1 dispara_enemigo_siguiente
+L 0x92cd dispara_enemigo_guarda
+L 0x92e8 lleva_vehiculo
+B 0x92e8 ===== EL VEHICULO =====
+L 0x92f5 vehiculo_cae
+B 0x92f5 Si el helicoptero se ha pasado la plataforma, se queda sin gasolina y cae cuatro lineas por vuelta
+L 0x9308 vehiculo_quieto
+L 0x9318 vehiculo_salta
+L 0x9322 vehiculo_posado
+L 0x9332 vehiculo_en_hueco
+L 0x933f jeep_salto
+L 0x936f heli_sube
+L 0x9398 heli_baja
+L 0x93b9 vehiculo_lados
+L 0x93bc vehiculo_pinta
+L 0x93c2 mueve_lados
+L 0x93ca mueve_derecha
+L 0x93f0 mueve_izquierda
+L 0x9418 mueve_lados_fin
+L 0x9419 espera_posado
+B 0x9419 Con el helicoptero posado, estado cuenta de 4 a 30 y entonces la fase esta completada (estado 2)
+L 0x9431 espera_posado_fin
+D 0x9432 0x9445 resto_9432 Un trozo de programa sin camino de llegada: IF vehY <= 0 GOTO 0x9445 / vehY = vehY - 1. Empieza detras de un RETURN y nada salta aqui
+L 0x9445 salto_paso
+B 0x9445 El salto del jeep: quince pasos, con los desplazamientos de 0x7620 leidos del final al principio
+L 0x9460 cae_al_hueco
+L 0x9474 cae_al_hueco_derecha
+L 0x9488 cae_al_hueco_baja
+L 0x9494 lee_direccion
+B 0x9494 Mira las teclas por orden y se queda con la ULTIMA pulsada: 1 derecha, 2 izquierda, 3 arriba, 4 fuego 1, 5 abajo
+L 0x9499 lee_direccion_n
+L 0x94af lee_direccion_una
+L 0x94cb lee_direccion_siguiente
+L 0x94d7 lee_disparos
+L 0x94e6 lee_disparos_fin
+L 0x94e7 lee_disparo2
+L 0x9500 lee_disparo2_suelta
+L 0x9514 lee_disparo1
+L 0x951c lee_disparo1_tecla
+L 0x953a lee_disparo1_suelta
+L 0x9553 lee_disparo1_fin
+L 0x9554 elige_dibujo
+L 0x955e elige_dibujo_jeep
+L 0x956e elige_dibujo_jeep_2
+L 0x9574 elige_dibujo_heli
+L 0x958c elige_dibujo_heli_fin
+L 0x9598 pinta_vehiculo
+B 0x9598 Ademas de pintarlo deja en 0xDE27 el rectangulo con el que choca: 18 lineas x 8 columnas de medio caracter, mas pequeno que el dibujo
+L 0x95dd pinta_vehiculo_heli
+L 0x9603 pinta_vehiculo_vuelca
+L 0x9607 salta_objeto_3
+L 0x9615 pinta_objeto
+L 0x9651 pinta_objeto_guarda
+L 0x9663 clase_de_objeto
+B 0x9663 La clase decide lo que pasa al tocarlo: 1 el edificio donde acaba el puente, 2 plataforma de aterrizaje, 3 hueco del puente, 0 decorado
+L 0x9677 clase_plataforma_1
+L 0x9686 clase_plataforma_2
+L 0x9695 clase_hueco
+L 0x96a4 guarda_objeto
+L 0x9712 guarda_objeto_fin
+L 0x9713 objetos_todos
+B 0x9713 Los cuatro objetos del decorado que corren (0x75EC, ocho bytes: clase, Y, X, alto, ancho, activo, dibujo, velocidad)
+L 0x9723 objetos_uno
+L 0x9748 objetos_mira
+L 0x978b objetos_siguiente
+L 0x9797 toca_objeto
+L 0x97b6 toca_plataforma
+B 0x97b6 El aterrizaje vale si el helicoptero esta entre 0 y 10 columnas a la derecha de la plataforma y a menos de 15 lineas por encima
+L 0x981d toca_hueco
+L 0x9831 toca_nada
+L 0x9837 calcula_prima
+L 0x984b calcula_prima_fin
+L 0x9857 sale_soldado
+B 0x9857 Al llegar al final baja un soldado y corre hasta la base
+L 0x987a corre_soldado
+L 0x9895 corre_soldado_2
+L 0x989a corre_soldado_cae
+L 0x98b3 corre_soldado_pinta
+L 0x98d8 corre_soldado_fin
+L 0x98d9 choca_tiro_heli
+B 0x98d9 ===== LOS CHOQUES =====
+B 0x98d9 Cada una prepara un rectangulo y la lista de fichas contra la que se compara, y salta a 0x9A10
+L 0x9908 choca_enemigo_vehiculo
+L 0x9937 choca_tiro_con_vehiculo
+L 0x9941 choca_tiro_jeep
+L 0x9970 choca_nuevo_enemigo
+L 0x9999 choca_tiro_con_enemigos
+L 0x99c2 choca_enemigo_objetos
+L 0x99e4 choca_vehiculo_objetos
+L 0x9a03 choca_objetos
+L 0x9a10 choca
+L 0x9a26 choca_ficha
+L 0x9a5a enemigos_todos
+B 0x9a5a ===== LOS ENEMIGOS =====
+B 0x9a5a Dos a la vez como mucho (0x7592, diez bytes). Tipos: 1 helicoptero, 2 camion, 3 avion por detras y por debajo, 4 avion de frente, 5 avion por detras y por encima,
+B 0x9a5a 6 lanzador de la fase (0x757E)
+L 0x9a6d enemigos_uno
+L 0x9a94 enemigos_lee
+L 0x9b0c enemigos_tipo
+L 0x9b1c enemigo_helicoptero
+L 0x9b33 enemigo_camion
+L 0x9b43 enemigo_avion_sube
+L 0x9b67 enemigo_avion_baja
+L 0x9b8b enemigo_avion_frente
+L 0x9ba5 enemigo_lanzador
+L 0x9bb2 enemigo_muere
+C 0x9bf4 25 puntos por tipo, que en el marcador son 250
+L 0x9c08 enemigo_pinta
+L 0x9c4d enemigos_siguiente
+L 0x9c5f lanzador_quieto
+L 0x9c72 lanzador_quieto_fin
+L 0x9c73 saca_enemigo
+B 0x9c73 Cada 13 vueltas (11, 9 y 7 en las fases siguientes) sale un enemigo si hay hueco. A partir del sitio 63 del mapa, ninguno
+L 0x9c7e saca_enemigo_cuenta
+L 0x9c9c saca_enemigo_ya
+L 0x9cb2 saca_enemigo_busca
+L 0x9cc6 saca_enemigo_siguiente
+L 0x9ce2 saca_enemigo_guarda
+L 0x9d15 saca_enemigo_fin
+L 0x9d16 sortea_enemigo
+B 0x9d16 En la fase del jeep, camion con 131 de 256 y helicoptero con 125. En las otras: avion por detras 75, de frente 100 y lanzador 81
+L 0x9d28 sortea_jeep
+L 0x9d35 sortea_camion
+L 0x9d39 sortea_heli
+L 0x9d49 sortea_heli_2
+L 0x9d59 sortea_heli_3
+L 0x9d69 sortea_heli_4
+L 0x9d76 sortea_lanzador
+L 0x9d79 sortea_no_en_suelo
+L 0x9d92 sortea_fin
+L 0x9d93 mueve_camion
+B 0x9d93 El camion tambien salta los huecos, con la curva del jeep. En el menu salta al azar en la columna 40
+L 0x9db5 mueve_camion_menu
+L 0x9de8 mueve_camion_salta
+L 0x9e12 mueve_camion_anda
+L 0x9e27 mueve_camion_otro
+L 0x9e2c mueve_camion_fin
+L 0x9e33 mueve_helicoptero
+B 0x9e33 Se acerca, espera diez vueltas cerca del jeep y sube; con 55 de 256 suelta una bomba hacia atras
+L 0x9e53 mueve_helicoptero_cerca
+L 0x9ea5 mueve_helicoptero_helice
+L 0x9ebd mueve_helicoptero_fin
+L 0x9ec9 avanza_izquierda
+L 0x9eeb avanza_izquierda_fin
+L 0x9eec mueve_avion
+B 0x9eec El avion llega por detras; a cuatro columnas del helicoptero hace el tonel (siete dibujos), dispara y se va por donde vino
+L 0x9eff mueve_avion_cerca
+L 0x9f19 mueve_avion_tonel
+L 0x9f71 mueve_avion_ruido
+L 0x9f84 mueve_avion_vuelve
+L 0x9fa6 mueve_avion_fin
+L 0x9fa7 avanza_derecha
+L 0x9fc9 avanza_derecha_fin
+L 0x9fca mueve_avion_frente
+L 0x9fdd avion_frente_cerca
+L 0xa00b avion_frente_tonel
+L 0xa039 avion_frente_ruido
+L 0xa04c avion_frente_vuelve
+L 0xa059 avion_frente_fin
+L 0xa05a mueve_lanzador
+B 0xa05a Se mueve con el suelo. Con 51 de 256 dispara; en la fase 2 (el silo) antes se abre: dibujos 58, 60 y 62 y vuelta
+L 0xa083 lanzador_tira
+L 0xa090 lanzador_abre
+L 0xa0d3 lanzador_dibujo
+L 0xa0e2 lanzador_abierto
+L 0xa0ed lanzador_apunta
+L 0xa110 lanzador_dispara
+L 0xa12a nuevo_camion
+L 0xa139 mide_camion
+L 0xa144 mide_avion
+L 0xa154 nuevo_helicoptero
+L 0xa16b nuevo_avion
+L 0xa182 nuevo_avion_sube
+L 0xa198 nuevo_avion_frente
+L 0xa1ab nuevo_avion_baja
+L 0xa1c1 nuevo_lanzador
+L 0xa202 lee_lanzador
+L 0xa246 pinta_dibujo
+L 0xa25e pinta_dibujo_ya
+L 0xa288 dibuja_fondo
+B 0xa288 ===== EL FONDO =====
+B 0xa288 El fondo de cada fase es una lista de ordenes de cuatro bytes: pieza, columna, linea y dato. Con dato 252 o 254 siguen dos mas:
+B 0xa288 cuantas veces se repite, hacia la derecha o hacia abajo. El primer byte de la lista es su largo mas uno
+L 0xa2a5 dibuja_ordenes
+L 0xa2dc dibuja_orden
+L 0xa31c dibuja_orden_2
+L 0xa33f dibuja_orden_una
+L 0xa342 dibuja_siguiente
+L 0xa35d dibuja_otra
+L 0xa360 dibuja_repite
+L 0xa36b dibuja_repite_una
+L 0xa383 dibuja_repite_abajo
+L 0xa398 dibuja_repite_cuenta
+L 0xa3b9 dibuja_pieza
+L 0xa3c3 pieza_del_marco
+L 0xa3e8 pieza_de_fase
+B 0xa3e8 Las piezas de la 52 en adelante son las mismas dadas la vuelta (0xAEA8)
+L 0xa40b pieza_de_fase_2
+L 0xa43f pinta_pieza
+L 0xa468 pinta_pieza_ya
+L 0xa46c dibuja_marcador
+B 0xa46c El marco de la partida; 0xB834 se cambia de 0 a 120 para que la ventana baje hasta el marcador
+L 0xa48b colorea_marcador
+L 0xa498 colorea_marcador_1
+L 0xa4ca colorea_marcador_2
+L 0xa4f0 dibuja_menu
+L 0xa4fa dibuja_marco
+L 0xa51a borra_pantalla
+L 0xa526 sortea
+D 0xa525 0xa526 resto_a525 Un RETURN suelto
+L 0xa52d espera_tecla
+L 0xa533 borra_tiros
+L 0xa546 avanza_mapa
+B 0xa546 ===== EL AVANCE =====
+B 0xa546 Cada diez vueltas entra el siguiente objeto del mapa y en cada una se gastan once de gasolina. La gasolina solo se muestra: lo que
+B 0xa546 deja al helicoptero sin ella es pasar del sitio 68 del mapa
+L 0xa563 avanza_mapa_10
+L 0xa57e avanza_mapa_no
+L 0xa57f avanza_mapa_si
+L 0xa58f avanza_mapa_objeto
+L 0xa596 lee_mapa
+L 0xa5de suena
+B 0xa5de Un efecto: 0xDD36 + desplazamiento; el primer byte es la prioridad
+L 0xa5f0 suena_ya
+L 0xa60c nada
+L 0xa60d vuelca_ventana
+B 0xa60d Pasa el bufer a la pantalla (13 filas de 30 caracteres desde la fila 2, columna 1) y deshace lo pintado en el
+L 0xa626 borra_ventana
+L 0xa637 borra_ventana_2
+L 0xa646 borra_ventana_3
+L 0xa655 borra_ventana_ya
+D 0xa67e 0xa6c3 resto_a67e Codigo sin camino de llegada: escribe 0x51 en los dos extremos de 13 renglones de 32 columnas en 0xC896, el bufer de colores. Hoy el bufer tiene 30 columnas
+L 0xa6c3 lee_ventana
+B 0xa6c3 Lo contrario de 0xA60D: trae la ventana de la pantalla al bufer
+D 0xa6d9 0xa6dc salida_basic jp 0xD178: el final del programa compilado. No se llega nunca
+D 0xa6dc 0xa988 resto_a6dc 684 bytes detras del programa: son los de grppe, que estaban ahi (carga en 0x9024) cuando se grabo este fichero. Iguales a los de 0x57A4 de los datos

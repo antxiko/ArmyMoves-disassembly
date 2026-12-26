@@ -1,0 +1,2591 @@
+# Generado por tools/anota.py a partir de src/*.mano. No se edita.
+B 0x82DC ===== EL PROGRAMA DE LA PRIMERA PARTE =====
+B 0x82DC Escrito en BASIC y pasado por un compilador: cada sentencia deja siempre la misma forma. Los comentarios con una
+B 0x82DC sentencia (`estado = 0`, `IF ... GOTO ...`) son la traduccion de vuelta, hecha por tools/basic.py; los nombres de las
+B 0x82DC variables (0xCEA4-0xCF74) y de las rutinas son de este desensamblado. Los dibujos y los choques los hace el motor (0xA988).
+L 0x82dc inicio
+C 0x82dc BLOAD"cas:",R entra por aqui
+D 0x82df 0x82e5 entrada_basic Seis bytes que deja el compilador: call 0x9088 / jp 0xD178, para llamar al programa y volver al BASIC. No los ejecuta nadie
+L 0x82e5 prepara
+B 0x82e5 Prepara lo que el motor y los datos traen a medias: el bufer de 30 columnas, la letra, las curvas de vuelo y los limites
+B 0x82e5 de las cuatro fases (los cinco bytes del final de cada mapa: fondo, X maxima, X minima, X e Y de salida).
+L 0x844d bucle
+B 0x844d ===== EL BUCLE DE LA PARTIDA =====
+B 0x844d Una vuelta: objetos, vehiculo, enemigos, disparos, explosiones, teclas, marcador y volcado del bufer a la pantalla.
+B 0x844d No espera al barrido: la vuelta dura lo que tarda en calcularse.
+L 0x8464 bucle_mueve
+L 0x8483 mira_reiniciar
+L 0x8491 mira_pausa
+L 0x84a1 mira_musica
+L 0x84ad mira_destello
+L 0x84b7 mira_fin
+L 0x84c1 mira_suelo
+C 0x84c1 Y entre 75 y 128: el vehiculo ha tocado el suelo o el mar
+L 0x84e1 mira_soldado
+L 0x84ee cierra_vuelta
+L 0x8506 otra_vuelta
+L 0x8509 anima_fondo
+B 0x8509 Hace correr el suelo: en la fase del jeep, una franja hacia la izquierda; en las del helicoptero, tres hacia la derecha, mas deprisa
+B 0x8509 cuanto mas abajo. El codigo esta entre los datos, en 0x7C68 y 0x7C7A
+L 0x8514 anima_fondo_heli
+L 0x8518 al_menu
+B 0x8518 ===== EL MENU =====
+L 0x8580 textos_menu
+L 0x8652 bucle_menu
+L 0x8666 menu_joystick
+L 0x869c menu_jugar
+L 0x86b0 menu_musica
+L 0x86bc menu_enemigos
+B 0x86bc Mientras se espera en el menu, los enemigos de la primera fase pasan por la ventana: se fingen un vehiculo (35, 30) y la fase 3
+L 0x86ee borra_renglon
+L 0x870b cambia_musica
+L 0x871d apaga_musica
+L 0x872b suelta_m
+L 0x8737 suelta_m_fin
+L 0x8738 define_teclas
+B 0x8738 La tecla 1 no solo elige el teclado: pide las ocho teclas una por una (los ocho rotulos de nueve letras de 0xD100)
+L 0x8752 define_empieza
+L 0x8766 define_tecla
+L 0x877f define_letra
+L 0x87cc empieza_partida
+B 0x87cc ===== LA PARTIDA =====
+L 0x880c monta_fase
+B 0x880c Pone a cero la fase, coge los cinco bytes del final de su mapa, dibuja el fondo y coloca los cuatro primeros objetos
+L 0x88b1 primeros_objetos
+L 0x88ed monta_fase_fin
+L 0x88fa pinta_vehiculo_marcador
+B 0x88fa El vehiculo de la fase, en azul, en el centro del marcador
+L 0x891b pinta_vehiculo_marcador_2
+L 0x8959 borra_enemigos
+L 0x8987 quita_vida
+L 0x8993 pinta_vidas
+L 0x899a pinta_vidas_color
+L 0x89b3 sin_vidas
+L 0x89f9 color_del_objeto
+B 0x89f9 Algunos objetos llevan color propio: el poste (78) y el edificio (82) en rojo, la torre (56) en amarillo, y las nubes en cian (64) y en blanco (66). Los
+B 0x89f9 demas se pintan sin tocar el color del fondo (el ret de 0xAB5A)
+L 0x8a0d color_del_objeto_56
+L 0x8a21 color_del_objeto_82
+L 0x8a35 color_del_objeto_64
+L 0x8a49 color_del_objeto_66
+L 0x8a5d color_del_objeto_ninguno
+L 0x8a5e activa_color
+L 0x8a66 lee_fuego2
+L 0x8a7c fuego2_suelto
+L 0x8a83 pinta_puntos
+L 0x8a8a pinta_puntos_color
+B 0x8a8a Los puntos se guardan divididos por diez: el 0 final se pinta aparte. Cada 25.000 puntos, una vida mas, hasta seis
+L 0x8af6 pinta_puntos_fin
+L 0x8af7 mision_fracasada
+L 0x8b24 sin_gasolina_texto
+L 0x8b51 fase_completada
+L 0x8b91 mira_clave
+B 0x8b91 ===== LA CLAVE DE LA SEGUNDA PARTE =====
+B 0x8b91 Al completar la cuarta fase se imprime el numero de 0xCEB4, que 0x8532 deja siempre en 0x915F. En 0x8A8A el programa ha quitado
+B 0x8b91 el signo a la rutina de imprimir (0xD802), asi que sale 37215
+L 0x8bd2 mira_clave_fin
+L 0x8bd3 prima_aterrizaje
+L 0x8c41 prima_vida
+L 0x8c4b prima_fin
+L 0x8c78 prima_sigue
+L 0x8c7b limpia_ventana
+L 0x8c8c destella
+B 0x8c8c Al ganar una vida el marco, los puntos y las vidas cambian de color doce veces
+L 0x8ca1 destella_rojo
+L 0x8cb6 destella_otro
+L 0x8ccf destella_cuenta
+L 0x8ced destella_fin
+L 0x8cee banda_titulo
+B 0x8cee El rotulo del menu entra desde arriba: Y de 200 (que es -56) a 264 (que es 8), de cuatro en cuatro
+L 0x8cfb banda_titulo_paso
+L 0x8d3a pinta_gasolina
+L 0x8d59 explota_vehiculo
+L 0x8d72 explota_vehiculo_sigue
+L 0x8d88 explota_vehiculo_mira
+L 0x8d93 explota_vehiculo_fin
+L 0x8d9d repite_fase
+L 0x8da8 mueve_tiro
+B 0x8da8 Un disparo, segun su trayectoria: 0 sube en diagonal, 1 baja hacia atras, 2 cae, 3 va recto hacia delante, 4 hacia atras,
+B 0x8da8 5 sube mas empinado
+L 0x8dc9 tiro_abajo_atras
+L 0x8dea tiro_cae
+L 0x8e20 tiro_recto
+L 0x8e38 tiro_atras
+L 0x8e50 tiro_empinado
+L 0x8e6c tiro_enemigo
+L 0x8e7b tiro_pinta
+L 0x8e96 dispara
+B 0x8e96 Busca un hueco entre los cuatro disparos propios (0x7BFA, seis bytes cada uno)
+L 0x8ea7 dispara_busca
+L 0x8ec2 dispara_siguiente
+L 0x8ede tiro_nuevo
+L 0x8eed tiro_nuevo_jeep
+L 0x8efe tiro_nuevo_jeep_fin
+L 0x8f01 tiro_nuevo_heli
+L 0x8f21 tiro_nuevo_guarda
+L 0x8f4f tiro_nuevo_guarda_heli
+L 0x8f70 tiros_todos
+B 0x8f70 Los ocho disparos: los cuatro primeros son del jugador y los cuatro ultimos, de los enemigos
+L 0x8f7a tiros_uno
+L 0x8f9b tiros_paso
+L 0x8ff1 misil_gira
+B 0x8fdb El misil del jeep sale en diagonal, cae en el paso 4 y va recto desde el 9
+L 0x9007 tiros_mueve
+L 0x9026 tiros_siguiente
+L 0x9032 choca_tiro
+L 0x9041 choca_tiro_enemigo
+L 0x907b choca_tiro_suelo
+L 0x90a6 choca_tiro_vehiculo
+L 0x90cb choca_tiro_fin
+L 0x90cc perdona_recien_salido
+B 0x90cc Los disparos enemigos no destruyen a los enemigos que acaban de salir (estado 195)
+L 0x90e5 perdona_recien_salido_fin
+D 0x90e6 0x90e7 resto_90e6 Un RETURN suelto
+L 0x90e7 fuegos_todos
+B 0x90e7 Las explosiones: seis fichas de cuatro bytes en 0x75C4 y cinco dibujos (0x75BF: 48, 50, 52, 50, 48)
+L 0x90fa fuegos_uno
+L 0x9121 fuegos_pinta
+L 0x9190 fuegos_paso
+L 0x91b3 fuegos_guarda
+L 0x91c0 fuegos_siguiente
+L 0x91d7 fuego_sin_color
+L 0x91f2 fuego_sin_color_fin
+L 0x91f3 fuego_nuevo
+L 0x9204 fuego_nuevo_busca
+L 0x921d fuego_nuevo_siguiente
+L 0x9239 fuego_guarda
+L 0x9250 fuego_arrastra
+L 0x925f fuego_arrastra_fin
+L 0x9260 fuego_lanzador
+B 0x9260 Si el alcanzado es un lanzador (enemigo 6), el fuego sale en su base, desplazado segun la tabla 0x757E, y se mueve con el suelo
+L 0x928a fuego_lanzador_fin
+L 0x928b dispara_enemigo
+L 0x92a0 dispara_enemigo_busca
+L 0x92b1 dispara_enemigo_siguiente
+L 0x92cd dispara_enemigo_guarda
+L 0x92e8 lleva_vehiculo
+B 0x92e8 ===== EL VEHICULO =====
+L 0x92f5 vehiculo_cae
+B 0x92f5 Si el helicoptero se ha pasado la plataforma, se queda sin gasolina y cae cuatro lineas por vuelta
+L 0x9308 vehiculo_quieto
+L 0x9318 vehiculo_salta
+L 0x9322 vehiculo_posado
+L 0x9332 vehiculo_en_hueco
+L 0x933f jeep_salto
+L 0x936f heli_sube
+L 0x9398 heli_baja
+L 0x93b9 vehiculo_lados
+L 0x93bc vehiculo_pinta
+L 0x93c2 mueve_lados
+L 0x93ca mueve_derecha
+L 0x93f0 mueve_izquierda
+L 0x9418 mueve_lados_fin
+L 0x9419 espera_posado
+B 0x9419 Con el helicoptero posado, estado cuenta de 4 a 30 y entonces la fase esta completada (estado 2)
+L 0x9431 espera_posado_fin
+D 0x9432 0x9445 resto_9432 Un trozo de programa sin camino de llegada: IF vehY <= 0 GOTO 0x9445 / vehY = vehY - 1. Empieza detras de un RETURN y nada salta aqui
+L 0x9445 salto_paso
+B 0x9445 El salto del jeep: quince pasos, con los desplazamientos de 0x7620 leidos del final al principio
+L 0x9460 cae_al_hueco
+L 0x9474 cae_al_hueco_derecha
+L 0x9488 cae_al_hueco_baja
+L 0x9494 lee_direccion
+B 0x9494 Mira las teclas por orden y se queda con la ULTIMA pulsada: 1 derecha, 2 izquierda, 3 arriba, 4 fuego 1, 5 abajo
+L 0x9499 lee_direccion_n
+L 0x94af lee_direccion_una
+L 0x94cb lee_direccion_siguiente
+L 0x94d7 lee_disparos
+L 0x94e6 lee_disparos_fin
+L 0x94e7 lee_disparo2
+L 0x9500 lee_disparo2_suelta
+L 0x9514 lee_disparo1
+L 0x951c lee_disparo1_tecla
+L 0x953a lee_disparo1_suelta
+L 0x9553 lee_disparo1_fin
+L 0x9554 elige_dibujo
+L 0x955e elige_dibujo_jeep
+L 0x956e elige_dibujo_jeep_2
+L 0x9574 elige_dibujo_heli
+L 0x958c elige_dibujo_heli_fin
+L 0x9598 pinta_vehiculo
+B 0x9598 Ademas de pintarlo deja en 0xDE27 el rectangulo con el que choca: 18 lineas x 8 columnas de medio caracter, mas pequeno que el dibujo
+L 0x95dd pinta_vehiculo_heli
+L 0x9603 pinta_vehiculo_vuelca
+L 0x9607 salta_objeto_3
+L 0x9615 pinta_objeto
+L 0x9651 pinta_objeto_guarda
+L 0x9663 clase_de_objeto
+B 0x9663 La clase decide lo que pasa al tocarlo: 1 el edificio donde acaba el puente, 2 plataforma de aterrizaje, 3 hueco del puente, 0 decorado
+L 0x9677 clase_plataforma_1
+L 0x9686 clase_plataforma_2
+L 0x9695 clase_hueco
+L 0x96a4 guarda_objeto
+L 0x9712 guarda_objeto_fin
+L 0x9713 objetos_todos
+B 0x9713 Los cuatro objetos del decorado que corren (0x75EC, ocho bytes: clase, Y, X, alto, ancho, activo, dibujo, velocidad)
+L 0x9723 objetos_uno
+L 0x9748 objetos_mira
+L 0x978b objetos_siguiente
+L 0x9797 toca_objeto
+L 0x97b6 toca_plataforma
+B 0x97b6 El aterrizaje vale si el helicoptero esta entre 0 y 10 columnas a la derecha de la plataforma y a menos de 15 lineas por encima
+L 0x981d toca_hueco
+L 0x9831 toca_nada
+L 0x9837 calcula_prima
+L 0x984b calcula_prima_fin
+L 0x9857 sale_soldado
+B 0x9857 Al llegar al final baja un soldado y corre hasta la base
+L 0x987a corre_soldado
+L 0x9895 corre_soldado_2
+L 0x989a corre_soldado_cae
+L 0x98b3 corre_soldado_pinta
+L 0x98d8 corre_soldado_fin
+L 0x98d9 choca_tiro_heli
+B 0x98d9 ===== LOS CHOQUES =====
+B 0x98d9 Cada una prepara un rectangulo y la lista de fichas contra la que se compara, y salta a 0x9A10
+L 0x9908 choca_enemigo_vehiculo
+L 0x9937 choca_tiro_con_vehiculo
+L 0x9941 choca_tiro_jeep
+L 0x9970 choca_nuevo_enemigo
+L 0x9999 choca_tiro_con_enemigos
+L 0x99c2 choca_enemigo_objetos
+L 0x99e4 choca_vehiculo_objetos
+L 0x9a03 choca_objetos
+L 0x9a10 choca
+L 0x9a26 choca_ficha
+L 0x9a5a enemigos_todos
+B 0x9a5a ===== LOS ENEMIGOS =====
+B 0x9a5a Dos a la vez como mucho (0x7592, diez bytes). Tipos: 1 helicoptero, 2 camion, 3 avion por detras y por debajo, 4 avion de frente, 5 avion por detras y por encima,
+B 0x9a5a 6 lanzador de la fase (0x757E)
+L 0x9a6d enemigos_uno
+L 0x9a94 enemigos_lee
+L 0x9b0c enemigos_tipo
+L 0x9b1c enemigo_helicoptero
+L 0x9b33 enemigo_camion
+L 0x9b43 enemigo_avion_sube
+L 0x9b67 enemigo_avion_baja
+L 0x9b8b enemigo_avion_frente
+L 0x9ba5 enemigo_lanzador
+L 0x9bb2 enemigo_muere
+C 0x9bf4 25 puntos por tipo, que en el marcador son 250
+L 0x9c08 enemigo_pinta
+L 0x9c4d enemigos_siguiente
+L 0x9c5f lanzador_quieto
+L 0x9c72 lanzador_quieto_fin
+L 0x9c73 saca_enemigo
+B 0x9c73 Cada 13 vueltas (11, 9 y 7 en las fases siguientes) sale un enemigo si hay hueco. A partir del sitio 63 del mapa, ninguno
+L 0x9c7e saca_enemigo_cuenta
+L 0x9c9c saca_enemigo_ya
+L 0x9cb2 saca_enemigo_busca
+L 0x9cc6 saca_enemigo_siguiente
+L 0x9ce2 saca_enemigo_guarda
+L 0x9d15 saca_enemigo_fin
+L 0x9d16 sortea_enemigo
+B 0x9d16 En la fase del jeep, camion con 131 de 256 y helicoptero con 125. En las otras: avion por detras 75, de frente 100 y lanzador 81
+L 0x9d28 sortea_jeep
+L 0x9d35 sortea_camion
+L 0x9d39 sortea_heli
+L 0x9d49 sortea_heli_2
+L 0x9d59 sortea_heli_3
+L 0x9d69 sortea_heli_4
+L 0x9d76 sortea_lanzador
+L 0x9d79 sortea_no_en_suelo
+L 0x9d92 sortea_fin
+L 0x9d93 mueve_camion
+B 0x9d93 El camion tambien salta los huecos, con la curva del jeep. En el menu salta al azar en la columna 40
+L 0x9db5 mueve_camion_menu
+L 0x9de8 mueve_camion_salta
+L 0x9e12 mueve_camion_anda
+L 0x9e27 mueve_camion_otro
+L 0x9e2c mueve_camion_fin
+L 0x9e33 mueve_helicoptero
+B 0x9e33 Se acerca, espera diez vueltas cerca del jeep y sube; con 55 de 256 suelta una bomba hacia atras
+L 0x9e53 mueve_helicoptero_cerca
+L 0x9ea5 mueve_helicoptero_helice
+L 0x9ebd mueve_helicoptero_fin
+L 0x9ec9 avanza_izquierda
+L 0x9eeb avanza_izquierda_fin
+L 0x9eec mueve_avion
+B 0x9eec El avion llega por detras; a cuatro columnas del helicoptero hace el tonel (siete dibujos), dispara y se va por donde vino
+L 0x9eff mueve_avion_cerca
+L 0x9f19 mueve_avion_tonel
+L 0x9f71 mueve_avion_ruido
+L 0x9f84 mueve_avion_vuelve
+L 0x9fa6 mueve_avion_fin
+L 0x9fa7 avanza_derecha
+L 0x9fc9 avanza_derecha_fin
+L 0x9fca mueve_avion_frente
+L 0x9fdd avion_frente_cerca
+L 0xa00b avion_frente_tonel
+L 0xa039 avion_frente_ruido
+L 0xa04c avion_frente_vuelve
+L 0xa059 avion_frente_fin
+L 0xa05a mueve_lanzador
+B 0xa05a Se mueve con el suelo. Con 51 de 256 dispara; en la fase 2 (el silo) antes se abre: dibujos 58, 60 y 62 y vuelta
+L 0xa083 lanzador_tira
+L 0xa090 lanzador_abre
+L 0xa0d3 lanzador_dibujo
+L 0xa0e2 lanzador_abierto
+L 0xa0ed lanzador_apunta
+L 0xa110 lanzador_dispara
+L 0xa12a nuevo_camion
+L 0xa139 mide_camion
+L 0xa144 mide_avion
+L 0xa154 nuevo_helicoptero
+L 0xa16b nuevo_avion
+L 0xa182 nuevo_avion_sube
+L 0xa198 nuevo_avion_frente
+L 0xa1ab nuevo_avion_baja
+L 0xa1c1 nuevo_lanzador
+L 0xa202 lee_lanzador
+L 0xa246 pinta_dibujo
+L 0xa25e pinta_dibujo_ya
+L 0xa288 dibuja_fondo
+B 0xa288 ===== EL FONDO =====
+B 0xa288 El fondo de cada fase es una lista de ordenes de cuatro bytes: pieza, columna, linea y dato. Con dato 252 o 254 siguen dos mas:
+B 0xa288 cuantas veces se repite, hacia la derecha o hacia abajo. El primer byte de la lista es su largo mas uno
+L 0xa2a5 dibuja_ordenes
+L 0xa2dc dibuja_orden
+L 0xa31c dibuja_orden_2
+L 0xa33f dibuja_orden_una
+L 0xa342 dibuja_siguiente
+L 0xa35d dibuja_otra
+L 0xa360 dibuja_repite
+L 0xa36b dibuja_repite_una
+L 0xa383 dibuja_repite_abajo
+L 0xa398 dibuja_repite_cuenta
+L 0xa3b9 dibuja_pieza
+L 0xa3c3 pieza_del_marco
+L 0xa3e8 pieza_de_fase
+B 0xa3e8 Las piezas de la 52 en adelante son las mismas dadas la vuelta (0xAEA8)
+L 0xa40b pieza_de_fase_2
+L 0xa43f pinta_pieza
+L 0xa468 pinta_pieza_ya
+L 0xa46c dibuja_marcador
+B 0xa46c El marco de la partida; 0xB834 se cambia de 0 a 120 para que la ventana baje hasta el marcador
+L 0xa48b colorea_marcador
+L 0xa498 colorea_marcador_1
+L 0xa4ca colorea_marcador_2
+L 0xa4f0 dibuja_menu
+L 0xa4fa dibuja_marco
+L 0xa51a borra_pantalla
+L 0xa526 sortea
+D 0xa525 0xa526 resto_a525 Un RETURN suelto
+L 0xa52d espera_tecla
+L 0xa533 borra_tiros
+L 0xa546 avanza_mapa
+B 0xa546 ===== EL AVANCE =====
+B 0xa546 Cada diez vueltas entra el siguiente objeto del mapa y en cada una se gastan once de gasolina. La gasolina solo se muestra: lo que
+B 0xa546 deja al helicoptero sin ella es pasar del sitio 68 del mapa
+L 0xa563 avanza_mapa_10
+L 0xa57e avanza_mapa_no
+L 0xa57f avanza_mapa_si
+L 0xa58f avanza_mapa_objeto
+L 0xa596 lee_mapa
+L 0xa5de suena
+B 0xa5de Un efecto: 0xDD36 + desplazamiento; el primer byte es la prioridad
+L 0xa5f0 suena_ya
+L 0xa60c nada
+L 0xa60d vuelca_ventana
+B 0xa60d Pasa el bufer a la pantalla (13 filas de 30 caracteres desde la fila 2, columna 1) y deshace lo pintado en el
+L 0xa626 borra_ventana
+L 0xa637 borra_ventana_2
+L 0xa646 borra_ventana_3
+L 0xa655 borra_ventana_ya
+D 0xa67e 0xa6c3 resto_a67e Codigo sin camino de llegada: escribe 0x51 en los dos extremos de 13 renglones de 32 columnas en 0xC896, el bufer de colores. Hoy el bufer tiene 30 columnas
+L 0xa6c3 lee_ventana
+B 0xa6c3 Lo contrario de 0xA60D: trae la ventana de la pantalla al bufer
+D 0xa6d9 0xa6dc salida_basic jp 0xD178: el final del programa compilado. No se llega nunca
+D 0xa6dc 0xa988 resto_a6dc 684 bytes detras del programa: son los de grppe, que estaban ahi (carga en 0x9024) cuando se grabo este fichero. Iguales a los de 0x57A4 de los datos
+C 0x82e5 GOSUB arranca   ()
+C 0x82ee POKE 0xD1B5 (anchoBufer), 30
+C 0x82f6 DOKE &bufPatrones, &buferPatrones
+C 0x8300 DOKE &bufColores, &buferColores
+C 0x830a DOKE &fuente, &letras
+C 0x8313 POKE 0xD2FE (op_copia_color), 201
+C 0x831a POKE 0xDE3A (opcion_mandos), 64
+C 0x8321 POKE 0xDE3F (intentos), 5
+C 0x8328 POKE 0x761E (curvaPicado), 2
+C 0x832c POKE 0x761F, 254
+C 0x8330 POKE 0x7620 (curvaSalto), 6
+C 0x8334 POKE 0x7621, 5
+C 0x8338 POKE 0x7622, 4
+C 0x833c POKE 0x7623, 4
+C 0x8340 POKE 0x7624, 2
+C 0x8344 POKE 0x7625, 2
+C 0x8348 POKE 0x7626, 1
+C 0x834c POKE 0x7627, 0
+C 0x8350 POKE 0x7628, 255
+C 0x8354 POKE 0x7629, 254
+C 0x8358 POKE 0x762A, 254
+C 0x835c POKE 0x762B, 252
+C 0x8360 POKE 0x762C, 252
+C 0x8364 POKE 0x762D, 251
+C 0x8368 POKE 0x762E, 250
+C 0x836f POKE 0x779F, 0
+C 0x8373 POKE 0x77A0, 40
+C 0x8377 POKE 0x77A1, 10
+C 0x837b POKE 0x77A2, 20
+C 0x837f POKE 0x77A3, 48
+C 0x8386 POKE 0x7911, 25
+C 0x838a POKE 0x7912, 48
+C 0x838e POKE 0x7913, 20
+C 0x8392 POKE 0x7914, 42
+C 0x8396 POKE 0x7915, 68
+C 0x839d POKE 0x7A83, 52
+C 0x83a1 POKE 0x7A84, 48
+C 0x83a5 POKE 0x7A85, 20
+C 0x83a9 POKE 0x7A86, 35
+C 0x83ad POKE 0x7A87, 54
+C 0x83b4 POKE 0x7BF5, 67
+C 0x83b8 POKE 0x7BF6, 48
+C 0x83bc POKE 0x7BF7, 20
+C 0x83c0 POKE 0x7BF8, 35
+C 0x83c4 POKE 0x7BF9, 54
+C 0x83cf POKE 0x760C, 255
+C 0x83d6 POKE 0xD53D (op_relleno), 0
+C 0x83dd FILL desde &fuegos, 30 bytes
+C 0x83e6 POKE 0x75BF, 48
+C 0x83ea POKE 0x75C0, 50
+C 0x83ee POKE 0x75C1, 52
+C 0x83f2 POKE 0x75C2, 50
+C 0x83f6 POKE 0x75C3, 48
+C 0x83fd POKE 0x757E (lanzadores), 0
+C 0x8401 POKE 0x757F, 0
+C 0x8405 POKE 0x7580, 0
+C 0x8409 POKE 0x7581, 0
+C 0x840d POKE 0x7582, 0
+C 0x8411 POKE 0x7583, 58
+C 0x8415 POKE 0x7584, 3
+C 0x8419 POKE 0x7585, 248
+C 0x841d POKE 0x7586, 4
+C 0x8421 POKE 0x7587, 0
+C 0x8425 POKE 0x7588, 92
+C 0x8429 POKE 0x7589, 3
+C 0x842d POKE 0x758A, 252
+C 0x8431 POKE 0x758B, 5
+C 0x8435 POKE 0x758C, 0
+C 0x8439 POKE 0x758D, 102
+C 0x843d POKE 0x758E, 253
+C 0x8441 POKE 0x758F, 2
+C 0x8445 POKE 0x7590, 0
+C 0x8449 POKE 0x7591, 0
+C 0x844a GOTO al_menu
+C 0x8454 IF estado <> 2 GOTO bucle_mueve
+C 0x8457 GOSUB fase_completada
+C 0x845e IF fin_partida <> 0 GOTO bucle_mueve
+C 0x8461 GOSUB monta_fase
+C 0x8464 GOSUB objetos_todos
+C 0x8467 GOSUB lleva_vehiculo
+C 0x846a GOSUB saca_enemigo
+C 0x846d GOSUB enemigos_todos
+C 0x8470 GOSUB lee_disparos
+C 0x8473 GOSUB tiros_todos
+C 0x8476 GOSUB fuegos_todos
+C 0x847d IF objeto_activo = 0 GOTO mira_reiniciar
+C 0x8480 GOSUB pinta_objeto
+C 0x848b IF INKEY(tecla_reiniciar) <> 0 GOTO mira_pausa
+C 0x848e GOTO al_menu
+C 0x8499 IF INKEY(tecla_pausa) <> 0 GOTO mira_musica
+C 0x849e PAUSE 0
+C 0x84a7 IF INKEY(34) <> 0 GOTO mira_destello
+C 0x84aa GOSUB cambia_musica
+C 0x84b1 IF destello = 0 GOTO mira_fin
+C 0x84b4 GOSUB destella
+C 0x84bb IF fin_partida = 0 GOTO mira_suelo
+C 0x84be GOTO al_menu
+C 0x84c8 IF vehY <= 74 GOTO mira_soldado
+C 0x84d2 IF vehY > 128 GOTO mira_soldado
+C 0x84d9 IF explota <> 0 GOTO mira_soldado
+C 0x84de explota = 1
+C 0x84e8 IF estado <> 1 GOTO cierra_vuelta
+C 0x84eb GOSUB sale_soldado
+C 0x84ee GOSUB pinta_gasolina
+C 0x84f1 GOSUB vuelca_ventana
+C 0x84fd IF (estado OR en_tierra) <> 0 GOTO otra_vuelta
+C 0x8500 GOSUB avanza_mapa
+C 0x8503 GOSUB anima_fondo
+C 0x8506 GOTO bucle
+C 0x850d IF fase <> 0 GOTO anima_fondo_heli
+C 0x8510 GOSUB corre_puente   (a=fase)
+C 0x8513 RETURN
+C 0x8514 GOSUB corre_suelo   ()
+C 0x8517 RETURN
+C 0x851a BORDER 1
+C 0x8523 FILL desde &estado, 250 bytes
+C 0x852c FILL desde &parY, 104 bytes
+C 0x852f GOSUB v_borra_listas
+C 0x8535 clave = 0x915F
+C 0x853e POKE 0xDE26 (cajaVehiculo), 0
+C 0x8541 menu = 1
+C 0x8546 vidas = 53
+C 0x854c dibujoVeh = 38
+C 0x8553 vehY = opcion_mandos
+C 0x8558 vehX = 4
+C 0x855e sin_leer_1200 = 1200
+C 0x8561 GOSUB borra_pantalla
+C 0x8564 GOSUB dibuja_menu
+C 0x856a parY = &cancion
+C 0x856d GOSUB v_toca_cancion
+C 0x8578 IF opcion_mandos <> 80 GOTO textos_menu
+C 0x857d sin_leer_mando = 1
+C 0x8586 POKE 0xD1B4 (aPantalla), 0
+C 0x858d POKE 0xD1BC (color), 241
+C 0x8594 LOCATE columna 4, fila 10
+C 0x8598 PRINT "1-TECLADO"
+C 0x85ab LOCATE columna 4, fila 12
+C 0x85af PRINT "2-JOYSTICK"
+C 0x85c3 LOCATE columna 20, fila 10
+C 0x85c7 PRINT "3-JUGAR"
+C 0x85d8 LOCATE columna 20, fila 12
+C 0x85dc PRINT "M-MUSICA"
+C 0x85e8 GOSUB lee_ventana
+C 0x85f1 POKE 0xD1BC (color), 161
+C 0x85f2 GOSUB borra_enemigos
+C 0x85fb LOCATE columna 4, fila 17
+C 0x85ff PRINT "PROGRAMA POR VICTOR RUIZ"
+C 0x8621 LOCATE columna 2, fila 19
+C 0x8625 PRINT "COPYRIGHT DINAMIC SOFT. 1987"
+C 0x864b POKE 0xAB5A (op_guarda_color), 253
+C 0x864c GOSUB banda_titulo
+C 0x864f GOSUB lee_ventana
+C 0x8652 GOSUB pinta_vehiculo
+C 0x865b IF INKEY(1) <> 0 GOTO menu_joystick
+C 0x865e GOSUB define_teclas
+C 0x8663 vehY = 64
+C 0x866c IF INKEY(2) <> 0 GOTO menu_jugar
+C 0x8675 POKE 0xDE13 (tecla_derecha), 79
+C 0x8679 POKE 0xDE14 (tecla_izquierda), 76
+C 0x867d POKE 0xDE15 (tecla_arriba), 77
+C 0x8681 POKE 0xDE16 (tecla_fuego1), 64
+C 0x8685 POKE 0xDE17 (tecla_abajo), 78
+C 0x8689 POKE 0xDE18 (tecla_fuego2), 72
+C 0x868d POKE 0xDE19 (tecla_reiniciar), 9
+C 0x8691 POKE 0xDE1A (tecla_pausa), 0
+C 0x8694 vehY = 80
+C 0x8699 sin_leer_mando = 1
+C 0x86a2 IF INKEY(3) <> 0 GOTO menu_musica
+C 0x86ac POKE 0xDE3A (opcion_mandos), vehY
+C 0x86ad GOTO empieza_partida
+C 0x86b6 IF INKEY(34) <> 0 GOTO menu_enemigos
+C 0x86b9 GOSUB cambia_musica
+C 0x86bf copiaY = vehY
+C 0x86c4 vehY = 35
+C 0x86c9 vehX = 30
+C 0x86ce fase = 3
+C 0x86d1 GOSUB saca_enemigo
+C 0x86d4 GOSUB enemigos_todos
+C 0x86d7 GOSUB tiros_todos
+C 0x86da GOSUB fuegos_todos
+C 0x86e0 vehY = copiaY
+C 0x86e5 vehX = 4
+C 0x86e8 GOSUB vuelca_ventana
+C 0x86eb GOTO bucle_menu
+C 0x86f4 LOCATE columna 10, fila 14
+C 0x86f8 PRINT "              "
+C 0x870a RETURN
+C 0x870f IF musica <> 0 GOTO apaga_musica
+C 0x8712 GOSUB v_solo_efectos
+C 0x8717 musica = 1
+C 0x871a GOTO suelta_m
+C 0x8720 parY = &cancion
+C 0x8723 GOSUB v_toca_cancion
+C 0x8728 musica = 0
+C 0x8731 IF INKEY(34) <> 0 GOTO suelta_m_fin
+C 0x8734 GOTO suelta_m
+C 0x8737 RETURN
+C 0x873a sin_leer_mando = 0
+C 0x873d GOSUB vuelca_ventana
+C 0x8743 i = 0
+C 0x874c IF INKEY(64) <> 0 GOTO define_empieza
+C 0x874f GOTO define_teclas
+C 0x8758 POKE 0xD1BC (color), 161
+C 0x8759 GOSUB borra_renglon
+C 0x875e i = 0
+C 0x8763 fin_i = 7
+C 0x876c LOCATE columna 12, fila 14
+C 0x8770 PRINT " "
+C 0x8777 letra = 0
+C 0x877c finLetra = 8
+C 0x8792 parY = PEEK((i) * 9 + 0xD100 + letra)
+C 0x8798 PRINT CHR$(parY)
+C 0x879c letra = letra + 1
+C 0x87a1 IF finLetra >= letra GOTO define_letra
+C 0x87a6 PAUSE 0
+C 0x87b6 POKE &tecla_derecha + i, tecla_pulsada
+C 0x87ba sonido = 172
+C 0x87bd GOSUB suena
+C 0x87c3 i = i + 1
+C 0x87c8 IF fin_i >= i GOTO define_tecla
+C 0x87cb RETURN
+C 0x87d2 POKE 0xAB5A (op_guarda_color), 201
+C 0x87d6 vidaExtra = 2500
+C 0x87df POKE 0xDE26 (cajaVehiculo), 1
+C 0x87e2 menu = 0
+C 0x87e5 GOSUB borra_pantalla
+C 0x87eb dibujoVeh = 12
+C 0x87f0 vehY = 48
+C 0x87f5 vehX = 10
+C 0x87f8 GOSUB dibuja_marcador
+C 0x87fb GOSUB pinta_vidas
+C 0x87fe GOSUB pinta_puntos
+C 0x8803 fase = 0
+C 0x8806 GOSUB monta_fase
+C 0x8809 GOTO bucle
+C 0x880c GOSUB v_deshace
+C 0x8812 gasolina = 7590
+C 0x8817 sin_gasolina = 0
+C 0x881c descentre = 0
+C 0x8821 salto = 0
+C 0x8826 pasoMapa = 0
+C 0x882b en_hueco = 0
+C 0x8830 objeto_activo = 0
+C 0x8835 sitioMapa = 0
+C 0x883a estado = 0
+C 0x884b pMapa = (370) * fase + &mapas
+C 0x8851 fondoFase = 0
+C 0x885e fondoFase = PEEK(pMapa + 365)
+C 0x8869 xMaxima = PEEK(pMapa + 366)
+C 0x8874 xMinima = PEEK(pMapa + 367)
+C 0x887f vehX = PEEK(pMapa + 368)
+C 0x888a vehY = PEEK(pMapa + 369)
+C 0x888d GOSUB dibuja_fondo
+C 0x8896 FILL desde &objetos, 32 bytes
+C 0x88a3 POKE 0x760C, 255
+C 0x88a7 i = 0
+C 0x88ae fin_i = 4
+C 0x88b1 GOSUB lee_mapa
+C 0x88b6 claseObjeto = 0
+C 0x88b9 GOSUB clase_hueco
+C 0x88c0 i = i + 1
+C 0x88ca IF i + 1 < fin_i GOTO primeros_objetos
+C 0x88cf dibujoVeh = 12
+C 0x88d4 en_tierra = 0
+C 0x88db IF fase = 0 GOTO monta_fase_fin
+C 0x88e0 giroHeli = 0
+C 0x88e5 helice = 0
+C 0x88ea en_tierra = 1
+C 0x88ed GOSUB borra_enemigos
+C 0x88f0 GOSUB pinta_vehiculo_marcador
+C 0x88f3 GOSUB nada
+C 0x88f6 GOSUB objetos_todos
+C 0x88f9 RETURN
+C 0x8900 POKE 0xD1B4 (aPantalla), 0
+C 0x8907 POKE 0xD1BC (color), 33
+C 0x890b dibujo = 12
+C 0x8912 IF fase = 0 GOTO pinta_vehiculo_marcador_2
+C 0x8918 dibujo = 6
+C 0x8921 POKE 0xD2FE (op_copia_color), 33
+C 0x8925 alto = 24
+C 0x892b ancho = 10
+C 0x8934 POKE 0xD098 (parY), 136
+C 0x8938 POKE 0xD099 (parX), 5
+C 0x8948 parPuntero = DEEK(dibujo + &dibujos) + 0x4150
+C 0x894b GOSUB v_compone_pieza
+C 0x894e GOSUB pinta_pieza_lib   ()
+C 0x8957 POKE 0xD2FE (op_copia_color), 201
+C 0x8958 RETURN
+C 0x895f POKE 0xD53D (op_relleno), 0
+C 0x8966 FILL desde &enemigos, 20 bytes
+C 0x8973 POKE 0x75A6, 255
+C 0x897a FILL desde &tiros, 48 bytes
+C 0x8983 FILL desde &fuegos, 30 bytes
+C 0x8986 RETURN
+C 0x898d vidas = vidas - 1
+C 0x8990 GOSUB borra_enemigos
+C 0x8999 POKE 0xD1BC (color), 241
+C 0x89a0 LOCATE columna 2, fila 18
+C 0x89a7 PRINT CHR$(vidas)
+C 0x89af IF vidas <= 48 GOTO sin_vidas
+C 0x89b2 RETURN
+C 0x89b3 GOSUB mision_fracasada
+C 0x89bc POKE 0xD1BC (color), 241
+C 0x89c3 POKE 0xD1B5 (anchoBufer), 32
+C 0x89ca LOCATE columna 3, fila 9
+C 0x89ce PRINT "HAS PERDIDO TUS EFECTIVOS."
+C 0x89f2 POKE 0xD1B5 (anchoBufer), 30
+C 0x89f5 PAUSE 0
+C 0x89f8 RETURN
+C 0x8a00 IF dibujo <> 78 GOTO color_del_objeto_56
+C 0x8a09 POKE 0xD1BC (color), 129
+C 0x8a0a GOTO activa_color
+C 0x8a14 IF dibujo <> 56 GOTO color_del_objeto_82
+C 0x8a1d POKE 0xD1BC (color), 177
+C 0x8a1e GOTO activa_color
+C 0x8a28 IF dibujo <> 82 GOTO color_del_objeto_64
+C 0x8a31 POKE 0xD1BC (color), 129
+C 0x8a32 GOTO activa_color
+C 0x8a3c IF dibujo <> 64 GOTO color_del_objeto_66
+C 0x8a45 POKE 0xD1BC (color), 113
+C 0x8a46 GOTO activa_color
+C 0x8a50 IF dibujo <> 66 GOTO color_del_objeto_ninguno
+C 0x8a59 POKE 0xD1BC (color), 241
+C 0x8a5a GOTO activa_color
+C 0x8a5d RETURN
+C 0x8a64 POKE 0xAB5A (op_guarda_color), 253
+C 0x8a65 RETURN
+C 0x8a72 IF INKEY(tecla_fuego2) <> 0 GOTO fuego2_suelto
+C 0x8a78 parY = 0
+C 0x8a7b RETURN
+C 0x8a7f parY = 1
+C 0x8a82 RETURN
+C 0x8a89 POKE 0xD1BC (color), 241
+C 0x8a90 POKE 0xD802 (op_signo), 24
+C 0x8a97 POKE 0xD1B1 (modoNumero), 1
+C 0x8a9e LOCATE columna 14, fila 19
+C 0x8aa5 PRINT puntos
+C 0x8aa8 PRINT "0"
+C 0x8ab7 IF puntos < vidaExtra GOTO pinta_puntos_fin
+C 0x8ac1 vidaExtra = vidaExtra + 2500
+C 0x8acb IF vidas > 53 GOTO pinta_puntos_fin
+C 0x8ad0 destello = 1
+C 0x8ad5 coloresHUD = 4
+C 0x8ada prioridadSonido = 1
+C 0x8ae4 parPuntero = 0xDD9A
+C 0x8ae7 GOSUB suena_ya
+C 0x8af0 vidas = vidas + 1
+C 0x8af3 GOSUB pinta_vidas
+C 0x8af6 RETURN
+C 0x8af9 fin_partida = 1
+C 0x8afc GOSUB limpia_ventana
+C 0x8b05 LOCATE columna 5, fila 7
+C 0x8b09 PRINT "LA MISION HA FRACASADO"
+C 0x8b23 RETURN
+C 0x8b24 GOSUB limpia_ventana
+C 0x8b2d LOCATE columna 4, fila 8
+C 0x8b31 PRINT "HELICOPTERO SIN GASOLINA."
+C 0x8b4e GOTO espera_tecla
+C 0x8b57 POKE 0xD1B1 (modoNumero), 0
+C 0x8b58 GOSUB limpia_ventana
+C 0x8b61 fase = fase + 1
+C 0x8b6a LOCATE columna 8, fila 8
+C 0x8b6e PRINT "COMPLETADA FASE "
+C 0x8b85 PRINT fase
+C 0x8b88 GOSUB prima_aterrizaje
+C 0x8b8b GOSUB mira_clave
+C 0x8b8e GOTO espera_tecla
+C 0x8b98 IF fase <> 4 GOTO mira_clave_fin
+C 0x8b9d PAUSE 25
+C 0x8ba6 POKE 0xD1BC (color), 241
+C 0x8bad LOCATE columna 5, fila 10
+C 0x8bb1 PRINT "CODIGO DE ACCESO: "
+C 0x8bca PRINT clave
+C 0x8bcf fin_partida = 1
+C 0x8bd2 RETURN
+C 0x8bd7 IF descentre = 0 GOTO prima_vida
+C 0x8be0 descentre = descentre - 1
+C 0x8be9 POKE 0xD1B1 (modoNumero), 1
+C 0x8bf3 prima = (descentre) * 100
+C 0x8bfc POKE 0xD1BC (color), 241
+C 0x8c03 LOCATE columna 5, fila 13
+C 0x8c07 PRINT "BONUS ATERRIZAJE "
+C 0x8c1f PRINT prima
+C 0x8c29 puntos = puntos + 100
+C 0x8c2f sonido = 168
+C 0x8c32 GOSUB suena
+C 0x8c35 GOSUB pinta_puntos
+C 0x8c3e PAUSE descentre + 1
+C 0x8c45 IF destello = 0 GOTO prima_fin
+C 0x8c48 GOSUB destella
+C 0x8c4f IF descentre <> 0 GOTO prima_sigue
+C 0x8c58 LOCATE columna 5, fila 13
+C 0x8c5c PRINT "                       "
+C 0x8c77 RETURN
+C 0x8c78 GOTO prima_aterrizaje
+C 0x8c7b GOSUB borra_ventana
+C 0x8c7e GOSUB nada
+C 0x8c81 GOSUB vuelca_ventana
+C 0x8c8a POKE 0xD1BC (color), 161
+C 0x8c8b RETURN
+C 0x8c8c GOSUB colorea_marcador
+C 0x8c96 IF coloresHUD <> 4 GOTO destella_rojo
+C 0x8c9b coloresHUD = 6
+C 0x8c9e GOTO destella_otro
+C 0x8ca3 coloresHUD = 4
+C 0x8cac POKE 0xD1BC (color), 161
+C 0x8cad GOSUB pinta_puntos_color
+C 0x8cb0 GOSUB pinta_vidas_color
+C 0x8cb3 GOTO destella_cuenta
+C 0x8cb9 dibujo = 0
+C 0x8cbf dibujo = coloresHUD
+C 0x8cc8 POKE 0xD1BC (color), 129
+C 0x8cc9 GOSUB pinta_puntos_color
+C 0x8ccc GOSUB pinta_vidas_color
+C 0x8cd5 destello = destello + 1
+C 0x8cdf IF destello <= 12 GOTO destella_fin
+C 0x8ce2 GOSUB pinta_puntos
+C 0x8ce5 GOSUB pinta_vidas
+C 0x8cea destello = 0
+C 0x8ced RETURN
+C 0x8cf1 i = 0
+C 0x8cf8 fin_i = 65
+C 0x8d06 POKE 0xD098 (parY), 200 + i
+C 0x8d0a POKE 0xD099 (parX), 6
+C 0x8d0e parPuntero = &bandaTitulo
+C 0x8d17 POKE 0xD1BC (color), 113
+C 0x8d18 GOSUB v_pinta_dibujo
+C 0x8d1b GOSUB vuelca_ventana
+C 0x8d25 i = i + 3
+C 0x8d2c i = i + 1
+C 0x8d36 IF i + 1 < fin_i GOTO banda_titulo_paso
+C 0x8d39 RETURN
+C 0x8d40 POKE 0xD1BC (color), 241
+C 0x8d47 POKE 0xD1B1 (modoNumero), 1
+C 0x8d4e LOCATE columna 25, fila 19
+C 0x8d55 PRINT gasolina
+C 0x8d58 RETURN
+C 0x8d60 IF explota <> 1 GOTO explota_vehiculo_sigue
+C 0x8d66 fuegoX = vehX
+C 0x8d6c fuegoY = vehY
+C 0x8d6f GOSUB fuego_nuevo
+C 0x8d78 explota = explota + 1
+C 0x8d82 IF explota > 3 GOTO explota_vehiculo_mira
+C 0x8d85 GOSUB pinta_vehiculo
+C 0x8d8f IF explota > 6 GOTO explota_vehiculo_fin
+C 0x8d92 RETURN
+C 0x8d97 IF sin_gasolina = 0 GOTO repite_fase
+C 0x8d9a GOSUB sin_gasolina_texto
+C 0x8d9d GOSUB quita_vida
+C 0x8da2 explota = 0
+C 0x8da5 GOTO monta_fase
+C 0x8da8 GOSUB choca_tiro
+C 0x8daf IF trayectoria <> 0 GOTO tiro_abajo_atras
+C 0x8db8 tiroX = tiroX + 3
+C 0x8dc1 tiroY = tiroY - 4
+C 0x8dc6 dibujoTiro = 42
+C 0x8dd0 IF trayectoria <> 1 GOTO tiro_cae
+C 0x8dd9 tiroX = tiroX - 3
+C 0x8de2 tiroY = tiroY + 4
+C 0x8de7 dibujoTiro = 36
+C 0x8df1 IF trayectoria <> 2 GOTO tiro_recto
+C 0x8dfa tiroX = tiroX + 1
+C 0x8e03 tiroY = tiroY + 4
+C 0x8e08 dibujoTiro = 44
+C 0x8e0f IF fase <> 0 GOTO tiro_recto
+C 0x8e14 dibujoTiro = 46
+C 0x8e1d tiroX = tiroX + 1
+C 0x8e27 IF trayectoria <> 3 GOTO tiro_atras
+C 0x8e30 tiroX = tiroX + 3
+C 0x8e35 dibujoTiro = 46
+C 0x8e3f IF trayectoria <> 4 GOTO tiro_empinado
+C 0x8e48 tiroX = tiroX - 3
+C 0x8e4d dibujoTiro = 44
+C 0x8e57 IF trayectoria <> 5 GOTO tiro_enemigo
+C 0x8e60 tiroX = tiroX + 2
+C 0x8e69 tiroY = tiroY - 6
+C 0x8e73 IF n <= 3 GOTO tiro_pinta
+C 0x8e78 dibujoTiro = 38
+C 0x8e7e dibujo = 0
+C 0x8e84 dibujo = dibujoTiro
+C 0x8e8a pintaY = tiroY
+C 0x8e90 pintaX = tiroX
+C 0x8e93 GOTO pinta_dibujo
+C 0x8e99 i = &tiros
+C 0x8ea4 fin_i = 0x7C0D
+C 0x8eac IF PEEK(i) <> 0 GOTO dispara_siguiente
+C 0x8eb2 parY = i
+C 0x8eb5 GOSUB tiro_nuevo
+C 0x8ebb sonido = 0
+C 0x8ebe GOSUB suena
+C 0x8ec1 RETURN
+C 0x8ec9 i = i + 5
+C 0x8ed0 i = i + 1
+C 0x8eda IF i + 1 < fin_i GOTO dispara_busca
+C 0x8edd RETURN
+C 0x8ee0 misil = 0
+C 0x8ee7 IF fase = 0 GOTO tiro_nuevo_jeep
+C 0x8eea GOTO tiro_nuevo_heli
+C 0x8eef trayectoria = 0
+C 0x8ef6 IF con_fuego1 = 0 GOTO tiro_nuevo_jeep_fin
+C 0x8efb misil = 1
+C 0x8efe GOTO tiro_nuevo_guarda
+C 0x8f03 trayectoria = 2
+C 0x8f0a IF con_fuego1 <> 0 GOTO tiro_nuevo_guarda
+C 0x8f0f trayectoria = 4
+C 0x8f19 IF giroHeli <> 6 GOTO tiro_nuevo_guarda
+C 0x8f1e trayectoria = 1
+C 0x8f25 IF fase <> 0 GOTO tiro_nuevo_guarda_heli
+C 0x8f2e POKE parY, 1
+C 0x8f36 POKE parY + 1, vehX - 3
+C 0x8f3e POKE parY + 1 + 1, vehY + 4
+C 0x8f43 POKE parY + 1 + 1 + 1, misil
+C 0x8f48 POKE parY + 1 + 1 + 1 + 1, trayectoria
+C 0x8f4d POKE parY + 1 + 1 + 1 + 1 + 1, sin_poner
+C 0x8f4e RETURN
+C 0x8f55 POKE parY, 1
+C 0x8f5d POKE parY + 1, vehX + 3
+C 0x8f65 POKE parY + 1 + 1, vehY + 20
+C 0x8f69 POKE parY + 1 + 1 + 1, 0
+C 0x8f6e POKE parY + 1 + 1 + 1 + 1, trayectoria
+C 0x8f6f RETURN
+C 0x8f72 n = 0
+C 0x8f77 fin_n = 7
+C 0x8f87 pTiro = (n) * 6 + &tiros
+C 0x8f8e tiroPaso = PEEK(pTiro)
+C 0x8f95 IF tiroPaso <> 0 GOTO tiros_paso
+C 0x8f98 GOTO tiros_siguiente
+C 0x8fa1 tiroPaso = tiroPaso + 1
+C 0x8fac tiroX = PEEK(pTiro + 1)
+C 0x8fb7 tiroY = PEEK(pTiro + 2)
+C 0x8fc2 misil = PEEK(pTiro + 3)
+C 0x8fcd trayectoria = PEEK(pTiro + 4)
+C 0x8fd8 dibujoTiro = PEEK(pTiro + 5)
+C 0x8fdf IF misil = 0 GOTO misil_gira
+C 0x8fe9 IF tiroPaso <> 4 GOTO misil_gira
+C 0x8fee trayectoria = 2
+C 0x8ff5 IF misil = 0 GOTO tiros_mueve
+C 0x8fff IF tiroPaso <> 9 GOTO tiros_mueve
+C 0x9004 trayectoria = 3
+C 0x9007 GOSUB mueve_tiro
+C 0x9011 POKE pTiro, tiroPaso
+C 0x9016 POKE pTiro + 1, tiroX
+C 0x901b POKE pTiro + 1 + 1, tiroY
+C 0x9020 POKE pTiro + 1 + 1 + 1, misil
+C 0x9025 POKE pTiro + 1 + 1 + 1 + 1, trayectoria
+C 0x9029 n = n + 1
+C 0x902e IF fin_n >= n GOTO tiros_uno
+C 0x9031 RETURN
+C 0x9039 IF tiroX <= 60 GOTO choca_tiro_enemigo
+C 0x903e tiroPaso = 0
+C 0x9041 GOSUB choca_tiro_con_enemigos
+C 0x9048 IF choque = 0 GOTO choca_tiro_suelo
+C 0x904b GOSUB perdona_recien_salido
+C 0x9055 IF choque > 200 GOTO choca_tiro_suelo
+C 0x905e POKE halladoFicha, 200
+C 0x9061 tiroPaso = 0
+C 0x9067 fuegoX = choqueX
+C 0x906d fuegoY = choqueY
+C 0x9070 GOSUB fuego_lanzador
+C 0x9073 GOSUB fuego_nuevo
+C 0x9078 fuegoDX = 0
+C 0x9082 IF tiroY <= 90 GOTO choca_tiro_vehiculo
+C 0x9089 IF tiroPaso = 0 GOTO choca_tiro_vehiculo
+C 0x9092 fuegoX = tiroX - 3
+C 0x909b fuegoY = tiroY - 8
+C 0x909e GOSUB fuego_nuevo
+C 0x90a3 tiroPaso = 0
+C 0x90aa IF explota <> 0 GOTO choca_tiro_fin
+C 0x90b4 IF n <= 3 GOTO choca_tiro_fin
+C 0x90b7 GOSUB choca_tiro_con_vehiculo
+C 0x90be IF choque = 0 GOTO choca_tiro_fin
+C 0x90c3 explota = 1
+C 0x90c8 tiroPaso = 0
+C 0x90cb RETURN
+C 0x90d3 IF choque <> 195 GOTO perdona_recien_salido_fin
+C 0x90dd IF n <= 3 GOTO perdona_recien_salido_fin
+C 0x90e2 choque = 255
+C 0x90e5 RETURN
+C 0x90ea n = 0
+C 0x90f0 n = 0
+C 0x90f7 fin_n = 6
+C 0x9107 pFuego = (n) * 4 + &fuegos
+C 0x910d fuegoPaso = 0
+C 0x9114 fuegoPaso = PEEK(pFuego)
+C 0x911b IF fuegoPaso <> 0 GOTO fuegos_pinta
+C 0x911e GOTO fuegos_siguiente
+C 0x9129 fuegoX = PEEK(pFuego + 1)
+C 0x9134 fuegoY = PEEK(pFuego + 2)
+C 0x913f fuegoDX = PEEK(pFuego + 3)
+C 0x9145 dibujo = 0
+C 0x9153 dibujo = PEEK(&animFuego + fuegoPaso)
+C 0x9159 pintaY = fuegoY
+C 0x915f pintaX = fuegoX
+C 0x9168 POKE 0xAB5A (op_guarda_color), 253
+C 0x916f POKE 0xD1BC (color), 129
+C 0x9170 GOSUB fuego_sin_color
+C 0x9173 GOSUB pinta_dibujo
+C 0x917c POKE 0xAB5A (op_guarda_color), 201
+C 0x9184 IF fuegoPaso <> 2 GOTO fuegos_paso
+C 0x918a sonido = 138
+C 0x918d GOSUB suena
+C 0x9198 fuegoX = fuegoX + fuegoDX
+C 0x91a1 fuegoPaso = fuegoPaso + 1
+C 0x91ab IF fuegoPaso <= 5 GOTO fuegos_guarda
+C 0x91b0 fuegoPaso = 0
+C 0x91ba POKE pFuego, fuegoPaso
+C 0x91bf POKE pFuego + 1, fuegoX
+C 0x91c4 n = n + 1
+C 0x91ce IF n + 1 < fin_n GOTO fuegos_uno
+C 0x91d3 fuegoDX = 0
+C 0x91d6 RETURN
+C 0x91de IF fuegoY <= 60 GOTO fuego_sin_color_fin
+C 0x91e8 IF fuegoY > 128 GOTO fuego_sin_color_fin
+C 0x91f1 POKE 0xAB5A (op_guarda_color), 201
+C 0x91f2 RETURN
+C 0x91f6 i = &fuegos
+C 0x9201 fin_i = 0x75D9
+C 0x9209 IF PEEK(i) <> 0 GOTO fuego_nuevo_siguiente
+C 0x920f parY = i
+C 0x9212 GOSUB fuego_guarda
+C 0x9217 sonido = 138
+C 0x921a GOTO suena
+C 0x9224 i = i + 3
+C 0x922b i = i + 1
+C 0x9235 IF i + 1 < fin_i GOTO fuego_nuevo_busca
+C 0x9238 RETURN
+C 0x923f POKE parY, 1
+C 0x9244 POKE parY + 1, fuegoX
+C 0x9249 POKE parY + 1 + 1, fuegoY
+C 0x924e POKE parY + 1 + 1 + 1, fuegoDX
+C 0x924f RETURN
+C 0x9257 IF enemigo <> 6 GOTO fuego_arrastra_fin
+C 0x925c fuegoDX = 2
+C 0x925f RETURN
+C 0x926c IF PEEK(halladoFicha + 7) <> 6 GOTO fuego_lanzador_fin
+C 0x9277 fuegoX = choqueX + canonX
+C 0x9282 fuegoY = choqueY + canonY
+C 0x9287 fuegoDX = 2
+C 0x928a RETURN
+C 0x9292 i = &tirosEnemigos
+C 0x929d fin_i = 0x7C25
+C 0x92a5 IF PEEK(i) <> 0 GOTO dispara_enemigo_siguiente
+C 0x92ab parY = i
+C 0x92ae GOTO dispara_enemigo_guarda
+C 0x92b8 i = i + 5
+C 0x92bf i = i + 1
+C 0x92c9 IF i + 1 < fin_i GOTO dispara_enemigo_busca
+C 0x92cc RETURN
+C 0x92d3 POKE parY, 1
+C 0x92d8 POKE parY + 1, tiroX
+C 0x92dd POKE parY + 1 + 1, tiroY
+C 0x92e1 POKE parY + 1 + 1 + 1, 0
+C 0x92e6 POKE parY + 1 + 1 + 1 + 1, trayectoria
+C 0x92e7 RETURN
+C 0x92e8 GOSUB lee_direccion
+C 0x92ef IF explota = 0 GOTO vehiculo_cae
+C 0x92f2 GOTO explota_vehiculo
+C 0x92f9 IF sin_gasolina = 0 GOTO vehiculo_quieto
+C 0x9302 vehY = vehY + 4
+C 0x9305 GOTO vehiculo_pinta
+C 0x930f IF estado <> 3 GOTO vehiculo_salta
+C 0x9312 GOSUB vehiculo_pinta
+C 0x9315 GOTO corre_soldado
+C 0x931c IF salto = 0 GOTO vehiculo_posado
+C 0x931f GOSUB salto_paso
+C 0x9329 IF estado <= 3 GOTO vehiculo_en_hueco
+C 0x932c GOSUB espera_posado
+C 0x932f GOTO vehiculo_pinta
+C 0x9339 IF en_hueco <= 4 GOTO jeep_salto
+C 0x933c GOTO cae_al_hueco
+C 0x9346 IF direccion <> 3 GOTO heli_sube
+C 0x934d IF fase <> 0 GOTO heli_sube
+C 0x9354 IF salto <> 0 GOTO heli_sube
+C 0x935e IF sitioMapa > 63 GOTO heli_sube
+C 0x9363 salto = 15
+C 0x9369 sonido = 100
+C 0x936c GOSUB suena
+C 0x9376 IF direccion <> 3 GOTO heli_baja
+C 0x937d IF fase = 0 GOTO heli_baja
+C 0x9387 IF vehY <= 2 GOTO heli_baja
+C 0x9390 vehY = vehY - 4
+C 0x9395 en_tierra = 0
+C 0x939f IF direccion <> 5 GOTO vehiculo_lados
+C 0x93a6 IF fase = 0 GOTO vehiculo_lados
+C 0x93ad IF en_tierra <> 0 GOTO vehiculo_lados
+C 0x93b6 vehY = vehY + 4
+C 0x93b9 GOSUB mueve_lados
+C 0x93bc GOSUB elige_dibujo
+C 0x93bf GOTO pinta_vehiculo
+C 0x93c6 IF en_tierra = 0 GOTO mueve_derecha
+C 0x93c9 RETURN
+C 0x93cc finTeclas = 2
+C 0x93cf GOSUB lee_direccion_n
+C 0x93d9 IF direccion <> 1 GOTO mueve_izquierda
+C 0x93e4 IF xMaxima < vehX GOTO mueve_izquierda
+C 0x93ed vehX = vehX + 1
+C 0x93f2 giroHeli = 0
+C 0x93fc IF direccion <> 2 GOTO mueve_lados_fin
+C 0x9401 giroHeli = 6
+C 0x940c IF xMinima >= vehX GOTO mueve_lados_fin
+C 0x9415 vehX = vehX - 1
+C 0x9418 RETURN
+C 0x941f estado = estado + 1
+C 0x9429 IF estado <> 30 GOTO espera_posado_fin
+C 0x942e estado = 2
+C 0x9431 RETURN
+C 0x944b salto = salto - 1
+C 0x945c vehY = PEEK(&curvaSalto + salto) + vehY
+C 0x945f RETURN
+C 0x9468 IF choqueX >= vehX GOTO cae_al_hueco_derecha
+C 0x9471 vehX = vehX - 2
+C 0x947c IF choqueX < vehX GOTO cae_al_hueco_baja
+C 0x9485 vehX = vehX + 1
+C 0x948e vehY = vehY + 4
+C 0x9491 GOTO pinta_vehiculo
+C 0x9496 finTeclas = 5
+C 0x949b direccion = 0
+C 0x94a1 i = 0
+C 0x94a6 i = 1
+C 0x94ac fin_i = finTeclas
+C 0x94b8 parY = PEEK(&teclas + i)
+C 0x94c2 IF INKEY(parY) <> 0 GOTO lee_direccion_siguiente
+C 0x94c8 direccion = i
+C 0x94ce i = i + 1
+C 0x94d3 IF fin_i >= i GOTO lee_direccion_una
+C 0x94d6 RETURN
+C 0x94e0 IF (explota OR en_tierra) <> 0 GOTO lee_disparos_fin
+C 0x94e3 GOTO lee_disparo2
+C 0x94e6 RETURN
+C 0x94e7 GOSUB lee_fuego2
+C 0x94ee IF parY <> 0 GOTO lee_disparo2_suelta
+C 0x94f5 IF fuego2_antes <> 0 GOTO lee_disparo2_suelta
+C 0x94fa con_fuego1 = 0
+C 0x94fd GOSUB dispara
+C 0x9502 fuego2_antes = 0
+C 0x9505 GOSUB lee_fuego2
+C 0x950c IF parY <> 0 GOTO lee_disparo1
+C 0x9511 fuego2_antes = 1
+C 0x9518 IF explota = 0 GOTO lee_disparo1_tecla
+C 0x951b RETURN
+C 0x9528 IF INKEY(tecla_fuego1) <> 0 GOTO lee_disparo1_suelta
+C 0x952f IF fuego1_antes <> 0 GOTO lee_disparo1_suelta
+C 0x9534 con_fuego1 = 1
+C 0x9537 GOSUB dispara
+C 0x953c fuego1_antes = 0
+C 0x954b IF INKEY(tecla_fuego1) <> 0 GOTO lee_disparo1_fin
+C 0x9550 fuego1_antes = 1
+C 0x9553 RETURN
+C 0x9558 IF fase = 0 GOTO elige_dibujo_jeep
+C 0x955b GOTO elige_dibujo_heli
+C 0x9565 IF dibujoVeh <> 12 GOTO elige_dibujo_jeep_2
+C 0x956a dibujoVeh = 14
+C 0x956d RETURN
+C 0x9570 dibujoVeh = 12
+C 0x9573 RETURN
+C 0x957a helice = helice + 2
+C 0x9584 IF helice <= 4 GOTO elige_dibujo_heli_fin
+C 0x9589 helice = 0
+C 0x9594 dibujoVeh = giroHeli + helice
+C 0x9597 RETURN
+C 0x959f POKE 0xD098 (parY), vehY
+C 0x95a4 POKE 0xD099 (parX), vehX
+C 0x95b4 parPuntero = DEEK(dibujoVeh + &dibujos) + 0x4150
+C 0x95bb IF fase <> 0 GOTO pinta_vehiculo_heli
+C 0x95c8 POKE 0xDE27, vehY + 2
+C 0x95d0 POKE 0xDE28, vehX + 1
+C 0x95d4 POKE 0xDE29, 18
+C 0x95d8 POKE 0xDE2A, 8
+C 0x95dc POKE 0xDE2B, 255
+C 0x95e1 IF fase = 0 GOTO pinta_vehiculo_vuelca
+C 0x95ee POKE 0xDE27, vehY + 6
+C 0x95f6 POKE 0xDE28, vehX + 1
+C 0x95fa POKE 0xDE29, 18
+C 0x95fe POKE 0xDE2A, 8
+C 0x9602 POKE 0xDE2B, 255
+C 0x9603 GOSUB v_pinta_dibujo
+C 0x9606 RETURN
+C 0x9611 IF n <> 3 GOTO pinta_objeto
+C 0x9614 RETURN
+C 0x9618 dibujo = 0
+C 0x961e dibujo = dibujoObjeto
+C 0x9624 pintaY = objetoY
+C 0x962a pintaX = objetoX
+C 0x962d GOSUB color_del_objeto
+C 0x9630 GOSUB pinta_dibujo
+C 0x9639 POKE 0xAB5A (op_guarda_color), 201
+C 0x9643 IF (estado OR en_tierra) <> 0 GOTO pinta_objeto_guarda
+C 0x964e objetoX = objetoX + objetoDX
+C 0x965c POKE pObjeto + 1, objetoY
+C 0x9661 POKE pObjeto + 1 + 1, objetoX
+C 0x9662 RETURN
+C 0x9665 claseObjeto = 0
+C 0x966f IF dibujo <> 82 GOTO clase_plataforma_1
+C 0x9674 claseObjeto = 1
+C 0x967e IF dibujo <> 54 GOTO clase_plataforma_2
+C 0x9683 claseObjeto = 2
+C 0x968d IF dibujo <> 90 GOTO clase_hueco
+C 0x9692 claseObjeto = 2
+C 0x969c IF dibujo <> 76 GOTO guarda_objeto
+C 0x96a1 claseObjeto = 3
+C 0x96b3 parPuntero = DEEK(dibujo + &dibujos) + 0x4150
+C 0x96ba medidaA = PEEK(parPuntero)
+C 0x96c5 medidaB = PEEK(parPuntero + 1)
+C 0x96cc IF pieza = 0 GOTO guarda_objeto_fin
+C 0x96d2 parY = 0
+C 0x96e0 parY = (pieza - 1) * 8
+C 0x96ef POKE &objetos + parY, claseObjeto
+C 0x96f4 POKE &objetos + parY + 1, nuevoY
+C 0x96f9 POKE &objetos + parY + 1 + 1, nuevoX
+C 0x96fe POKE &objetos + parY + 1 + 1 + 1, medidaA
+C 0x9703 POKE &objetos + parY + 1 + 1 + 1 + 1, medidaB
+C 0x9707 POKE &objetos + parY + 1 + 1 + 1 + 1 + 1, 1
+C 0x970c POKE &objetos + parY + 1 + 1 + 1 + 1 + 1 + 1, dibujo
+C 0x9711 POKE &objetos + parY + 1 + 1 + 1 + 1 + 1 + 1 + 1, nuevoDX
+C 0x9712 RETURN
+C 0x9716 n = 0
+C 0x971b n = 0
+C 0x9720 fin_n = 3
+C 0x9730 pObjeto = (n) * 8 + &objetos
+C 0x973b objeto_activo = PEEK(pObjeto + 5)
+C 0x9742 IF objeto_activo <> 0 GOTO objetos_mira
+C 0x9745 GOTO objetos_siguiente
+C 0x9750 objetoX = PEEK(pObjeto + 2)
+C 0x975b objetoY = PEEK(pObjeto + 1)
+C 0x9766 dibujoObjeto = PEEK(pObjeto + 6)
+C 0x9771 objetoDX = PEEK(pObjeto + 7)
+C 0x9774 GOSUB salta_objeto_3
+C 0x977b IF estado <> 0 GOTO objetos_siguiente
+C 0x977e GOSUB choca_vehiculo_objetos
+C 0x9785 IF choque = 0 GOTO objetos_siguiente
+C 0x9788 GOSUB toca_objeto
+C 0x978e n = n + 1
+C 0x9793 IF fin_n >= n GOTO objetos_uno
+C 0x9796 RETURN
+C 0x979e IF choque <> 1 GOTO toca_plataforma
+C 0x97a9 IF choqueX >= vehX GOTO toca_plataforma
+C 0x97ae estado = 1
+C 0x97b3 soldadoFin = 255
+C 0x97bd IF choque <> 2 GOTO toca_hueco
+C 0x97c8 descentre = vehX - choqueX
+C 0x97d2 IF descentre > 10 GOTO toca_hueco
+C 0x97e1 IF choqueY - vehY <= 15 GOTO toca_hueco
+C 0x97ea vehY = choqueY - 19
+C 0x97ef estado = 4
+C 0x97f5 giroHeli = 0
+C 0x97fa en_tierra = 1
+C 0x97ff sin_gasolina = 0
+C 0x9802 GOSUB calcula_prima
+C 0x980c IF fase <> 3 GOTO toca_hueco
+C 0x9815 soldadoFin = choqueX + 14
+C 0x981a estado = 1
+C 0x9824 IF choque <> 3 GOTO toca_nada
+C 0x982d en_hueco = en_hueco + 1
+C 0x9830 RETURN
+C 0x9833 en_hueco = 0
+C 0x9836 RETURN
+C 0x983e IF descentre <= 5 GOTO calcula_prima_fin
+C 0x9848 descentre = 10 - descentre
+C 0x9853 descentre = (descentre) * 10
+C 0x9856 RETURN
+C 0x9859 estado = 3
+C 0x9862 soldadoMeta = vehX + 26
+C 0x9868 soldadoX = vehX
+C 0x9871 soldadoY = vehY + 8
+C 0x9876 dibujoSoldado = 100
+C 0x9879 RETURN
+C 0x9880 soldadoX = soldadoX + 1
+C 0x988a IF dibujoSoldado <> 100 GOTO corre_soldado_2
+C 0x988f dibujoSoldado = 98
+C 0x9892 GOTO corre_soldado_cae
+C 0x9897 dibujoSoldado = 100
+C 0x98a2 IF soldadoFin >= soldadoX GOTO corre_soldado_pinta
+C 0x98ab soldadoY = soldadoY + 1
+C 0x98b0 dibujoSoldado = 98
+C 0x98b6 pintaX = soldadoX
+C 0x98bc pintaY = soldadoY
+C 0x98c2 dibujo = dibujoSoldado
+C 0x98c5 GOSUB pinta_dibujo
+C 0x98d0 IF soldadoMeta >= soldadoX GOTO corre_soldado_fin
+C 0x98d5 estado = 2
+C 0x98d8 RETURN
+C 0x98dc ancho = 2
+C 0x98e2 alto = 4
+C 0x98ef POKE 0xD098 (parY), tiroY + 2
+C 0x98f7 POKE 0xD099 (parX), tiroX + 2
+C 0x98fb parPuntero = &cajaVehiculo
+C 0x9904 POKE 0xAE56 (paso_fichas), 5
+C 0x9905 GOTO choca
+C 0x990b ancho = 6
+C 0x9911 alto = 16
+C 0x991e POKE 0xD098 (parY), eneY + 4
+C 0x9926 POKE 0xD099 (parX), eneX + 2
+C 0x992a parPuntero = &cajaVehiculo
+C 0x9933 POKE 0xAE56 (paso_fichas), 5
+C 0x9934 GOTO choca
+C 0x993b IF fase = 0 GOTO choca_tiro_jeep
+C 0x993e GOTO choca_tiro_heli
+C 0x9944 ancho = 1
+C 0x994a alto = 1
+C 0x9957 POKE 0xD098 (parY), tiroY + 7
+C 0x995f POKE 0xD099 (parX), tiroX - 1
+C 0x9963 parPuntero = &cajaVehiculo
+C 0x996c POKE 0xAE56 (paso_fichas), 5
+C 0x996d GOTO choca
+C 0x9973 ancho = medidaA
+C 0x9979 alto = medidaB
+C 0x9983 POKE 0xD098 (parY), eneY
+C 0x9988 POKE 0xD099 (parX), eneX
+C 0x998c parPuntero = &enemigos
+C 0x9995 POKE 0xAE56 (paso_fichas), 10
+C 0x9996 GOTO choca
+C 0x999c ancho = 2
+C 0x99a2 alto = 8
+C 0x99ac POKE 0xD098 (parY), tiroY
+C 0x99b1 POKE 0xD099 (parX), tiroX
+C 0x99b5 parPuntero = &enemigos
+C 0x99be POKE 0xAE56 (paso_fichas), 10
+C 0x99bf GOTO choca
+C 0x99c5 ancho = 8
+C 0x99cb alto = 24
+C 0x99d8 POKE 0xD098 (parY), eneY + 1
+C 0x99e0 POKE 0xD099 (parX), eneX - 2
+C 0x99e1 GOTO choca_objetos
+C 0x99e7 ancho = 8
+C 0x99ed alto = 24
+C 0x99fa POKE 0xD098 (parY), vehY + 1
+C 0x9a02 POKE 0xD099 (parX), vehX - 1
+C 0x9a06 parPuntero = &objetos
+C 0x9a0f POKE 0xAE56 (paso_fichas), 8
+C 0x9a10 GOSUB busca_choque
+C 0x9a15 choque = 0
+C 0x9a22 IF halladoN <> 0xFFFF GOTO choca_ficha
+C 0x9a25 RETURN
+C 0x9a2a choque = PEEK(halladoFicha)
+C 0x9a35 choqueY = PEEK(halladoFicha + 1)
+C 0x9a40 choqueX = PEEK(halladoFicha + 2)
+C 0x9a4b choqueAlto = PEEK(halladoFicha + 3)
+C 0x9a56 choqueAncho = PEEK(halladoFicha + 4)
+C 0x9a59 RETURN
+C 0x9a5d n = 0
+C 0x9a63 n = 0
+C 0x9a6a fin_n = 2
+C 0x9a7a pEnemigo = (n) * 10 + &enemigos
+C 0x9a80 enePaso = 0
+C 0x9a87 enePaso = PEEK(pEnemigo)
+C 0x9a8e IF enePaso <> 0 GOTO enemigos_lee
+C 0x9a91 GOTO enemigos_siguiente
+C 0x9a9c eneY = PEEK(pEnemigo + 1)
+C 0x9aa7 eneX = PEEK(pEnemigo + 2)
+C 0x9ab2 eneManiobra = PEEK(pEnemigo + 5)
+C 0x9abd eneDibujo = PEEK(pEnemigo + 6)
+C 0x9ac8 enemigo = PEEK(pEnemigo + 7)
+C 0x9acf IF explota <> 0 GOTO enemigos_tipo
+C 0x9ad2 GOSUB choca_enemigo_vehiculo
+C 0x9ad9 IF choque = 0 GOTO enemigos_tipo
+C 0x9ae3 IF enePaso > 200 GOTO enemigos_tipo
+C 0x9ae8 enePaso = 200
+C 0x9aee fuegoX = eneX
+C 0x9af4 fuegoY = eneY
+C 0x9af7 GOSUB fuego_arrastra
+C 0x9afa GOSUB fuego_nuevo
+C 0x9aff fuegoDX = 0
+C 0x9b04 enePaso = 200
+C 0x9b09 explota = 1
+C 0x9b0f dibujo = 0
+C 0x9b16 IF enemigo <> 0 GOTO enemigo_helicoptero
+C 0x9b19 GOTO enemigos_siguiente
+C 0x9b23 IF enemigo <> 1 GOTO enemigo_camion
+C 0x9b26 GOSUB mueve_helicoptero
+C 0x9b2f POKE 0xAB5A (op_guarda_color), 253
+C 0x9b30 GOTO enemigo_muere
+C 0x9b3a IF enemigo <> 2 GOTO enemigo_avion_sube
+C 0x9b3d GOSUB mueve_camion
+C 0x9b40 GOTO enemigo_muere
+C 0x9b4a IF enemigo <> 3 GOTO enemigo_avion_baja
+C 0x9b4f eneDY = 252
+C 0x9b54 eneDY2 = 254
+C 0x9b57 GOSUB mueve_avion
+C 0x9b61 dibujo = 20 + eneDibujo
+C 0x9b64 GOTO enemigo_muere
+C 0x9b6e IF enemigo <> 5 GOTO enemigo_avion_frente
+C 0x9b73 eneDY = 2
+C 0x9b78 eneDY2 = 2
+C 0x9b7b GOSUB mueve_avion
+C 0x9b85 dibujo = 20 + eneDibujo
+C 0x9b88 GOTO enemigo_muere
+C 0x9b92 IF enemigo <> 4 GOTO enemigo_lanzador
+C 0x9b95 GOSUB mueve_avion_frente
+C 0x9b9f dibujo = 34 - eneDibujo
+C 0x9ba2 GOTO enemigo_muere
+C 0x9bac IF enemigo <> 6 GOTO enemigo_muere
+C 0x9baf GOSUB mueve_lanzador
+C 0x9bb9 IF enePaso <= 199 GOTO enemigo_pinta
+C 0x9bc2 enePaso = enePaso + 1
+C 0x9bcd eneY = PEEK(pEnemigo + 1)
+C 0x9bd8 eneX = PEEK(pEnemigo + 2)
+C 0x9bdb GOSUB lanzador_quieto
+C 0x9be5 IF enePaso <> 202 GOTO enemigo_pinta
+C 0x9bea enePaso = 0
+C 0x9bf1 IF menu <> 0 GOTO enemigo_pinta
+C 0x9c02 puntos = (enemigo) * 25 + puntos
+C 0x9c05 GOSUB pinta_puntos
+C 0x9c0e POKE 0xD1BC (color), 113
+C 0x9c12 pintaY = eneY
+C 0x9c18 pintaX = eneX
+C 0x9c1b GOSUB pinta_dibujo
+C 0x9c24 POKE 0xAB5A (op_guarda_color), 201
+C 0x9c2c POKE pEnemigo, enePaso
+C 0x9c31 POKE pEnemigo + 1, eneY
+C 0x9c36 POKE pEnemigo + 1 + 1, eneX
+C 0x9c42 POKE pEnemigo + 5, eneManiobra
+C 0x9c47 POKE pEnemigo + 5 + 1, eneDibujo
+C 0x9c4c POKE pEnemigo + 5 + 1 + 1, enemigo
+C 0x9c51 n = n + 1
+C 0x9c5b IF n + 1 < fin_n GOTO enemigos_uno
+C 0x9c5e RETURN
+C 0x9c66 IF enemigo <> 6 GOTO lanzador_quieto_fin
+C 0x9c6f eneX = eneX + 2
+C 0x9c72 RETURN
+C 0x9c7a IF sitioMapa <= 62 GOTO saca_enemigo_cuenta
+C 0x9c7d RETURN
+C 0x9c84 espera = espera + 1
+C 0x9c98 IF 12 - fase - fase < espera GOTO saca_enemigo_ya
+C 0x9c9b RETURN
+C 0x9c9e espera = 0
+C 0x9ca4 i = &enemigos
+C 0x9caf fin_i = 0x759D
+C 0x9cb7 IF PEEK(i) <> 0 GOTO saca_enemigo_siguiente
+C 0x9cbd pHueco = i
+C 0x9cc0 GOSUB sortea_enemigo
+C 0x9cc3 GOTO saca_enemigo_guarda
+C 0x9ccd i = i + 9
+C 0x9cd4 i = i + 1
+C 0x9cde IF i + 1 < fin_i GOTO saca_enemigo_busca
+C 0x9ce1 RETURN
+C 0x9ce2 GOSUB choca_nuevo_enemigo
+C 0x9ce9 IF choque <> 0 GOTO saca_enemigo_fin
+C 0x9cf3 POKE pHueco, enePaso
+C 0x9cf8 POKE pHueco + 1, eneY
+C 0x9cfd POKE pHueco + 1 + 1, eneX
+C 0x9d02 POKE pHueco + 1 + 1 + 1, medidaB
+C 0x9d07 POKE pHueco + 1 + 1 + 1 + 1, medidaA
+C 0x9d0b POKE pHueco + 1 + 1 + 1 + 1 + 1, 0
+C 0x9d0f POKE pHueco + 1 + 1 + 1 + 1 + 1 + 1, 0
+C 0x9d14 POKE pHueco + 1 + 1 + 1 + 1 + 1 + 1 + 1, enemigo
+C 0x9d15 RETURN
+C 0x9d18 enePaso = 1
+C 0x9d1b GOSUB sortea
+C 0x9d22 IF fase = 0 GOTO sortea_jeep
+C 0x9d25 GOTO sortea_heli
+C 0x9d2f IF azar <= 130 GOTO sortea_camion
+C 0x9d32 GOTO nuevo_helicoptero
+C 0x9d35 GOSUB nuevo_camion
+C 0x9d38 RETURN
+C 0x9d40 IF azar <= 180 GOTO sortea_heli_2
+C 0x9d43 GOSUB nuevo_avion
+C 0x9d46 GOTO sortea_no_en_suelo
+C 0x9d50 IF azar <= 80 GOTO sortea_heli_3
+C 0x9d53 GOSUB nuevo_avion_frente
+C 0x9d56 GOTO sortea_no_en_suelo
+C 0x9d5d IF menu = 0 GOTO sortea_heli_4
+C 0x9d60 GOSUB nuevo_camion
+C 0x9d65 eneY = 72
+C 0x9d68 RETURN
+C 0x9d6d IF en_tierra = 0 GOTO sortea_lanzador
+C 0x9d72 enePaso = 0
+C 0x9d75 RETURN
+C 0x9d76 GOTO nuevo_lanzador
+C 0x9d80 IF eneY <= 68 GOTO sortea_fin
+C 0x9d8a IF eneY > 128 GOTO sortea_fin
+C 0x9d8f enePaso = 0
+C 0x9d92 RETURN
+C 0x9d93 GOSUB choca_enemigo_objetos
+C 0x9d9d IF choque <> 3 GOTO mueve_camion_menu
+C 0x9da4 IF eneManiobra <> 0 GOTO mueve_camion_menu
+C 0x9da9 eneManiobra = 17
+C 0x9daf sonido = 100
+C 0x9db2 GOSUB suena
+C 0x9db9 IF menu = 0 GOTO mueve_camion_salta
+C 0x9dc3 IF eneX <> 40 GOTO mueve_camion_salta
+C 0x9dc6 GOSUB sortea
+C 0x9dd0 IF azar <= 100 GOTO mueve_camion_salta
+C 0x9dd7 IF eneManiobra <> 0 GOTO mueve_camion_salta
+C 0x9ddc eneManiobra = 17
+C 0x9de2 sonido = 100
+C 0x9de5 GOSUB suena
+C 0x9dec IF eneManiobra = 0 GOTO mueve_camion_anda
+C 0x9df5 eneManiobra = eneManiobra - 1
+C 0x9e06 eneY = PEEK(&curvaPicado + eneManiobra) + eneY
+C 0x9e0f eneX = eneX - 1
+C 0x9e12 GOSUB avanza_izquierda
+C 0x9e1c IF eneDibujo <> 16 GOTO mueve_camion_otro
+C 0x9e21 eneDibujo = 18
+C 0x9e24 GOTO mueve_camion_fin
+C 0x9e29 eneDibujo = 16
+C 0x9e2f dibujo = eneDibujo
+C 0x9e32 RETURN
+C 0x9e33 GOSUB avanza_izquierda
+C 0x9e38 inclinado = 6
+C 0x9e42 IF eneManiobra <= 10 GOTO mueve_helicoptero_cerca
+C 0x9e4b eneY = eneY - 2
+C 0x9e50 inclinado = 0
+C 0x9e5e IF vehX + 20 < eneX GOTO mueve_helicoptero_helice
+C 0x9e68 IF eneManiobra > 10 GOTO mueve_helicoptero_helice
+C 0x9e71 eneManiobra = eneManiobra + 1
+C 0x9e7b IF enePaso > 199 GOTO mueve_helicoptero_helice
+C 0x9e7e GOSUB sortea
+C 0x9e88 IF azar <= 200 GOTO mueve_helicoptero_helice
+C 0x9e91 tiroX = eneX + 4
+C 0x9e9a tiroY = eneY + 14
+C 0x9e9f trayectoria = 1
+C 0x9ea2 GOSUB dispara_enemigo
+C 0x9eab eneDibujo = eneDibujo + 2
+C 0x9eb5 IF eneDibujo <> 6 GOTO mueve_helicoptero_fin
+C 0x9eba eneDibujo = 0
+C 0x9ec5 dibujo = inclinado + eneDibujo
+C 0x9ec8 RETURN
+C 0x9ecf eneX = eneX - 2
+C 0x9ed9 IF eneX <= 128 GOTO avanza_izquierda_fin
+C 0x9ee3 IF eneX > 244 GOTO avanza_izquierda_fin
+C 0x9ee8 enePaso = 0
+C 0x9eeb RETURN
+C 0x9ef0 IF eneManiobra <> 0 GOTO mueve_avion_cerca
+C 0x9ef9 eneX = eneX - 1
+C 0x9efc GOSUB avanza_izquierda
+C 0x9f0a IF vehX - 4 < eneX GOTO mueve_avion_tonel
+C 0x9f11 IF eneManiobra <> 0 GOTO mueve_avion_tonel
+C 0x9f16 eneManiobra = 1
+C 0x9f20 IF eneManiobra <> 1 GOTO mueve_avion_ruido
+C 0x9f29 eneDibujo = eneDibujo + 2
+C 0x9f34 eneY = eneY + eneDY
+C 0x9f3d eneX = eneX - 1
+C 0x9f40 GOSUB avanza_izquierda
+C 0x9f4a IF eneDibujo <> 14 GOTO mueve_avion_ruido
+C 0x9f4f eneManiobra = 11
+C 0x9f58 tiroX = eneX + 6
+C 0x9f66 tiroY = eneY + 10 + eneDY
+C 0x9f6b trayectoria = 3
+C 0x9f6e GOSUB dispara_enemigo
+C 0x9f78 IF eneDibujo <> 6 GOTO mueve_avion_vuelve
+C 0x9f7e sonido = 42
+C 0x9f81 GOSUB suena
+C 0x9f8b IF eneManiobra <= 10 GOTO mueve_avion_fin
+C 0x9f8e GOSUB avanza_derecha
+C 0x9f98 IF eneY > 68 GOTO mueve_avion_fin
+C 0x9fa3 eneY = eneY + eneDY2
+C 0x9fa6 RETURN
+C 0x9fad eneX = eneX + 2
+C 0x9fb7 IF eneX <= 61 GOTO avanza_derecha_fin
+C 0x9fc1 IF eneX > 128 GOTO avanza_derecha_fin
+C 0x9fc6 enePaso = 0
+C 0x9fc9 RETURN
+C 0x9fce IF eneManiobra <> 0 GOTO avion_frente_cerca
+C 0x9fd7 eneX = eneX + 1
+C 0x9fda GOSUB avanza_derecha
+C 0x9fe9 IF vehX - eneX > 15 GOTO avion_frente_tonel
+C 0x9fee eneManiobra = 1
+C 0x9ff7 tiroX = eneX + 3
+C 0xa000 tiroY = eneY + 16
+C 0xa005 trayectoria = 3
+C 0xa008 GOSUB dispara_enemigo
+C 0xa012 IF eneManiobra <> 1 GOTO avion_frente_ruido
+C 0xa01b eneDibujo = eneDibujo + 2
+C 0xa024 eneY = eneY + 2
+C 0xa027 GOSUB avanza_izquierda
+C 0xa031 IF eneDibujo <> 14 GOTO avion_frente_ruido
+C 0xa036 eneManiobra = 11
+C 0xa040 IF eneDibujo <> 6 GOTO avion_frente_vuelve
+C 0xa046 sonido = 42
+C 0xa049 GOSUB suena
+C 0xa053 IF eneManiobra <= 10 GOTO avion_frente_fin
+C 0xa056 GOSUB avanza_izquierda
+C 0xa059 RETURN
+C 0xa05a GOSUB avanza_derecha
+C 0xa05d GOSUB sortea
+C 0xa067 IF azar > 50 GOTO lanzador_tira
+C 0xa071 IF fase <> 1 GOTO lanzador_tira
+C 0xa078 IF eneManiobra <> 0 GOTO lanzador_tira
+C 0xa07d eneManiobra = 1
+C 0xa080 GOTO lanzador_abre
+C 0xa08a IF azar > 50 GOTO lanzador_abre
+C 0xa08d GOSUB lanzador_apunta
+C 0xa094 IF eneManiobra = 0 GOTO lanzador_dibujo
+C 0xa09d eneManiobra = eneManiobra + 1
+C 0xa0a6 eneDibujo = eneDibujo + 2
+C 0xa0a9 GOSUB lanzador_abierto
+C 0xa0b3 IF eneManiobra <= 3 GOTO lanzador_dibujo
+C 0xa0bc eneDibujo = eneDibujo - 4
+C 0xa0c6 IF eneManiobra <= 5 GOTO lanzador_dibujo
+C 0xa0cb eneManiobra = 0
+C 0xa0d0 eneDibujo = 0
+C 0xa0d3 GOSUB lee_lanzador
+C 0xa0de dibujo = dibujo + eneDibujo
+C 0xa0e1 RETURN
+C 0xa0e9 IF eneManiobra = 4 GOTO lanzador_apunta
+C 0xa0ec RETURN
+C 0xa0ef trayectoria = 0
+C 0xa0f9 IF azar > 25 GOTO lanzador_dispara
+C 0xa0fe trayectoria = 3
+C 0xa108 IF fase > 2 GOTO lanzador_dispara
+C 0xa10d trayectoria = 5
+C 0xa118 tiroX = eneX + bocaX
+C 0xa123 tiroY = eneY + bocaY
+C 0xa126 GOSUB dispara_enemigo
+C 0xa129 RETURN
+C 0xa12c eneY = 48
+C 0xa131 eneX = 62
+C 0xa136 enemigo = 2
+C 0xa13b medidaA = 10
+C 0xa140 medidaB = 24
+C 0xa143 RETURN
+C 0xa146 medidaA = 10
+C 0xa14b medidaB = 16
+C 0xa150 enePaso = 195
+C 0xa153 RETURN
+C 0xa156 eneY = 4
+C 0xa15b eneX = 62
+C 0xa160 enemigo = 1
+C 0xa165 enePaso = 195
+C 0xa168 GOTO mide_camion
+C 0xa172 IF azar <= 200 GOTO nuevo_avion_sube
+C 0xa17c IF vehY <= 14 GOTO nuevo_avion_sube
+C 0xa17f GOTO nuevo_avion_baja
+C 0xa188 eneY = vehY + 35
+C 0xa18d eneX = 62
+C 0xa192 enemigo = 3
+C 0xa195 GOTO mide_avion
+C 0xa19b eneY = vehY
+C 0xa1a0 eneX = 240
+C 0xa1a5 enemigo = 4
+C 0xa1a8 GOTO mide_avion
+C 0xa1b1 eneY = vehY - 24
+C 0xa1b6 eneX = 62
+C 0xa1bb enemigo = 5
+C 0xa1be GOTO mide_avion
+C 0xa1c1 GOSUB lee_lanzador
+C 0xa1d3 parPuntero = DEEK(dibujo + &dibujos) + 0x4150
+C 0xa1de medidaA = PEEK(parPuntero + 1)
+C 0xa1e5 medidaB = PEEK(parPuntero)
+C 0xa1ea enePaso = 195
+C 0xa1f4 eneY = 98 - medidaB
+C 0xa1f9 eneX = 240
+C 0xa1fe enemigo = 6
+C 0xa201 RETURN
+C 0xa20f pLanzador = (fase) * 5 + &lanzadores
+C 0xa216 dibujo = PEEK(pLanzador)
+C 0xa221 canonX = PEEK(pLanzador + 1)
+C 0xa22c canonY = PEEK(pLanzador + 2)
+C 0xa237 bocaX = PEEK(pLanzador + 3)
+C 0xa242 bocaY = PEEK(pLanzador + 4)
+C 0xa245 RETURN
+C 0xa24d IF dibujo <> 102 GOTO pinta_dibujo_ya
+C 0xa256 POKE 0xD1BC (color), 33
+C 0xa25d POKE 0xAB5A (op_guarda_color), 253
+C 0xa265 POKE 0xD098 (parY), pintaY
+C 0xa26a POKE 0xD099 (parX), pintaX
+C 0xa27a parPuntero = DEEK(dibujo + &dibujos) + 0x4150
+C 0xa27d GOSUB v_pinta_dibujo
+C 0xa286 POKE 0xAB5A (op_guarda_color), 201
+C 0xa287 RETURN
+C 0xa28a piezasComunes = 0
+C 0xa293 POKE 0xD1B4 (aPantalla), 1
+C 0xa294 GOSUB borra_ventana
+C 0xa29f pOrden = &fondos + fondoFase
+C 0xa2a2 GOSUB borra_tiros
+C 0xa2ac ordenesQuedan = PEEK(pOrden) - 1
+C 0xa2b6 pOrden = pOrden + 1
+C 0xa2b9 GOSUB dibuja_orden
+C 0xa2c2 POKE 0xD098 (parY), 9
+C 0xa2c6 POKE 0xD099 (parX), 0
+C 0xa2d5 parPuntero = (122) * fase + &coloresFondo
+C 0xa2d8 GOSUB v_pone_colores
+C 0xa2db RETURN
+C 0xa2e0 pieza = PEEK(pOrden)
+C 0xa2eb piezaX = PEEK(pOrden + 1)
+C 0xa2f6 piezaY = PEEK(pOrden + 2)
+C 0xa301 repite = PEEK(pOrden + 3)
+C 0xa307 dato4 = repite
+C 0xa30e IF piezasComunes <> 0 GOTO dibuja_orden_2
+C 0xa319 piezaX = (piezaX) / 2
+C 0xa323 IF repite <= 251 GOTO dibuja_orden_una
+C 0xa32e veces = PEEK(pOrden + 4)
+C 0xa339 dato4 = PEEK(pOrden + 5)
+C 0xa33c GOTO dibuja_repite
+C 0xa33f GOSUB dibuja_pieza
+C 0xa349 pOrden = pOrden + 4
+C 0xa352 ordenesQuedan = ordenesQuedan - 4
+C 0xa359 IF ordenesQuedan <> 0 GOTO dibuja_otra
+C 0xa35c RETURN
+C 0xa35d GOTO dibuja_orden
+C 0xa362 i_rep = 1
+C 0xa368 fin_rep = veces
+C 0xa36b GOSUB dibuja_pieza
+C 0xa375 IF repite <> 252 GOTO dibuja_repite_abajo
+C 0xa380 piezaX = piezaX + ancho
+C 0xa38a IF repite <> 254 GOTO dibuja_repite_cuenta
+C 0xa395 piezaY = piezaY + alto
+C 0xa39b i_rep = i_rep + 1
+C 0xa3a0 IF fin_rep >= i_rep GOTO dibuja_repite_una
+C 0xa3aa pOrden = pOrden + 2
+C 0xa3b3 ordenesQuedan = ordenesQuedan - 2
+C 0xa3b6 GOTO dibuja_siguiente
+C 0xa3bd IF piezasComunes <> 0 GOTO pieza_del_marco
+C 0xa3c0 GOTO pieza_de_fase
+C 0xa3d8 dibujo = DEEK((pieza) * 2 + &piezasMarco) + &baseMarco
+C 0xa3e2 parPuntero = dibujo + 2
+C 0xa3e5 GOTO pinta_pieza
+C 0xa3ea espejada = 0
+C 0xa3f7 IF pieza <= 51 GOTO pieza_de_fase_2
+C 0xa403 pieza = pieza - 52
+C 0xa408 espejada = 1
+C 0xa420 dibujo = DEEK((pieza) * 2 + &dibujos) + 0x4150
+C 0xa426 parPuntero = dibujo
+C 0xa42c pPieza = parPuntero
+C 0xa42f GOSUB v_espeja
+C 0xa436 IF espejada <> 0 GOTO pinta_pieza
+C 0xa43c parPuntero = pPieza
+C 0xa446 POKE 0xD098 (parY), piezaY
+C 0xa44b POKE 0xD099 (parX), piezaX
+C 0xa450 alto = PEEK(dibujo)
+C 0xa45b ancho = PEEK(dibujo + 1)
+C 0xa462 IF piezasComunes <> 0 GOTO pinta_pieza_ya
+C 0xa465 GOSUB v_compone_pieza
+C 0xa468 GOSUB pinta_pieza_lib   ()
+C 0xa46b RETURN
+C 0xa46f pOrden = &ordenesMarcador
+C 0xa47c POKE 0xB834 (lineaDelRotulo), 120
+C 0xa47d GOSUB dibuja_marco
+C 0xa48a POKE 0xB834 (lineaDelRotulo), 0
+C 0xa48e i = 0
+C 0xa495 fin_i = 64
+C 0xa49b parY = 161
+C 0xa4a6 parPuntero = 12392 + i
+C 0xa4a9 GOSUB vpoke   (hl=12392 + i, bc=i)
+C 0xa4b0 i = i + 1
+C 0xa4ba IF i + 1 < fin_i GOTO colorea_marcador_1
+C 0xa4c0 i = 0
+C 0xa4c7 fin_i = 40
+C 0xa4cd parY = 161
+C 0xa4d8 parPuntero = 12488 + i
+C 0xa4db GOSUB vpoke   (hl=12488 + i, bc=i)
+C 0xa4e2 i = i + 1
+C 0xa4ec IF i + 1 < fin_i GOTO colorea_marcador_2
+C 0xa4ef RETURN
+C 0xa4f3 pOrden = &ordenesMenu
+C 0xa4f6 GOSUB dibuja_marco
+C 0xa4f9 RETURN
+C 0xa4fc piezasComunes = 1
+C 0xa4ff GOSUB borra_pantalla
+C 0xa508 POKE 0xD1B4 (aPantalla), 0
+C 0xa50f POKE 0xD1BC (color), 65
+C 0xa510 GOSUB apaga_pantalla   (a=65, hl=&aPantalla)
+C 0xa513 GOSUB dibuja_ordenes
+C 0xa516 GOSUB enciende_pantalla   ()
+C 0xa519 RETURN
+C 0xa520 POKE 0xD1BC (color), 241
+C 0xa521 GOSUB v_cls   (a=241)
+C 0xa524 RETURN
+C 0xa529 azar = RND
+C 0xa52c RETURN
+C 0xa52f PAUSE 0
+C 0xa532 RETURN
+C 0xa539 FILL desde &tiros, 18 bytes
+C 0xa542 FILL desde &objetos, 20 bytes
+C 0xa545 RETURN
+C 0xa54c pasoMapa = pasoMapa + 1
+C 0xa552 op 7c
+C 0xa553 op b5
+C 0xa554 IF ? = ? GOTO avanza_mapa_10
+C 0xa560 gasolina = gasolina - 11
+C 0xa56a IF pasoMapa <> 10 GOTO avanza_mapa_no
+C 0xa573 sitioMapa = sitioMapa + 1
+C 0xa578 pasoMapa = 0
+C 0xa57b GOTO avanza_mapa_si
+C 0xa57e RETURN
+C 0xa586 IF sitioMapa <= 68 GOTO avanza_mapa_objeto
+C 0xa58b sin_gasolina = 1
+C 0xa58e RETURN
+C 0xa58f GOSUB lee_mapa
+C 0xa592 GOSUB clase_de_objeto
+C 0xa595 RETURN
+C 0xa59c pieza = PEEK(pMapa)
+C 0xa5a9 nuevoX = PEEK(pMapa + 1)
+C 0xa5b6 nuevoY = PEEK(pMapa + 2)
+C 0xa5c3 dibujo = PEEK(pMapa + 3)
+C 0xa5d0 nuevoDX = PEEK(pMapa + 4)
+C 0xa5da pMapa = pMapa + 5
+C 0xa5dd RETURN
+C 0xa5e6 parPuntero = &efectos + sonido
+C 0xa5ed prioridadSonido = PEEK(parPuntero)
+C 0xa5f7 POKE 0xBA5D (prioridad), prioridadSonido
+C 0xa5ff parPuntero = parPuntero + 1
+C 0xa605 parY = 2
+C 0xa608 GOSUB v_toca_efecto
+C 0xa60b RETURN
+C 0xa60c RETURN
+C 0xa610 parY = 258
+C 0xa616 alto = 13
+C 0xa61c ancho = 30
+C 0xa61f GOSUB v_vuelca_ventana
+C 0xa622 GOSUB v_deshace
+C 0xa625 RETURN
+C 0xa628 colorFondo = 33
+C 0xa62f IF fase = 0 GOTO borra_ventana_2
+C 0xa634 colorFondo = 113
+C 0xa63e IF fase <> 2 GOTO borra_ventana_3
+C 0xa643 colorFondo = 161
+C 0xa64d IF fase <> 3 GOTO borra_ventana_ya
+C 0xa652 colorFondo = 241
+C 0xa65b POKE 0xD53D (op_relleno), 0
+C 0xa662 FILL desde &buferPatrones, 3120 bytes
+C 0xa66c POKE 0xD53D (op_relleno), colorFondo
+C 0xa673 FILL desde &buferColores, 390 bytes
+C 0xa67c POKE 0xD53D (op_relleno), 0
+C 0xa67d RETURN
+C 0xa6c6 parY = 258
+C 0xa6cc alto = 13
+C 0xa6d2 ancho = 30
+C 0xa6d5 GOSUB v_lee_ventana
+C 0xa6d8 RETURN
+C 0x82e8 anchoBufer
+C 0x82ef bufPatrones
+C 0x82f3 buferPatrones
+C 0x82f9 bufColores
+C 0x82fd buferColores
+C 0x8303 fuente
+C 0x8307 letras
+C 0x830d op_copia_color
+C 0x8314 opcion_mandos
+C 0x831b intentos
+C 0x8322 curvaPicado
+C 0x83c5 objetos
+C 0x83d0 op_relleno
+C 0x83d7 fuegos
+C 0x83f7 lanzadores
+C 0x844d estado
+C 0x845a fin_partida
+C 0x8479 objeto_activo
+C 0x8483 tecla_reiniciar
+C 0x8491 tecla_pausa
+C 0x84ad destello
+C 0x84b7 fin_partida
+C 0x84cb vehY
+C 0x84d5 explota
+C 0x84e1 estado
+C 0x84f4 estado
+C 0x84f7 en_tierra
+C 0x8509 fase
+C 0x851d estado
+C 0x8526 parY
+C 0x8538 cajaVehiculo
+C 0x854f opcion_mandos
+C 0x8567 cancion
+C 0x8570 opcion_mandos
+C 0x8580 aPantalla
+C 0x8587 color
+C 0x85eb color
+C 0x8645 op_guarda_color
+C 0x866f tecla_derecha
+C 0x86a5 opcion_mandos
+C 0x86a9 vehY
+C 0x86bc vehY
+C 0x86dd copiaY
+C 0x870b musica
+C 0x871d cancion
+C 0x8752 color
+C 0x877f i
+C 0x878c letra
+C 0x8795 parY
+C 0x8799 letra
+C 0x879d finLetra
+C 0x87a9 tecla_derecha
+C 0x87ac i
+C 0x87b2 tecla_pulsada
+C 0x87c0 i
+C 0x87c4 fin_i
+C 0x87cc op_guarda_color
+C 0x87d9 cajaVehiculo
+C 0x8840 fase
+C 0x8847 mapas
+C 0x8854 pMapa
+C 0x8861 pMapa
+C 0x886c pMapa
+C 0x8877 pMapa
+C 0x8882 pMapa
+C 0x8890 objetos
+C 0x8899 objetos
+C 0x88bc i
+C 0x88c3 fin_i
+C 0x88d7 fase
+C 0x88fa aPantalla
+C 0x8901 color
+C 0x890e fase
+C 0x891b op_copia_color
+C 0x892e parY
+C 0x8939 dibujo
+C 0x893c dibujos
+C 0x8951 op_copia_color
+C 0x8959 op_relleno
+C 0x8960 enemigos
+C 0x8969 enemigos
+C 0x8974 tiros
+C 0x897d fuegos
+C 0x8987 vidas
+C 0x8993 color
+C 0x89a4 vidas
+C 0x89a8 vidas
+C 0x89b6 color
+C 0x89bd anchoBufer
+C 0x89ec anchoBufer
+C 0x89f9 dibujo
+C 0x8a03 color
+C 0x8a0d dibujo
+C 0x8a17 color
+C 0x8a21 dibujo
+C 0x8a2b color
+C 0x8a35 dibujo
+C 0x8a3f color
+C 0x8a49 dibujo
+C 0x8a53 color
+C 0x8a5e op_guarda_color
+C 0x8a66 teclas
+C 0x8a83 color
+C 0x8a8a op_signo
+C 0x8a91 modoNumero
+C 0x8aa2 puntos
+C 0x8aad vidaExtra
+C 0x8ab1 puntos
+C 0x8aba vidaExtra
+C 0x8ac4 vidas
+C 0x8add efectos
+C 0x8aea vidas
+C 0x8b51 modoNumero
+C 0x8b5b fase
+C 0x8b82 fase
+C 0x8b91 fase
+C 0x8ba0 color
+C 0x8bc7 clave
+C 0x8bd3 descentre
+C 0x8bda descentre
+C 0x8be3 modoNumero
+C 0x8bea descentre
+C 0x8bf6 color
+C 0x8c1c prima
+C 0x8c22 puntos
+C 0x8c38 descentre
+C 0x8c41 destello
+C 0x8c4b descentre
+C 0x8c84 color
+C 0x8c8f coloresHUD
+C 0x8ca6 color
+C 0x8cbc coloresHUD
+C 0x8cc2 color
+C 0x8ccf destello
+C 0x8cd8 destello
+C 0x8cfb parY
+C 0x8d01 i
+C 0x8d0b bandaTitulo
+C 0x8d11 color
+C 0x8d1e i
+C 0x8d28 i
+C 0x8d2f fin_i
+C 0x8d3a color
+C 0x8d41 modoNumero
+C 0x8d52 gasolina
+C 0x8d59 explota
+C 0x8d63 vehX
+C 0x8d69 vehY
+C 0x8d72 explota
+C 0x8d7b explota
+C 0x8d88 explota
+C 0x8d93 sin_gasolina
+C 0x8dab trayectoria
+C 0x8db2 tiroX
+C 0x8dbb tiroY
+C 0x8dc9 trayectoria
+C 0x8dd3 tiroX
+C 0x8ddc tiroY
+C 0x8dea trayectoria
+C 0x8df4 tiroX
+C 0x8dfd tiroY
+C 0x8e0b fase
+C 0x8e17 tiroX
+C 0x8e20 trayectoria
+C 0x8e2a tiroX
+C 0x8e38 trayectoria
+C 0x8e42 tiroX
+C 0x8e50 trayectoria
+C 0x8e5a tiroX
+C 0x8e63 tiroY
+C 0x8e6c n
+C 0x8e81 dibujoTiro
+C 0x8e87 tiroY
+C 0x8e8d tiroX
+C 0x8e96 tiros
+C 0x8e9c tiros
+C 0x8ea7 i
+C 0x8eaf i
+C 0x8ec2 i
+C 0x8ecc i
+C 0x8ed3 fin_i
+C 0x8ee3 fase
+C 0x8ef2 con_fuego1
+C 0x8f06 con_fuego1
+C 0x8f12 giroHeli
+C 0x8f21 fase
+C 0x8f28 parY
+C 0x8f30 vehX
+C 0x8f38 vehY
+C 0x8f40 misil
+C 0x8f45 trayectoria
+C 0x8f4a sin_poner
+C 0x8f4f parY
+C 0x8f57 vehX
+C 0x8f5f vehY
+C 0x8f6b trayectoria
+C 0x8f7a n
+C 0x8f83 tiros
+C 0x8f8a pTiro
+C 0x8f91 tiroPaso
+C 0x8f9b tiroPaso
+C 0x8fa4 pTiro
+C 0x8faf pTiro
+C 0x8fba pTiro
+C 0x8fc5 pTiro
+C 0x8fd0 pTiro
+C 0x8fdb misil
+C 0x8fe2 tiroPaso
+C 0x8ff1 misil
+C 0x8ff8 tiroPaso
+C 0x900a pTiro
+C 0x900e tiroPaso
+C 0x9013 tiroX
+C 0x9018 tiroY
+C 0x901d misil
+C 0x9022 trayectoria
+C 0x9026 n
+C 0x902a fin_n
+C 0x9032 tiroX
+C 0x9044 choque
+C 0x904e choque
+C 0x9058 halladoFicha
+C 0x9064 choqueX
+C 0x906a choqueY
+C 0x907b tiroY
+C 0x9085 tiroPaso
+C 0x908c tiroX
+C 0x9095 tiroY
+C 0x90a6 explota
+C 0x90ad n
+C 0x90ba choque
+C 0x90cc choque
+C 0x90d6 n
+C 0x90fa n
+C 0x9103 fuegos
+C 0x9110 pFuego
+C 0x9117 fuegoPaso
+C 0x9121 pFuego
+C 0x912c pFuego
+C 0x9137 pFuego
+C 0x9148 animFuego
+C 0x914b fuegoPaso
+C 0x9156 fuegoY
+C 0x915c fuegoX
+C 0x9162 op_guarda_color
+C 0x9169 color
+C 0x9176 op_guarda_color
+C 0x917d fuegoPaso
+C 0x9190 fuegoX
+C 0x9193 fuegoDX
+C 0x919b fuegoPaso
+C 0x91a4 fuegoPaso
+C 0x91b3 pFuego
+C 0x91b7 fuegoPaso
+C 0x91bc fuegoX
+C 0x91c0 n
+C 0x91c7 fin_n
+C 0x91d7 fuegoY
+C 0x91e1 fuegoY
+C 0x91eb op_guarda_color
+C 0x91f3 fuegos
+C 0x91f9 fuegos
+C 0x9204 i
+C 0x920c i
+C 0x921d i
+C 0x9227 i
+C 0x922e fin_i
+C 0x9239 parY
+C 0x9241 fuegoX
+C 0x9246 fuegoY
+C 0x924b fuegoDX
+C 0x9250 enemigo
+C 0x9260 halladoFicha
+C 0x926f choqueX
+C 0x9272 canonX
+C 0x927a choqueY
+C 0x927d canonY
+C 0x928b tiros
+C 0x9295 tiros
+C 0x92a0 i
+C 0x92a8 i
+C 0x92b1 i
+C 0x92bb i
+C 0x92c2 fin_i
+C 0x92cd parY
+C 0x92d5 tiroX
+C 0x92da tiroY
+C 0x92e3 trayectoria
+C 0x92eb explota
+C 0x92f5 sin_gasolina
+C 0x92fc vehY
+C 0x9308 estado
+C 0x9318 salto
+C 0x9322 estado
+C 0x9332 en_hueco
+C 0x933f direccion
+C 0x9349 fase
+C 0x9350 salto
+C 0x9357 sitioMapa
+C 0x936f direccion
+C 0x9379 fase
+C 0x9380 vehY
+C 0x938a vehY
+C 0x9398 direccion
+C 0x93a2 fase
+C 0x93a9 en_tierra
+C 0x93b0 vehY
+C 0x93c2 en_tierra
+C 0x93d2 direccion
+C 0x93dc vehX
+C 0x93e0 xMaxima
+C 0x93e7 vehX
+C 0x93f5 direccion
+C 0x9404 vehX
+C 0x9408 xMinima
+C 0x940f vehX
+C 0x9419 estado
+C 0x9422 estado
+C 0x9445 salto
+C 0x944e curvaSalto
+C 0x9451 salto
+C 0x9457 vehY
+C 0x9460 vehX
+C 0x9464 choqueX
+C 0x946b vehX
+C 0x9474 vehX
+C 0x9478 choqueX
+C 0x947f vehX
+C 0x9488 vehY
+C 0x94a9 finTeclas
+C 0x94af teclas
+C 0x94b2 i
+C 0x94bb parY
+C 0x94c5 i
+C 0x94cb i
+C 0x94cf fin_i
+C 0x94d7 explota
+C 0x94da en_tierra
+C 0x94ea parY
+C 0x94f1 fuego2_antes
+C 0x9508 parY
+C 0x9514 explota
+C 0x951c teclas
+C 0x952b fuego1_antes
+C 0x953f teclas
+C 0x9554 fase
+C 0x955e dibujoVeh
+C 0x9574 helice
+C 0x957d helice
+C 0x958c giroHeli
+C 0x958f helice
+C 0x9598 parY
+C 0x959c vehY
+C 0x95a1 vehX
+C 0x95a5 dibujoVeh
+C 0x95a8 dibujos
+C 0x95b7 fase
+C 0x95c2 vehY
+C 0x95ca vehX
+C 0x95dd fase
+C 0x95e8 vehY
+C 0x95f0 vehX
+C 0x9607 n
+C 0x961b dibujoObjeto
+C 0x9621 objetoY
+C 0x9627 objetoX
+C 0x9633 op_guarda_color
+C 0x963a estado
+C 0x963d en_tierra
+C 0x9646 objetoX
+C 0x9649 objetoDX
+C 0x9651 pObjeto
+C 0x9659 objetoY
+C 0x965e objetoX
+C 0x9668 dibujo
+C 0x9677 dibujo
+C 0x9686 dibujo
+C 0x9695 dibujo
+C 0x96a4 dibujo
+C 0x96a7 dibujos
+C 0x96b6 parPuntero
+C 0x96bd parPuntero
+C 0x96c8 pieza
+C 0x96d5 pieza
+C 0x96e3 objetos
+C 0x96e6 parY
+C 0x96ec claseObjeto
+C 0x96f1 nuevoY
+C 0x96f6 nuevoX
+C 0x96fb medidaA
+C 0x9700 medidaB
+C 0x9709 dibujo
+C 0x970e nuevoDX
+C 0x9723 n
+C 0x972c objetos
+C 0x9733 pObjeto
+C 0x973e objeto_activo
+C 0x9748 pObjeto
+C 0x9753 pObjeto
+C 0x975e pObjeto
+C 0x9769 pObjeto
+C 0x9777 estado
+C 0x9781 choque
+C 0x978b n
+C 0x978f fin_n
+C 0x9797 choque
+C 0x97a1 vehX
+C 0x97a5 choqueX
+C 0x97b6 choque
+C 0x97c0 vehX
+C 0x97c3 choqueX
+C 0x97cb descentre
+C 0x97d5 choqueY
+C 0x97d8 vehY
+C 0x97e4 choqueY
+C 0x9805 fase
+C 0x980f choqueX
+C 0x981d choque
+C 0x9827 en_hueco
+C 0x9837 descentre
+C 0x9843 descentre
+C 0x984b descentre
+C 0x985c vehX
+C 0x9865 vehX
+C 0x986b vehY
+C 0x987a soldadoX
+C 0x9883 dibujoSoldado
+C 0x989a soldadoX
+C 0x989e soldadoFin
+C 0x98a5 soldadoY
+C 0x98b3 soldadoX
+C 0x98b9 soldadoY
+C 0x98bf dibujoSoldado
+C 0x98c8 soldadoX
+C 0x98cc soldadoMeta
+C 0x98e5 parY
+C 0x98e9 tiroY
+C 0x98f1 tiroX
+C 0x98f8 cajaVehiculo
+C 0x98fe paso_fichas
+C 0x9914 parY
+C 0x9918 eneY
+C 0x9920 eneX
+C 0x9927 cajaVehiculo
+C 0x992d paso_fichas
+C 0x9937 fase
+C 0x994d parY
+C 0x9951 tiroY
+C 0x9959 tiroX
+C 0x9960 cajaVehiculo
+C 0x9966 paso_fichas
+C 0x9970 medidaA
+C 0x9976 medidaB
+C 0x997c parY
+C 0x9980 eneY
+C 0x9985 eneX
+C 0x9989 enemigos
+C 0x998f paso_fichas
+C 0x99a5 parY
+C 0x99a9 tiroY
+C 0x99ae tiroX
+C 0x99b2 enemigos
+C 0x99b8 paso_fichas
+C 0x99ce parY
+C 0x99d2 eneY
+C 0x99da eneX
+C 0x99f0 parY
+C 0x99f4 vehY
+C 0x99fc vehX
+C 0x9a03 objetos
+C 0x9a09 paso_fichas
+C 0x9a18 halladoN
+C 0x9a26 halladoFicha
+C 0x9a2d halladoFicha
+C 0x9a38 halladoFicha
+C 0x9a43 halladoFicha
+C 0x9a4e halladoFicha
+C 0x9a6d n
+C 0x9a76 enemigos
+C 0x9a83 pEnemigo
+C 0x9a8a enePaso
+C 0x9a94 pEnemigo
+C 0x9a9f pEnemigo
+C 0x9aaa pEnemigo
+C 0x9ab5 pEnemigo
+C 0x9ac0 pEnemigo
+C 0x9acb explota
+C 0x9ad5 choque
+C 0x9adc enePaso
+C 0x9aeb eneX
+C 0x9af1 eneY
+C 0x9b12 enemigo
+C 0x9b1c enemigo
+C 0x9b29 op_guarda_color
+C 0x9b33 enemigo
+C 0x9b43 enemigo
+C 0x9b5c eneDibujo
+C 0x9b67 enemigo
+C 0x9b80 eneDibujo
+C 0x9b8b enemigo
+C 0x9b9a eneDibujo
+C 0x9ba5 enemigo
+C 0x9bb2 enePaso
+C 0x9bbc enePaso
+C 0x9bc5 pEnemigo
+C 0x9bd0 pEnemigo
+C 0x9bde enePaso
+C 0x9bed menu
+C 0x9bfd puntos
+C 0x9c08 color
+C 0x9c0f eneY
+C 0x9c15 eneX
+C 0x9c1e op_guarda_color
+C 0x9c25 pEnemigo
+C 0x9c29 enePaso
+C 0x9c2e eneY
+C 0x9c33 eneX
+C 0x9c37 pEnemigo
+C 0x9c3f eneManiobra
+C 0x9c44 eneDibujo
+C 0x9c49 enemigo
+C 0x9c4d n
+C 0x9c54 fin_n
+C 0x9c5f enemigo
+C 0x9c69 eneX
+C 0x9c73 sitioMapa
+C 0x9c7e espera
+C 0x9c87 espera
+C 0x9c8d fase
+C 0x9c92 fase
+C 0x9ca1 enemigos
+C 0x9ca7 enemigos
+C 0x9cb2 i
+C 0x9cba i
+C 0x9cc6 i
+C 0x9cd0 i
+C 0x9cd7 fin_i
+C 0x9ce5 choque
+C 0x9cec pHueco
+C 0x9cf0 enePaso
+C 0x9cf5 eneY
+C 0x9cfa eneX
+C 0x9cff medidaB
+C 0x9d04 medidaA
+C 0x9d11 enemigo
+C 0x9d1e fase
+C 0x9d28 azar
+C 0x9d39 azar
+C 0x9d49 azar
+C 0x9d59 menu
+C 0x9d69 en_tierra
+C 0x9d79 eneY
+C 0x9d83 eneY
+C 0x9d96 choque
+C 0x9da0 eneManiobra
+C 0x9db5 menu
+C 0x9dbc eneX
+C 0x9dc9 azar
+C 0x9dd3 eneManiobra
+C 0x9de8 eneManiobra
+C 0x9def eneManiobra
+C 0x9df8 curvaPicado
+C 0x9dfb eneManiobra
+C 0x9e01 eneY
+C 0x9e09 eneX
+C 0x9e15 eneDibujo
+C 0x9e2c eneDibujo
+C 0x9e3b eneManiobra
+C 0x9e45 eneY
+C 0x9e53 eneX
+C 0x9e57 vehX
+C 0x9e61 eneManiobra
+C 0x9e6b eneManiobra
+C 0x9e74 enePaso
+C 0x9e81 azar
+C 0x9e8b eneX
+C 0x9e94 eneY
+C 0x9ea5 eneDibujo
+C 0x9eae eneDibujo
+C 0x9ebd inclinado
+C 0x9ec0 eneDibujo
+C 0x9ec9 eneX
+C 0x9ed2 eneX
+C 0x9edc eneX
+C 0x9eec eneManiobra
+C 0x9ef3 eneX
+C 0x9eff eneX
+C 0x9f03 vehX
+C 0x9f0d eneManiobra
+C 0x9f19 eneManiobra
+C 0x9f23 eneDibujo
+C 0x9f2c eneY
+C 0x9f2f eneDY
+C 0x9f37 eneX
+C 0x9f43 eneDibujo
+C 0x9f52 eneX
+C 0x9f5b eneY
+C 0x9f61 eneDY
+C 0x9f71 eneDibujo
+C 0x9f84 eneManiobra
+C 0x9f91 eneY
+C 0x9f9b eneY
+C 0x9f9e eneDY2
+C 0x9fa7 eneX
+C 0x9fb0 eneX
+C 0x9fba eneX
+C 0x9fca eneManiobra
+C 0x9fd1 eneX
+C 0x9fdd vehX
+C 0x9fe0 eneX
+C 0x9ff1 eneX
+C 0x9ffa eneY
+C 0xa00b eneManiobra
+C 0xa015 eneDibujo
+C 0xa01e eneY
+C 0xa02a eneDibujo
+C 0xa039 eneDibujo
+C 0xa04c eneManiobra
+C 0xa060 azar
+C 0xa06a fase
+C 0xa074 eneManiobra
+C 0xa083 azar
+C 0xa090 eneManiobra
+C 0xa097 eneManiobra
+C 0xa0a0 eneDibujo
+C 0xa0ac eneManiobra
+C 0xa0b6 eneDibujo
+C 0xa0bf eneManiobra
+C 0xa0d6 dibujo
+C 0xa0d9 eneDibujo
+C 0xa0e2 eneManiobra
+C 0xa0f2 azar
+C 0xa101 fase
+C 0xa110 eneX
+C 0xa113 bocaX
+C 0xa11b eneY
+C 0xa11e bocaY
+C 0xa16b azar
+C 0xa175 vehY
+C 0xa182 vehY
+C 0xa198 vehY
+C 0xa1ab vehY
+C 0xa1c4 dibujo
+C 0xa1c7 dibujos
+C 0xa1d6 parPuntero
+C 0xa1e1 parPuntero
+C 0xa1ef medidaB
+C 0xa202 fase
+C 0xa20b lanzadores
+C 0xa212 pLanzador
+C 0xa219 pLanzador
+C 0xa224 pLanzador
+C 0xa22f pLanzador
+C 0xa23a pLanzador
+C 0xa246 dibujo
+C 0xa250 color
+C 0xa257 op_guarda_color
+C 0xa25e parY
+C 0xa262 pintaY
+C 0xa267 pintaX
+C 0xa26b dibujo
+C 0xa26e dibujos
+C 0xa280 op_guarda_color
+C 0xa28d aPantalla
+C 0xa297 fondos
+C 0xa29a fondoFase
+C 0xa2a5 pOrden
+C 0xa2af pOrden
+C 0xa2bc parY
+C 0xa2ca fase
+C 0xa2d1 coloresFondo
+C 0xa2dc pOrden
+C 0xa2e3 pOrden
+C 0xa2ee pOrden
+C 0xa2f9 pOrden
+C 0xa304 repite
+C 0xa30a piezasComunes
+C 0xa311 piezaX
+C 0xa31c repite
+C 0xa326 pOrden
+C 0xa331 pOrden
+C 0xa342 pOrden
+C 0xa34c ordenesQuedan
+C 0xa355 ordenesQuedan
+C 0xa365 veces
+C 0xa36e repite
+C 0xa378 piezaX
+C 0xa37b ancho
+C 0xa383 repite
+C 0xa38d piezaY
+C 0xa390 alto
+C 0xa398 i_rep
+C 0xa39c fin_rep
+C 0xa3a3 pOrden
+C 0xa3ad ordenesQuedan
+C 0xa3b9 piezasComunes
+C 0xa3c3 pieza
+C 0xa3cc piezasMarco
+C 0xa3d4 baseMarco
+C 0xa3db dibujo
+C 0xa3ed pieza
+C 0xa3fa pieza
+C 0xa40b pieza
+C 0xa414 dibujos
+C 0xa423 dibujo
+C 0xa429 parPuntero
+C 0xa432 espejada
+C 0xa439 pPieza
+C 0xa43f parY
+C 0xa443 piezaY
+C 0xa448 piezaX
+C 0xa44c dibujo
+C 0xa453 dibujo
+C 0xa45e piezasComunes
+C 0xa46c ordenesMarcador
+C 0xa472 ordenesMarcador
+C 0xa480 ordenesMarcador
+C 0xa4a1 i
+C 0xa4ac i
+C 0xa4b3 fin_i
+C 0xa4d3 i
+C 0xa4de i
+C 0xa4e5 fin_i
+C 0xa4f0 ordenesMenu
+C 0xa502 aPantalla
+C 0xa509 color
+C 0xa51a color
+C 0xa533 tiros
+C 0xa53c objetos
+C 0xa546 pasoMapa
+C 0xa54f gasolina
+C 0xa557 gasolina
+C 0xa563 pasoMapa
+C 0xa56d sitioMapa
+C 0xa57f sitioMapa
+C 0xa596 pMapa
+C 0xa59f pMapa
+C 0xa5ac pMapa
+C 0xa5b9 pMapa
+C 0xa5c6 pMapa
+C 0xa5d3 pMapa
+C 0xa5de efectos
+C 0xa5e1 sonido
+C 0xa5e9 parPuntero
+C 0xa5f0 prioridad
+C 0xa5f4 prioridadSonido
+C 0xa5f8 parPuntero
+C 0xa62b fase
+C 0xa637 fase
+C 0xa646 fase
+C 0xa655 op_relleno
+C 0xa65c buferPatrones
+C 0xa665 op_relleno
+C 0xa669 colorFondo
+C 0xa66d buferColores
+C 0xa676 op_relleno
+D 0x859b 0x85a5 texto_859b '1-TECLADO'
+D 0x85b2 0x85bd texto_85b2 '2-JOYSTICK'
+D 0x85ca 0x85d2 texto_85ca '3-JUGAR'
+D 0x85df 0x85e8 texto_85df 'M-MUSICA'
+D 0x8602 0x861b texto_8602 'PROGRAMA POR VICTOR RUIZ'
+D 0x8628 0x8645 texto_8628 'COPYRIGHT DINAMIC SOFT. 1987'
+D 0x89d1 0x89ec texto_89d1 'HAS PERDIDO TUS EFECTIVOS.'
+D 0x8b0c 0x8b23 texto_8b0c 'LA MISION HA FRACASADO'
+D 0x8aab 0x8aad texto_8aab '0'
+D 0x8b34 0x8b4e texto_8b34 'HELICOPTERO SIN GASOLINA.'
+D 0x8b71 0x8b82 texto_8b71 'COMPLETADA FASE '
+D 0x8bb4 0x8bc7 texto_8bb4 'CODIGO DE ACCESO: '
+D 0x8c0a 0x8c1c texto_8c0a 'BONUS ATERRIZAJE '
+D 0x8c5f 0x8c77 texto_8c5f '                       '
+D 0x8773 0x8775 texto_8773 ' '
+D 0x86fb 0x870a texto_86fb '              '

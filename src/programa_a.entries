@@ -1,0 +1,2 @@
+0x82DC  # arranque del BLOAD
+!skip 0xD199 0z  # PRINT: detras de la llamada va el texto, hasta un 0

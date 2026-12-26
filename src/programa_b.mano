@@ -1,0 +1,424 @@
+# Notas escritas a mano del programa de la segunda parte. tools/anota.py les suma las sentencias y hace programa_b.notes.
+B 0x82DC ===== EL PROGRAMA DE LA SEGUNDA PARTE =====
+B 0x82DC Escrito en BASIC y pasado por un compilador, como el de la primera. Los comentarios con una sentencia son la traduccion de
+B 0x82DC vuelta (tools/basic.py). El soldado recorre 36 salas: 0-7 la selva, 8-19 el cuartel por fuera y 20-35 el cuartel por dentro,
+B 0x82DC cuatro pisos de cuatro salas. El juego termina en la puerta de la caja fuerte.
+L 0x82dc inicio
+C 0x82dc BLOAD"cas:",R entra por aqui
+D 0x82df 0x82e5 entrada_basic Seis bytes que deja el compilador: call 0x9088 / jp 0xD178. No los ejecuta nadie
+L 0x82e5 prepara
+L 0x8392 bucle
+B 0x8392 ===== EL BUCLE DE LA PARTIDA =====
+B 0x8392 Una vuelta: emboscadas, soldado, suelo, granadas, balas, enemigos, tiros, pajaros, teclas, cambio de sala y volcado
+L 0x839f bucle_soldado
+L 0x83cc bucle_tiros
+L 0x83ed bucle_granada_ene
+L 0x83f7 bucle_explosion
+L 0x8401 bucle_pajaros
+L 0x840e bucle_pajaros_2
+L 0x8418 bucle_final
+L 0x8422 bucle_pausa
+L 0x8432 bucle_reiniciar
+L 0x8440 bucle_musica
+L 0x8452 bucle_puerta
+L 0x846e bucle_cierra
+L 0x8477 al_menu
+B 0x8477 ===== EL MENU =====
+L 0x84d0 textos_menu
+L 0x855c textos_menu_2
+L 0x85c5 bucle_menu
+L 0x85e8 menu_joystick
+L 0x861e menu_jugar
+B 0x861e La 3 solo funciona cuando 0xDE40 vale 1, que es lo que deja la clave correcta. Una vez dada vale hasta apagar
+L 0x8635 menu_clave
+L 0x8649 menu_animado
+L 0x866a menu_cierra
+L 0x8670 pide_clave
+B 0x8670 ===== LA CLAVE =====
+B 0x8670 INPUT de un entero de 16 bits (0xD18D) y una sola comparacion, en 0x869E, contra 0x915F. La primera parte muestra 37215, pero vale
+B 0x8670 todo lo que en 16 bits de 0x915F: -28321, -93857 y, en hexadecimal, &915F y &-6EA1
+L 0x86ae clave_buena
+L 0x86e4 clave_mala
+B 0x86e4 Cinco intentos (0xDE3F). Al quinto fallo, call 0x0000: la BIOS arranca de nuevo
+L 0x8779 clave_mala_fin
+L 0x877a apaga_cancion
+L 0x8784 cambia_musica
+L 0x8796 apaga_musica
+L 0x879e suelta_m
+L 0x87aa suelta_m_fin
+L 0x87ab mira_musica
+L 0x87b7 mira_musica_fin
+L 0x87b8 define_teclas
+L 0x87c7 define_empieza
+L 0x87f0 define_tecla
+L 0x87fd define_letra
+L 0x8865 empieza_partida
+B 0x8865 ===== LA PARTIDA =====
+L 0x88a7 quita_vida
+L 0x88b0 pinta_vidas
+L 0x88d0 sin_vidas
+L 0x88d3 lee_fuego2
+L 0x88e9 fuego2_suelto
+L 0x88f0 pinta_puntos
+L 0x8922 mision_fracasada
+L 0x8951 acaba_partida
+L 0x8956 limpia_ventana
+L 0x8960 final_del_juego
+B 0x8960 ===== EL FINAL ===== YOU MADE IT, fase 7 completada y CONTINUARA EN NAVY MOVES
+L 0x89d0 fase_completada
+L 0x89d3 fase_completada_texto
+L 0x8a1b pinta_fase
+L 0x8a3a mueve_soldados
+B 0x8a3a Del cuartel en adelante: con 31 de 256 por vuelta entra un soldado por un lado
+L 0x8a4f mueve_soldados_ya
+L 0x8a52 muere_soldado
+L 0x8a5f pierde_vida
+L 0x8a70 mueve_bala
+L 0x8a83 mueve_bala_2
+L 0x8a90 mueve_bala_3
+L 0x8abb mueve_bala_fin
+L 0x8abc dispara
+B 0x8abc Busca un hueco entre las cinco balas propias (0x7EC7: X, Y, sentido; Y = 250 es libre)
+L 0x8ad1 dispara_busca
+L 0x8aeb dispara_siguiente
+L 0x8b07 bala_nueva
+L 0x8b31 bala_nueva_fin
+L 0x8b32 balas_todas
+L 0x8b41 balas_una
+L 0x8b6a balas_mueve
+L 0x8b91 balas_siguiente
+L 0x8b9d choca_bala
+L 0x8bac choca_bala_pared
+L 0x8bca choca_bala_pajaro
+B 0x8bca Al pajaro la bala lo empuja ocho lineas hacia arriba y da 550 puntos cada vez
+L 0x8c03 choca_bala_quien
+L 0x8c0d choca_bala_propia
+L 0x8c1d choca_bala_enemiga
+L 0x8c3b choca_bala_fin
+L 0x8c3c caja_de_bala
+L 0x8c4a choca_bala_soldados
+L 0x8c99 choca_bala_soldados_fin
+L 0x8c9a choca_con_soldados
+L 0x8cac lleva_soldado
+B 0x8cac ===== EL SOLDADO =====
+L 0x8cbc soldado_escala
+L 0x8cc6 soldado_sale
+L 0x8cd0 soldado_lanza
+L 0x8cdd soldado_salta
+L 0x8ce7 soldado_cae
+L 0x8cf1 soldado_anda
+L 0x8cfb soldado_arriba
+L 0x8d14 soldado_granada
+L 0x8d2c soldado_abajo
+L 0x8d39 soldado_de_pie
+L 0x8d48 levanta
+L 0x8d5d levanta_fin
+L 0x8d5e salto_paso
+B 0x8d5e El salto: ocho vueltas, cuatro subiendo dos lineas y cuatro bajando dos, y una columna de lado en cada una
+L 0x8d87 salto_escalon
+L 0x8dae salto_dibujo
+L 0x8dc1 salto_lado
+L 0x8df2 salto_fin
+L 0x8df3 salto_cae
+B 0x8df3 En la selva el salto no acaba hasta que hay suelo debajo (bloque de clase 1) o se pasa de la linea 72
+L 0x8e23 salto_cae_2
+L 0x8e33 salto_cae_fin
+L 0x8e34 empieza_salto
+L 0x8e50 empieza_salto_ya
+L 0x8e5c lanza_paso
+L 0x8e7d lanza_suelta
+L 0x8e87 lanza_dibujo
+L 0x8e9a lanza_dibujo_fin
+L 0x8e9b muere_paso
+L 0x8ed7 muere_paso_fin
+L 0x8ed8 mueve_granada
+B 0x8ed8 La granada: quince pasos, de la tabla 0x7E1F (dX, dY + 2). Rebota en los bloques de clase 6
+L 0x8efc granada_avanza
+L 0x8f1e granada_choca
+L 0x8f44 granada_estalla
+L 0x8f72 granada_cuenta
+L 0x8f8a granada_dibujo
+L 0x8fa5 granada_pinta
+L 0x8fb5 lanza_granada
+L 0x8fc6 lanza_granada_busca
+L 0x8fde lanza_granada_siguiente
+L 0x8ffa granada_nueva
+L 0x9022 granada_nueva_fin
+L 0x9023 onda_granada
+B 0x9023 La explosion mata a los soldados que pille desde 15 medios caracteres a la izquierda, en 36 de ancho, y borra sus balas
+L 0x903b onda_expansiva
+L 0x9048 onda_expansiva_uno
+L 0x90a4 onda_expansiva_siguiente
+L 0x90b6 recorta_area
+L 0x90d5 recorta_area_fin
+L 0x90d6 granadas_todas
+L 0x90e0 granadas_una
+L 0x912b granadas_mueve
+L 0x9145 granadas_siguiente
+L 0x9151 lee_direccion
+L 0x9156 lee_direccion_n
+L 0x916c lee_direccion_una
+L 0x9188 lee_direccion_siguiente
+L 0x9194 lee_disparo
+L 0x91a6 lee_disparo_tecla
+L 0x91c8 lee_disparo_suelta
+L 0x91dc lee_disparo_fin
+L 0x91dd elige_dibujo
+L 0x91f6 elige_dibujo_fin
+L 0x91f7 paso_soldado
+L 0x9217 paso_soldado_fin
+L 0x9218 paso_enemigo
+L 0x9238 paso_enemigo_fin
+L 0x9239 choca_soldado
+B 0x9239 ===== LOS CHOQUES =====
+B 0x9239 La lista 0x7EDE la llena el dibujo de la sala: clase, Y, X, alto y ancho de cada bloque. Clases: 1 suelo, 2 y 3 cajas, 4 la caja fuerte,
+B 0x9239 5 escala, 6 pared
+L 0x9258 choca_soldado_caja
+L 0x9268 choca_sala
+L 0x9275 choca
+L 0x928b choca_ficha
+L 0x92bf choca_granada
+L 0x92cf choca_bala_sala
+L 0x92d5 choca_tiro_ene
+D 0x92e5 0x92e6 resto_92e5 Un RETURN suelto
+L 0x92e6 recorta_x
+L 0x9305 recorta_x_fin
+L 0x9306 mide_soldado
+L 0x9341 mide_soldado_fin
+D 0x9342 0x9343 resto_9342 Un RETURN suelto
+L 0x9343 pinta_soldado
+L 0x939f pinta_soldado_ya
+L 0x93b6 pinta_soldado_fin
+L 0x93b7 anda
+L 0x93d0 anda_choca
+L 0x93e0 anda_caja_fuerte
+L 0x93ef anda_fin
+L 0x93f0 anda_atras
+L 0x9409 anda_atras_fin
+L 0x940a puestos_todos
+B 0x940a ===== LAS EMBOSCADAS Y LOS PUESTOS =====
+B 0x940a En la selva se abren unos ojos en uno de los tres escondites de la sala (0x7E41), al azar, y tiran una granada. En el cuartel
+B 0x940a cada sala tiene como mucho un puesto (0x7EF2: X, Y, clase): una ventana desde la que tiran, un vigia, la bandera, un telefono o una puerta
+L 0x941a emboscada_sigue
+L 0x9424 emboscada_empieza
+D 0x9427 0x9428 resto_9427 Un RETURN suelto
+L 0x9428 emboscada_paso
+L 0x9445 emboscada_sitio
+L 0x9452 emboscada_sortea
+L 0x949c puesto_de_sala
+L 0x94dd puesto_fijo
+L 0x94ea puesto_ventana
+L 0x94f7 puesto_animado
+L 0x951f puesto_paso
+L 0x953a puesto_pinta
+L 0x955b puesto_ritmo
+L 0x9579 puesto_ritmo_fin
+L 0x957a soldados_todos
+B 0x957a ===== LOS SOLDADOS ENEMIGOS ===== Tres por sala (0xCFD0, trece bytes: vivo, Y, X, alto, ancho, sentido, muerte y dos balas de tres)
+L 0x958a soldados_uno
+L 0x95e6 soldados_uno_2
+L 0x95f5 soldados_uno_3
+L 0x95ff soldados_mueve
+L 0x961f soldados_balas
+L 0x9665 soldado_muere
+B 0x9665 El humo del soldado abatido tendria que salir en gris: hay un POKE con 225 (0xE1), el mismo color que 0x9398 da al jugador, pero a
+B 0x9665 la direccion que hay en 0xCF46, una variable que nadie escribe. Vale 0, asi que el POKE cae en la ROM y el humo sale en cian
+L 0x969c soldado_muere_fin
+L 0x969d soldado_dispara
+L 0x96b2 soldado_dispara_busca
+L 0x96cc soldado_dispara_sig
+L 0x96e8 bala_enemiga
+L 0x9712 bala_enemiga_fin
+L 0x9713 mueve_enemigo
+L 0x972c mueve_enemigo_pinta
+L 0x9753 enemigo_busca
+L 0x978d enemigo_anda
+L 0x97a6 enemigo_choca
+L 0x97df enemigo_toca
+L 0x97fe enemigo_toca_fin
+L 0x97ff saca_soldado
+L 0x9810 saca_soldado_busca
+L 0x9821 saca_soldado_sig
+L 0x983d saca_soldado_sitio
+L 0x9851 saca_soldado_ve
+L 0x9861 saca_soldado_libre
+L 0x987c saca_soldado_libre_2
+L 0x9895 saca_soldado_guarda
+L 0x98b8 borra_soldados
+L 0x98f8 borra_todos_soldados
+L 0x994d lado_de_entrada
+L 0x9976 lado_de_entrada_2
+L 0x998f lado_de_entrada_3
+L 0x999e lado_de_entrada_4
+L 0x99a2 sale_de_puerta
+L 0x99b5 sale_de_puerta_2
+L 0x99df sale_de_puerta_fin
+L 0x99e0 por_donde_sale
+L 0x99ed por_donde_sale_2
+L 0x99fa por_donde_sale_fin
+L 0x99fb mira_si_cabe
+L 0x9a38 mira_si_cabe_fin
+L 0x9a39 puerta
+B 0x9a39 ===== LAS PUERTAS =====
+B 0x9a39 Las puertas se abren solas y a veces sale un soldado. Con la puerta abierta del todo (dibujo 4) y la tecla de arriba, el jugador entra:
+B 0x9a39 0x7E9B dice a que sala da cada una y en que columna se aparece
+L 0x9a53 puerta_abierta
+L 0x9a72 puerta_paso
+D 0x9a75 0x9a76 resto_9a75 Un RETURN suelto
+L 0x9a76 puerta_soldado
+L 0x9ad3 puerta_soldado_fin
+L 0x9ad4 puerta_enemigo
+L 0x9ae1 puerta_enemigo_fin
+L 0x9ae2 entra_por_puerta
+L 0x9aef entra_busca
+L 0x9b22 entra_siguiente
+D 0x9b34 0x9b35 resto_9b34 Un RETURN suelto
+L 0x9b35 mueve_granada_ene
+B 0x9b35 La granada enemiga: empieza mas o menos adentro de la tabla de alturas 0x7F5D segun lo lejos que este el soldado
+L 0x9b42 granada_ene_vuela
+L 0x9b6c granada_ene_borde
+L 0x9b7c granada_ene_suelo
+L 0x9ba0 granada_ene_paso
+L 0x9bc4 granada_ene_pinta
+L 0x9bd3 tira_granada_ene
+L 0x9be0 tira_granada_ene_2
+L 0x9c0a tira_granada_mide
+L 0x9c2c tira_granada_azar
+L 0x9c6e tira_a_veces
+L 0x9c7e tira_a_veces_fin
+L 0x9c7f estalla_granada_ene
+L 0x9ca4 estalla_paso
+L 0x9cc4 estalla_paso_2
+L 0x9cd4 estalla_alcanza
+L 0x9d02 cae_granada_ene
+L 0x9d0f cae_en_sala_7
+L 0x9d26 cae_en_la_selva
+L 0x9d48 cae_al_agua
+B 0x9d48 En la selva, si no da en suelo firme se hunde y salta una columna de agua
+L 0x9d61 columna_de_agua
+L 0x9d86 columna_de_agua_2
+L 0x9dca columna_de_agua_3
+L 0x9de6 columna_de_agua_pinta
+L 0x9de9 mata_si_toca
+L 0x9e0d mata_si_toca_fin
+L 0x9e0e pajaros
+B 0x9e0e ===== LOS PAJAROS =====
+B 0x9e0e Salen en las salas 0-6 con 25 de 256 por vuelta si el soldado esta en la columna 44 o antes; con 15 de 256 vienen dos
+L 0x9e27 pajaros_vuelan
+L 0x9e4d pajaros_chocan
+L 0x9e9b pajaros_segundo
+L 0x9ebe saca_pajaro
+L 0x9ec9 saca_pajaro_2
+L 0x9ed1 saca_pajaro_3
+L 0x9ed9 saca_pajaro_sortea
+L 0x9ee7 pajaro_nuevo
+L 0x9f0e pajaro_nuevo_fin
+L 0x9f0f pinta_dibujo
+L 0x9f2a busca_dibujo
+L 0x9f3d mira_escala
+B 0x9f3d ===== LAS ESCALAS =====
+L 0x9f58 no_hay_escala
+L 0x9f60 agarra_escala
+L 0x9f76 en_la_escala
+L 0x9f96 escala_abajo
+L 0x9fb6 escala_lados
+L 0x9fe6 escala_pinta
+L 0x9fe9 escala_dibujo
+L 0x9ff9 escala_dibujo_2
+L 0x9fff anda_segun_tecla
+L 0xa00f anda_segun_tecla_fin
+L 0xa010 mira_hacia
+L 0xa01f mira_a_la_izquierda
+L 0xa02e mira_hacia_fin
+L 0xa02f da_un_paso
+D 0xa040 0xa041 resto_a040 Un RETURN suelto
+L 0xa041 tope_de_arriba
+L 0xa065 tope_de_arriba_fin
+L 0xa066 tope_de_abajo
+L 0xa092 tope_de_abajo_fin
+L 0xa093 baja_o_se_agacha
+L 0xa0aa se_agacha
+L 0xa0bf agachado_pinta
+L 0xa0d2 agachado_lados
+L 0xa0e1 mira_el_suelo
+B 0xa0e1 En las salas 0-7, si no hay ningun bloque debajo, el soldado se hunde. En la 7, solo hasta la columna 31
+L 0xa111 mira_el_suelo_7
+L 0xa12a mira_el_suelo_fin
+L 0xa12b se_hunde
+L 0xa14a se_hunde_dibujo
+L 0xa15d se_hunde_pinta
+L 0xa1c6 se_hunde_agua
+L 0xa1d6 cambia_sala
+B 0xa1d6 ===== DE UNA SALA A OTRA =====
+B 0xa1d6 Por la derecha, sala + 1; por la izquierda, sala - 1. De la 20 en adelante, tambien por arriba (sala - 4) y por abajo (sala + 4).
+B 0xa1d6 De la 19 se pasa a la 28 subiendo por la columna 42, que es la entrada del cuartel
+L 0xa1fc cambia_sala_19
+L 0xa228 cambia_sala_derecha
+L 0xa24d cambia_sala_izquierda
+L 0xa275 cambia_sala_alto
+L 0xa280 cambia_sala_arriba
+L 0xa2a5 cambia_sala_abajo
+L 0xa2ca cambia_sala_fin
+L 0xa2cb vuelve_a_la_19
+L 0xa2e9 vuelve_a_la_19_fin
+L 0xa2ea entra_en_sala
+B 0xa2ea Al entrar en la sala 8 con la fase en 5, y en la 28 con la fase en 6, fase completada
+L 0xa30c entra_en_sala_28
+L 0xa323 entra_en_sala_nueva
+L 0xa337 entra_en_sala_fin
+L 0xa33a sale_por_puerta
+L 0xa36a sale_por_puerta_2
+L 0xa36d saliendo_paso
+L 0xa380 saliendo_puerta
+L 0xa38d saliendo_mira
+L 0xa397 saliendo_mira_fin
+L 0xa398 monta_sala
+B 0xa398 ===== EL DIBUJO DE LA SALA =====
+B 0xa398 Cada sala es una lista de ordenes: pieza, columna, linea y clase de choque. Con 252 o 254 en el cuarto byte siguen dos mas: las
+B 0xa398 veces que se repite (hacia la derecha o hacia abajo) y la clase. Cada orden con clase mete un bloque en la lista de choques.
+L 0xa3fa dibuja_ordenes
+B 0xa449 Los soldados de la sala que se deja se guardan en 0xCFF8: si se vuelve a ella, siguen donde estaban
+L 0xa479 dibuja_ordenes_nueva
+L 0xa47d dibuja_orden
+L 0xa4da dibuja_orden_una
+L 0xa4f3 apunta_choque
+L 0xa516 apunta_choque_2
+L 0xa523 apunta_choque_3
+L 0xa55e dibuja_siguiente
+L 0xa579 dibuja_otra
+L 0xa57c dibuja_repite
+L 0xa587 dibuja_repite_una
+L 0xa59f dibuja_repite_abajo
+L 0xa5b4 dibuja_repite_cuenta
+L 0xa5d5 dibuja_pieza
+L 0xa5df pieza_del_marco
+L 0xa5fa pieza_de_sala
+L 0xa62a pinta_pieza
+L 0xa673 pinta_pieza_fin
+L 0xa674 dibuja_marcador
+L 0xa6c9 colorea_marcador
+L 0xa6d6 colorea_marcador_1
+L 0xa708 colorea_marcador_2
+L 0xa72e dibuja_menu
+L 0xa738 dibuja_marco
+L 0xa74a borra_pantalla
+L 0xa755 tapa_entrada
+B 0xa755 En la sala 19 la pieza 21 se vuelve a poner encima del soldado: asi pasa por detras. Tiene un fallo: el POKE 0xD2FE, 24 hace que la
+B 0xa755 biblioteca pinte ademas una fila de color de mas (0xD30E), y como la pieza llega al fondo de la ventana, esos tres bytes caen fuera
+B 0xa755 del bufer, en 0xCA1C + 21, donde el motor guarda los colores que tapa el soldado. Al reponerlos quedan manchas del color 0xB1
+L 0xa78c vuelve_a_la_entrada
+B 0xa78c Al perder una vida, el soldado vuelve al sitio y la postura con los que entro en la sala
+L 0xa7bb sortea
+L 0xa7c2 borra_listas
+L 0xa7ea suena
+L 0xa812 nada
+L 0xa813 vuelca_ventana
+L 0xa82c borra_ventana
+L 0xa84f borra_ventana_ya
+L 0xa85f colorea_ventana
+D 0xa878 0xa8bd resto_a878 Codigo sin camino de llegada: escribe 1 en los dos extremos de 13 renglones de 32 columnas en 0xBC66, el bufer de patrones
+L 0xa8bd lee_ventana
+L 0xa8d3 color_del_marco
+D 0xa8db 0xa8f3 resto_a8db Codigo sin camino de llegada: llena con 0x41 los 768 bytes de 0x5800. Es el sitio y el tamano de los atributos de la pantalla del Spectrum
+D 0xa8f3 0xa8f6 salida_basic jp 0xD178: el final del programa compilado
+D 0xa8f6 0xa988 resto_a8f6 146 bytes detras del programa: son los de grppe, que estaban ahi cuando se grabo este fichero. Iguales a los de 0x59BE de los datos

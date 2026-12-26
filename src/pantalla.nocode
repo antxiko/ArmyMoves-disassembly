@@ -1,0 +1,4 @@
+0xB3B0 0xCF08  # la imagen
+0xCF0B 0xCF11  # seis bytes del compilador
+0xCFB8 0xD163  # restos y variables
+0xD1B1 0xD241  # variables y tablas
